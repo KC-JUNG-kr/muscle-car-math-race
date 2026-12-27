@@ -8833,7 +8833,7 @@
       if (now - measAt > 400 || cur !== measCur) { measAt = now; measCur = cur; mcTagEls.forEach((e, i) => { e.classList.toggle('big', cur === i); wdt[i] = [e.offsetWidth, e.offsetHeight]; }); }
       cars.forEach((c, i) => {
         const e = mcTagEls[i];
-        if (i >= players.length || attract || (cur === null && !mcRace && players[i].park === 'pit')) { e.style.visibility = 'hidden'; return; }
+        if (i >= players.length || attract || (cur === null && !mcRace && players[i].park === 'pit') || (mcBacking && !mcBacking.list.includes(i))) { e.style.visibility = 'hidden'; return; }
         tmp.copy(c.position); tmp.y += cur === null ? 1.6 : 2.5;
         const d = tmp.distanceTo(cam.position); tmp.project(cam);
         const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.15 && Math.abs(tmp.y) < 1.1 && (cur === null || d < 48);
@@ -8841,7 +8841,7 @@
         if (vis) L.push({ i, x: (tmp.x + 1) / 2 * w, y: (1 - tmp.y) / 2 * h - (cur === null ? 7 : 4) });
       });
       L.sort((a, b) => (b.i === cur) - (a.i === cur) || b.y - a.y || a.i - b.i);
-      const P = [], line = mcRace ? [] : L.filter(o => !players[o.i].park).sort((a, b) => b.i - a.i);
+      const P = [], line = mcRace || mcBacking ? [] : L.filter(o => !players[o.i].park).sort((a, b) => b.i - a.i);
       const mx = line.reduce((a, o) => a + o.x, 0) / (line.length || 1), my = Math.max(0, ...line.map(o => o.y)), mw = Math.max(...wdt.map(q => q[0])) + 4;
       // 출발선에 서 있을 때는 트랙 빈 곳에 차례로 모아 둠
       line.forEach((o, k) => { o.set = view === 'wide' ? [mx - 24 - wdt[o.i][0] / 2 - (k % 2 ? mw : 0), my + 14 - (k >> 1) * 22] : [Math.min(mx + 4, parseFloat(mcBoardEl.style.left) - wdt[o.i][0] / 2 - 4), my + 38 + (line.length - k) * (wdt[o.i][1] + 1)]; });
@@ -8879,6 +8879,11 @@
           turn = e.s * 9 * (1 - Math.min(1, s));
         }
         else if (p.park === 'grass') toGrass(i, 1);
+        else if (mcBacking && mcBacking.list.includes(i)) {
+          // 피트에서 후진으로 자기 출발 자리로 돌아감 (들어간 길을 거꾸로)
+          const s = mcBacking.s, k = s * s * (3 - 2 * s);
+          toPit(i, 1 - k); turn = -48 * k;
+        }
         else if (p.park === 'pit') toPit(i, 1);
         else {
           const l = r ? mcLaps(i, r.x) : 0; turn = l * 40;
@@ -8959,6 +8964,7 @@
   let mcRound = 1;         // 몇 회째인지
   let mcWins = 0;          // 지금까지 완주한 차 수
   let mcTmUsed = false;    // 타임머신은 한 판에 1회
+  let mcBacking = null;    // 피트에서 후진으로 나오는 중인 차들 { list: 차 번호, s: 진행도 0~1, resolve }
 
   function getTotalLaps() { return Math.max(20, Math.min(60, parseInt(config.laps, 10) || 30)); }
   const mcIn = p => !!p && !p.rank && !p.out;                 // 아직 경기 중인 차
@@ -8966,6 +8972,7 @@
 
   function resetRaceState() {
     if (mcRace) { mcRace.dead = true; mcRace = null; }
+    mcBacking = null;
     engineStop();
     stopTimeMachineFilmEffect();
     closeStartPopup();
@@ -9034,12 +9041,21 @@
     nextTurn();
   }
 
-  function startRound() {
+  const MC_BACK_SEC = 2.6; // 피트에서 후진으로 나오는 시간(초)
+  async function startRound() {
+    const session = gameSessionId;
     players.forEach(p => { p.resting = mcIn(p) && p.rest; p.rest = false; p.steps = null; });
     // 남은 차가 모두 쉬는 회라면 기다리지 않고 바로 풀어 줌
     if (!players.some(mcLive)) players.forEach(p => { p.resting = false; });
+    // 피트에 있던 차가 다시 달리는 회라면, 후진으로 자기 자리에 선 다음 첫 사람 차례를 시작
+    const back = players.map((p, i) => i).filter(i => mcLive(players[i]) && players[i].park === 'pit');
     players.forEach(p => { if (mcLive(p)) p.park = null; });
     currentTurnIdx = -1;
+    if (back.length) {
+      renderPlayers();
+      await new Promise(resolve => { mcBacking = { list: back, s: 0, resolve }; });
+      if (session !== gameSessionId) return;
+    }
     nextTurn();
   }
 
@@ -9296,8 +9312,12 @@
     if (mcCovered()) { mcPrevT = now; if (mcRace && !mcPaused) { mcPaused = true; engineStop(); } return; }
     if (mcPaused) { mcPaused = false; if (mcRace && !mcRace.finished && !mcRace.rewind) engineStart(); }
     // 서 있을 때는 초당 30번만 그려 배터리를 아낌
-    if (!mcRace && now - mcPrevT < 30) return;
+    if (!mcRace && !mcBacking && now - mcPrevT < 30) return;
     mcPrevT = now;
+    if (mcBacking) {
+      mcBacking.s = Math.min(1, mcBacking.s + dt / MC_BACK_SEC);
+      if (mcBacking.s >= 1) { const done = mcBacking.resolve; mcBacking = null; done(); }
+    }
     const scene = mcRace && !mcRace.finished ? stepRace(dt) : null;
     if (now - mcBoardT > 90) { mcBoardT = now; mcUpdateBoard(); }
     MC3D.draw(now, dt, scene);
