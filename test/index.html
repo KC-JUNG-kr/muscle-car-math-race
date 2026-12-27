@@ -2183,24 +2183,19 @@
     .start-events-strip { grid-template-columns: repeat(7, 1fr); }
 
     /* ===== 출발 팝업: 빨간 신호등 5개 ===== */
-    #raceGoModal { background: rgba(3,5,10,0.45); align-items: center; }
-    .go-card { width: min(340px, 92vw); padding: 16px 16px 18px; border-radius: 18px; background: #0f1626; border: 3px solid var(--race-red); text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,0.6); }
-    .go-card h2 { margin: 0 0 10px; color: #fff; font-size: 18px; font-weight: 900; }
-    .go-lights { display: flex; justify-content: center; gap: 10px; padding: 12px 10px; border-radius: 14px; background: #05070c; border: 2px solid #2a3242; }
+    #raceGoModal { background: rgba(3,5,10,0.08); align-items: center; } /* 뒤의 경기장이 비쳐 보이게 팝업을 반투명하게 */
+    .go-card { width: min(340px, 92vw); padding: 16px 16px 18px; border-radius: 18px; background: rgba(15,22,38,0.28); border: 3px solid rgba(225,6,0,0.7); text-align: center; }
+    .go-card h2 { margin: 0 0 10px; color: #fff; font-size: 18px; font-weight: 900; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+    .go-lights { display: flex; justify-content: center; gap: 10px; padding: 12px 10px; border-radius: 14px; background: rgba(5,7,12,0.35); border: 2px solid rgba(42,50,66,0.5); }
     .go-lights i { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #4a1512, #230807 70%); border: 2px solid #1a1f2b; box-sizing: border-box; }
     .go-lights i.on { background: radial-gradient(circle at 40% 35%, #ff9a8f, #ff1a10 45%, #c00a00); box-shadow: 0 0 18px #ff2a1f; }
     .go-lights i.green { background: radial-gradient(circle at 40% 35%, #b6ffc9, #22e05a 45%, #0a8a2e); box-shadow: 0 0 18px #22e05a; }
-    /* 롤링 스타트: 도는 차가 보이게 팝업을 아래쪽 START 자리로 내리고 납작하게 */
-    #raceGoModal.rolling { background: transparent; align-items: flex-end; padding: 0 10px calc(8px + env(safe-area-inset-bottom)); }
-    #raceGoModal.rolling .go-card { width: min(480px, 100%); padding: 10px 12px 14px; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: space-between; gap: 8px; }
-    #raceGoModal.rolling .go-card h2 { margin: 0; }
-    #raceGoModal.rolling .go-lights { padding: 5px 9px; gap: 6px; }
-    #raceGoModal.rolling .go-lights i { width: 24px; height: 24px; }
-    #raceGoModal.rolling .go-list { grid-column: 1 / -1; margin: 0; gap: 5px; }
-    #raceGoModal.rolling .go-btn { grid-column: 1 / -1; min-height: 48px; }
+    /* 팝업이 떠 있는 동안은 뒤의 순위판·이름표를 숨겨 도는 차가 잘 보이게 (이름과 랩 수는 팝업에 있음) */
+    #mcStage.popup-on #mcBoard, #mcStage.popup-on #mcTags { visibility: hidden; }
+    #mcStage.popup-on #mcTags span { visibility: hidden !important; }
     .go-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0; }
     .go-list span { padding: 3px 9px; border-radius: 999px; font-size: 13.5px; font-weight: 800; border: 1px solid rgba(255,255,255,0.6); }
-    .go-btn { width: 100%; min-height: 56px; border: 0; border-radius: 13px; background: linear-gradient(180deg, #ff2a1f 0%, #b00500 100%); box-shadow: 0 4px 0 #5c0200; color: #fff; font-size: 17px; font-weight: 900; cursor: pointer; }
+    .go-btn { width: 100%; min-height: 56px; border: 0; border-radius: 13px; background: linear-gradient(180deg, rgba(255,42,31,0.6) 0%, rgba(176,5,0,0.6) 100%); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55); color: #fff; font-size: 17px; font-weight: 900; text-shadow: 0 1px 3px #000, 0 0 6px rgba(0,0,0,0.8); cursor: pointer; }
     .go-btn:disabled { opacity: 0.45; }
 
     /* ===== 설정: 이벤트 켜기/끄기 ===== */
@@ -9168,6 +9163,7 @@
   function closeStartPopup() {
     const m = document.getElementById('raceGoModal');
     if (m) m.classList.remove('show');
+    mcStage.classList.remove('popup-on');
     if (startPopupDone) { const f = startPopupDone; startPopupDone = null; f(false); }
   }
   function openStartPopup(session) {
@@ -9182,7 +9178,6 @@
       const green = mcStarted;
       lamps.forEach(l => { l.classList.remove('on'); l.classList.toggle('green', green); });
       startPopupDone = resolve;
-      modal.classList.toggle('rolling', green);
       if (green) { mcRoll = { pos: 0, v: 0, go: false, done: null }; engineStart(); }
       announce(L.goMsg, true, false);
       btn.onclick = async () => {
@@ -9194,6 +9189,7 @@
           playTone(880, 'square', 0.35, 0);
           startPopupDone = null;
           modal.classList.remove('show');
+          mcStage.classList.remove('popup-on');
           mcRoll.done = () => resolve(true);
           mcRoll.go = true;
           return;
@@ -9213,9 +9209,11 @@
         startPopupDone = null;
         mcStarted = true;
         modal.classList.remove('show');
+        mcStage.classList.remove('popup-on');
         resolve(true);
       };
       modal.classList.add('show');
+      mcStage.classList.add('popup-on');
     });
   }
 
