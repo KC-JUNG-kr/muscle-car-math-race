@@ -3886,6 +3886,7 @@
   const MC_I18N = {
     ko: {
       pageTitle: 'Muscle Car Math Race',
+      podiumLast: '도전 성공!',
       casterWelcome: 'Muscle Car Math Race에 오신 것을 환영합니다!',
       lblBoard: '3. 총 랩 수 · 화면 · 이벤트',
       lblLaps: '총 랩 수', lapUnit: (n) => `${n}랩`,
@@ -3926,6 +3927,7 @@
     },
     en: {
       pageTitle: 'Muscle Car Math Race',
+      podiumLast: 'Great try!',
       casterWelcome: 'Welcome to Muscle Car Math Race!',
       lblBoard: '3. Total Laps · View · Events',
       lblLaps: 'Total laps', lapUnit: (n) => `${n} laps`,
@@ -3966,6 +3968,7 @@
     },
     es: {
       pageTitle: 'Muscle Car Math Race',
+      podiumLast: '¡Buen intento!',
       casterWelcome: '¡Bienvenido a Muscle Car Math Race!',
       lblBoard: '3. Vueltas totales · Vista · Eventos',
       lblLaps: 'Vueltas', lapUnit: (n) => `${n} vueltas`,
@@ -4006,6 +4009,7 @@
     },
     pt: {
       pageTitle: 'Muscle Car Math Race',
+      podiumLast: 'Boa tentativa!',
       casterWelcome: 'Bem-vindo ao Muscle Car Math Race!',
       lblBoard: '3. Total de voltas · Visão · Eventos',
       lblLaps: 'Voltas', lapUnit: (n) => `${n} voltas`,
@@ -4046,6 +4050,7 @@
     },
     ja: {
       pageTitle: 'Muscle Car Math Race',
+      podiumLast: 'チャレンジ成功！',
       casterWelcome: 'Muscle Car Math Raceへようこそ！',
       lblBoard: '3. 総周回数・画面・イベント',
       lblLaps: '総周回数', lapUnit: (n) => `${n}周`,
@@ -9316,6 +9321,8 @@
     mcPrevT = now;
     if (mcBacking) {
       mcBacking.s = Math.min(1, mcBacking.s + dt / MC_BACK_SEC);
+      const beep = Math.floor(mcBacking.s * MC_BACK_SEC / 0.52);
+      if (mcBacking.s < 1 && beep !== mcBacking.beep) { mcBacking.beep = beep; sfxReverseBeep(); }
       if (mcBacking.s >= 1) { const done = mcBacking.resolve; mcBacking = null; done(); }
     }
     const scene = mcRace && !mcRace.finished ? stepRace(dt) : null;
@@ -9380,6 +9387,22 @@
       n.out.gain.setTargetAtTime(0.0001, now, 0.1);
       [...n.osc.map(x => x.o), n.lfo].forEach(o => { try { o.stop(now + 0.6); } catch (e) {} });
       setTimeout(() => { try { n.out.disconnect(); } catch (e) {} }, 800);
+    } catch (e) {}
+  }
+  // 후진 경고음 "삐-" 한 번 (작게)
+  async function sfxReverseBeep() {
+    try {
+      const ctx = await resumeAudioContextSafe();
+      if (!ctx || ctx.state !== 'running') return;
+      const now = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = 1050;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.09, now + 0.015);
+      g.gain.setValueAtTime(0.09, now + 0.23);
+      g.gain.linearRampToValueAtTime(0.0001, now + 0.27);
+      o.connect(g); g.connect(ctx.destination);
+      o.onended = () => { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+      o.start(now); o.stop(now + 0.28);
     } catch (e) {}
   }
   // 바람·연기·타이어 소리 (잡음)
@@ -9616,9 +9639,8 @@
     }
 
     sorted.forEach(p => {
-      const rightStatusText = p.out ? L.outBadge : config.endOnFirstWinner
-        ? (p.rank === 1 ? L.podiumWin : L.podiumLast)
-        : (p.rank === players.length ? L.podiumLast : L.podiumWin);
+      // 총 랩을 다 돈 차는 '완주 성공', 나머지(남은 랩이 있거나 포기한 차)는 '도전 성공'
+      const rightStatusText = !p.out && p.rem === 0 ? L.podiumWin : L.podiumLast;
       const div = document.createElement('div');
       div.className = `podium-item rank-${p.rank}`;
       div.innerHTML = `<div style="display:flex; align-items:center; gap:10px;"><span>${L.medals[p.rank - 1] || L.rankText(p.rank)}</span>${getCamelSVG(CAMEL_PALETTE[p.colorIdx], 30)}<span>${escHtml(p.name)}${p.isAI ? ' 🤖' : ''}</span></div><span style="font-size:13px; color:#785535;">${rightStatusText}</span>`;
