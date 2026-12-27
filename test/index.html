@@ -2189,6 +2189,7 @@
     .go-lights { display: flex; justify-content: center; gap: 10px; padding: 12px 10px; border-radius: 14px; background: #05070c; border: 2px solid #2a3242; }
     .go-lights i { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #4a1512, #230807 70%); border: 2px solid #1a1f2b; box-sizing: border-box; }
     .go-lights i.on { background: radial-gradient(circle at 40% 35%, #ff9a8f, #ff1a10 45%, #c00a00); box-shadow: 0 0 18px #ff2a1f; }
+    .go-lights i.green { background: radial-gradient(circle at 40% 35%, #b6ffc9, #22e05a 45%, #0a8a2e); box-shadow: 0 0 18px #22e05a; }
     .go-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0; }
     .go-list span { padding: 3px 9px; border-radius: 999px; font-size: 13.5px; font-weight: 800; border: 1px solid rgba(255,255,255,0.6); }
     .go-btn { width: 100%; min-height: 56px; border: 0; border-radius: 13px; background: linear-gradient(180deg, #ff2a1f 0%, #b00500 100%); box-shadow: 0 4px 0 #5c0200; color: #fff; font-size: 17px; font-weight: 900; cursor: pointer; }
@@ -8969,6 +8970,7 @@
   let mcRound = 1;         // 몇 회째인지
   let mcWins = 0;          // 지금까지 완주한 차 수
   let mcTmUsed = false;    // 타임머신은 한 판에 1회
+  let mcStarted = false;   // 이번 경기에서 첫 출발을 했는지 (첫 출발만 빨간 등 5개)
   let mcBacking = null;    // 피트에서 후진으로 나오는 중인 차들 { list: 차 번호, s: 진행도 0~1, resolve }
 
   function getTotalLaps() { return Math.max(20, Math.min(60, parseInt(config.laps, 10) || 30)); }
@@ -8981,7 +8983,7 @@
     engineStop();
     stopTimeMachineFilmEffect();
     closeStartPopup();
-    mcRound = 1; mcWins = 0; mcTmUsed = false;
+    mcRound = 1; mcWins = 0; mcTmUsed = false; mcStarted = false;
     players.forEach(p => Object.assign(p, {
       rem: getTotalLaps(), steps: null, calc: '', rest: false, resting: false, out: false, outRound: 0, park: null, pits: 0, rank: null, rankNow: 0
     }));
@@ -9149,7 +9151,9 @@
     return out;
   }
 
-  // ---------- 출발 팝업: [출발]을 누르면 빨간 등 5개가 차례로 켜지고, 모두 꺼지는 순간 출발 ----------
+  // ---------- 출발 팝업 ----------
+  //   새 경기의 첫 출발: [출발]을 누르면 빨간 등 5개가 차례로 켜지고, 모두 꺼지는 순간 출발
+  //   그다음부터: 녹색등이 켜져 있고, [출발]을 누르면 바로 출발
   let startPopupDone = null;
   function closeStartPopup() {
     const m = document.getElementById('raceGoModal');
@@ -9165,7 +9169,8 @@
       document.getElementById('raceGoList').innerHTML = live.map(p => `<span style="background:${MC_PALETTE[p.colorIdx].body};color:${MC_PALETTE[p.colorIdx].ink}">${escHtml(mcShortName(p.name))} <b>${p.steps}</b></span>`).join('');
       btn.textContent = L.goBtn;
       btn.disabled = false;
-      lamps.forEach(l => l.classList.remove('on'));
+      const green = mcStarted;
+      lamps.forEach(l => { l.classList.remove('on'); l.classList.toggle('green', green); });
       startPopupDone = resolve;
       announce(L.goMsg, true, false);
       btn.onclick = async () => {
@@ -9174,18 +9179,19 @@
         clearTTSQueue();
         sfxClick();
         engineStart();
-        for (let k = 0; k < 5; k++) {
+        for (let k = 0; k < 5 && !green; k++) {
           await sleep(k ? 520 : 200);
           if (session !== gameSessionId || startPopupDone !== resolve) { engineStop(); return; }
           lamps[k].classList.add('on');
           playTone(440, 'square', 0.12, 0);
           engineSetSpeed(0.08 + k * 0.06);
         }
-        await sleep(650);
+        if (!green) await sleep(650);
         if (session !== gameSessionId || startPopupDone !== resolve) { engineStop(); return; }
         lamps.forEach(l => l.classList.remove('on'));
         playTone(880, 'square', 0.35, 0);
         startPopupDone = null;
+        mcStarted = true;
         modal.classList.remove('show');
         resolve(true);
       };
