@@ -2222,25 +2222,26 @@
     /* ===== 모든 팝업: 테두리 없이 반투명 ===== */
     /* 뒤가 경기장이면 거의 어둡게 하지 않아 풍경이 보이고, 뒤가 설정·챌린지 화면이면 원래처럼 어둡게 해 글자가 섞이지 않게 함 */
     body.mc-view .overlay { background: rgba(3,5,10,0.08); }
-    .go-card, .overlay:not(#settingsModal) .modal-card, #streakModal .streak-card, #rankModal .rank-card, #shareGate .sg-card, .ch-pop-card {
+    .go-card, .overlay:not(#settingsModal):not(#quizModal) .modal-card, #streakModal .streak-card, #rankModal .rank-card, #shareGate .sg-card, .ch-pop-card {
       background: rgba(15,22,38,0.28); border: 0; box-shadow: none; color: #ffffff;
     }
-    .overlay:not(#settingsModal) .modal-title, .overlay:not(#settingsModal) .popup-msg, .overlay:not(#settingsModal) .big-num,
+    .overlay:not(#settingsModal):not(#quizModal) .modal-title, .overlay:not(#settingsModal):not(#quizModal) .popup-msg, .overlay:not(#settingsModal):not(#quizModal) .big-num,
     #streakModal .sk-line, #streakModal .sk-sub, #rankModal .rank-card, #shareGate .sg-title, #shareGate .sg-sub, .ch-pop-card,
-    #podiumAdNotice, .stats-user-row, .stats-table-title, .stats-chart-title, .stats-legend, #statsModal .board-move-rule-note, .quiz-timer-num {
+    #podiumAdNotice, .stats-user-row, .stats-table-title, .stats-chart-title, .stats-legend, #statsModal .board-move-rule-note {
       text-shadow: 0 1px 3px #000, 0 0 8px #000;
     }
-    .overlay:not(#settingsModal) .modal-title, .overlay:not(#settingsModal) .popup-msg, #streakModal .sk-sub, #shareGate .sg-title, #shareGate .sg-sub,
-    .stats-user-row, .stats-table-title, .stats-chart-title, .stats-legend, #statsModal .board-move-rule-note, .quiz-timer-num, .ch-pop-note { color: #ffffff; }
+    .overlay:not(#settingsModal):not(#quizModal) .modal-title, .overlay:not(#settingsModal):not(#quizModal) .popup-msg, #streakModal .sk-sub, #shareGate .sg-title, #shareGate .sg-sub,
+    .stats-user-row, .stats-table-title, .stats-chart-title, .stats-legend, #statsModal .board-move-rule-note, .ch-pop-note { color: #ffffff; }
     #podiumAdNotice { color: #ffffff !important; }
     #rankModal .rk-me, #rankModal .rk-of, #rankModal .rk-total, #rankModal .rk-sub { color: #ffffff; }
     #shareGate .sg-word { color: #ddd6fe; text-shadow: 0 1px 3px #000, 0 0 8px #000; }
     #shareGate .sg-err { color: #fecaca; text-shadow: 0 1px 3px #000; }
-    #quizModal .quiz-equation { background: rgba(5,7,12,0.72); border-color: transparent; text-shadow: 0 1px 3px #000; }
-    #quizModal .quiz-display, #quizModal .key-btn, #quizModal .game3dice-keypad-grid button { opacity: 0.86; }
+    /* 계산 팝업은 원래 색 그대로, 테두리만 없앰 */
+    body.mc-view #quizModal { background: rgba(3,5,10,0.74); }
+    #quizModal .modal-card { border: 0; }
     .podium-item { opacity: 0.9; color: #0f1626; text-shadow: none; }
     /* 설정·챌린지 화면 위에 뜨는 팝업은 뒤 글자를 흐리게 해 읽기 쉽게 */
-    body:not(.mc-view) .overlay:not(#settingsModal) .modal-card, #rankModal .rank-card, #shareGate .sg-card, .ch-pop-card { -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+    body:not(.mc-view) .overlay:not(#settingsModal):not(#quizModal) .modal-card, #rankModal .rank-card, #shareGate .sg-card, .ch-pop-card { -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
     #statsModal .stats-table, #statsModal #statsChartWrap { opacity: 0.92; }
   </style>
 </head>
@@ -9383,7 +9384,7 @@
     return !MC3D.host || (MC3D.attract !== startOn) || (!startOn && (on('settingsModal') || on('challengeScreen')));
   }
   // 경기장이 바로 뒤에 보이는지(mc-view), 그 위에 팝업이 떠 있는지(popup-on)를 표시해 팝업을 투명하게 처리
-  const MC_POPUPS = ['raceGoModal', 'popupModal', 'quizModal', 'tmChoiceModal', 'podiumModal', 'streakModal', 'ttsInfoModal', 'ttsVoiceWarningModal'];
+  const MC_POPUPS = ['raceGoModal', 'popupModal', 'tmChoiceModal', 'podiumModal', 'streakModal', 'ttsInfoModal', 'ttsVoiceWarningModal'];
   function mcSyncPopupLook() {
     const seen = !mcCovered() && !MC3D.attract;
     document.body.classList.toggle('mc-view', seen);
