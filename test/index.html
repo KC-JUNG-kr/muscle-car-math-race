@@ -2243,6 +2243,7 @@
     /* 설정·챌린지 화면 위에 뜨는 팝업은 뒤 글자를 흐리게 해 읽기 쉽게 */
     body:not(.mc-view) .overlay:not(#settingsModal):not(#quizModal) .modal-card, #rankModal .rank-card, #shareGate .sg-card, .ch-pop-card { -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
     #statsModal .stats-table, #statsModal #statsChartWrap { opacity: 0.92; }
+    #settingsModal .color-select-btn { padding: 0; } /* 옆모습 차가 버튼에 꽉 차게 */
   </style>
 </head>
 <body>
@@ -7353,7 +7354,7 @@
 
       row.innerHTML = `
         <button type="button" class="color-select-btn" title="${L.colorTitle}" onclick="cyclePlayerColor(${idx})">
-          ${getCamelSVG(colorObj, 38)}
+          ${getCarSideSVG(colorObj, 38, 28)}
         </button>
         ${nameCell}
         ${roleTag}
@@ -7695,7 +7696,7 @@
     });
   }
 
-  // 옆에서 본 머슬카 (긴 보닛 + 패스트백 지붕, 오른쪽을 향함). 화면 위 플레이어 칸에만 사용
+  // 옆에서 본 머슬카 (긴 보닛 + 패스트백 지붕, 오른쪽을 향함). 화면 위 플레이어 칸과 설정의 색 선택에 사용
   function getCarSideSVG(c, w, h) {
     const body = 'M4 13 L3 8.6 L13 11.4 L40 4.2 Q44 3.2 49 3.2 L55 3.2 Q59 3.4 62 5.4 L73 13.2 L108 14.6 Q114 15 118 17.6 L114.4 21.5 L115.4 26 L118 31.5 L8 31.5 Q3.6 30 4.4 23 Z';
     const wheel = x => `<circle cx="${x}" cy="29.5" r="11" fill="#0a0b0d" stroke="#ffffff" stroke-width="1.6"/><circle cx="${x}" cy="29.5" r="6" fill="#d6dbe3"/><path d="M${x} 24.5 V34.5 M${x - 4.8} 28 L${x + 4.8} 31 M${x - 4.8} 31 L${x + 4.8} 28" stroke="#4a5260" stroke-width="1.5"/>`;
