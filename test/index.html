@@ -9287,9 +9287,13 @@
       if (players.length > 1) announce(L.multiGoalMsg(p.name, p.rankNow), true, false);
     });
     if (r.flash > 0) { r.flash -= dt; if (r.flash <= 0) mcCaption(''); }
-    if (r.tau >= 1 && !(e && e.s >= 0 && e.s < e.dur)) {
+    // 달리던 차가 이벤트로 모두 멈췄으면(피트·잔디) 남은 시간을 기다리지 않고 엔진음을 끄고 이번 회를 끝냄
+    const allStopped = !!e && e.s >= 0 && e.n === e.k && !players.some((p, i) => i !== e.i && mcLive(p) && p.steps > 0);
+    if (allStopped && e.s >= Math.min(2.7, e.dur)) engineStop();   // 2.7초 = 피트에 다 들어간 때
+    if ((r.tau >= 1 || allStopped) && !(e && e.s >= 0 && e.s < e.dur)) {
+      r.tau = r.x = 1;
       engineStop();
-      sfxBrake(0.42, 0.07);
+      if (!allStopped) sfxBrake(0.42, 0.07);
       mcCaption('');
       r.finished = true;
       r.resolve('done');
