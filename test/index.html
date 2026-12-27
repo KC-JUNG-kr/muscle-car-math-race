@@ -2190,6 +2190,14 @@
     .go-lights i { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #4a1512, #230807 70%); border: 2px solid #1a1f2b; box-sizing: border-box; }
     .go-lights i.on { background: radial-gradient(circle at 40% 35%, #ff9a8f, #ff1a10 45%, #c00a00); box-shadow: 0 0 18px #ff2a1f; }
     .go-lights i.green { background: radial-gradient(circle at 40% 35%, #b6ffc9, #22e05a 45%, #0a8a2e); box-shadow: 0 0 18px #22e05a; }
+    /* 롤링 스타트: 도는 차가 보이게 팝업을 아래쪽 START 자리로 내리고 납작하게 */
+    #raceGoModal.rolling { background: transparent; align-items: flex-end; padding: 0 10px calc(8px + env(safe-area-inset-bottom)); }
+    #raceGoModal.rolling .go-card { width: min(480px, 100%); padding: 10px 12px 14px; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: space-between; gap: 8px; }
+    #raceGoModal.rolling .go-card h2 { margin: 0; }
+    #raceGoModal.rolling .go-lights { padding: 5px 9px; gap: 6px; }
+    #raceGoModal.rolling .go-lights i { width: 24px; height: 24px; }
+    #raceGoModal.rolling .go-list { grid-column: 1 / -1; margin: 0; gap: 5px; }
+    #raceGoModal.rolling .go-btn { grid-column: 1 / -1; min-height: 48px; }
     .go-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0; }
     .go-list span { padding: 3px 9px; border-radius: 999px; font-size: 13.5px; font-weight: 800; border: 1px solid rgba(255,255,255,0.6); }
     .go-btn { width: 100%; min-height: 56px; border: 0; border-radius: 13px; background: linear-gradient(180deg, #ff2a1f 0%, #b00500 100%); box-shadow: 0 4px 0 #5c0200; color: #fff; font-size: 17px; font-weight: 900; cursor: pointer; }
@@ -8847,7 +8855,7 @@
         if (vis) L.push({ i, x: (tmp.x + 1) / 2 * w, y: (1 - tmp.y) / 2 * h - (cur === null ? 7 : 4) });
       });
       L.sort((a, b) => (b.i === cur) - (a.i === cur) || b.y - a.y || a.i - b.i);
-      const P = [], line = mcRace || mcBacking ? [] : L.filter(o => !players[o.i].park).sort((a, b) => b.i - a.i);
+      const P = [], line = mcRace || mcBacking || mcRoll ? [] : L.filter(o => !players[o.i].park).sort((a, b) => b.i - a.i);
       const mx = line.reduce((a, o) => a + o.x, 0) / (line.length || 1), my = Math.max(0, ...line.map(o => o.y)), mw = Math.max(...wdt.map(q => q[0])) + 4;
       // 출발선에 서 있을 때는 트랙 빈 곳에 차례로 모아 둠
       line.forEach((o, k) => { o.set = view === 'wide' ? [mx - 24 - wdt[o.i][0] / 2 - (k % 2 ? mw : 0), my + 14 - (k >> 1) * 22] : [Math.min(mx + 4, parseFloat(mcBoardEl.style.left) - wdt[o.i][0] / 2 - 4), my + 38 + (line.length - k) * (wdt[o.i][1] + 1)]; });
@@ -8892,7 +8900,7 @@
         }
         else if (p.park === 'pit') toPit(i, 1);
         else {
-          const l = r ? mcLaps(i, r.x) : 0; turn = l * 40;
+          const l = r ? mcDrawLaps(i) : mcRolls(i) ? mcRoll.pos : 0; turn = l * 40;
           // 드래프팅 장면: 앞차 바로 뒤에 붙었다가 빠져나옴
           if (ev && ev.type === 'draft' && ev.s < ev.dur && ev.j >= 0 && (i === ev.i || i === ev.j)) {
             const a = laneOf(ev.i), b = laneOf(ev.j), base = mcLaps(ev.i, r.x), s = ev.s / ev.dur;
@@ -8971,6 +8979,7 @@
   let mcWins = 0;          // 지금까지 완주한 차 수
   let mcTmUsed = false;    // 타임머신은 한 판에 1회
   let mcStarted = false;   // 이번 경기에서 첫 출발을 했는지 (첫 출발만 빨간 등 5개)
+  let mcRoll = null;       // 롤링 스타트 { pos: 나란히 돈 랩(출발선=0), v: 초당 랩, go: 출발 버튼을 눌렀는지, done }
   let mcBacking = null;    // 피트에서 후진으로 나오는 중인 차들 { list: 차 번호, s: 진행도 0~1, resolve }
 
   function getTotalLaps() { return Math.max(20, Math.min(60, parseInt(config.laps, 10) || 30)); }
@@ -8980,6 +8989,7 @@
   function resetRaceState() {
     if (mcRace) { mcRace.dead = true; mcRace = null; }
     mcBacking = null;
+    mcRoll = null;
     engineStop();
     stopTimeMachineFilmEffect();
     closeStartPopup();
@@ -9153,7 +9163,7 @@
 
   // ---------- 출발 팝업 ----------
   //   새 경기의 첫 출발: [출발]을 누르면 빨간 등 5개가 차례로 켜지고, 모두 꺼지는 순간 출발
-  //   그다음부터: 녹색등이 켜져 있고, [출발]을 누르면 바로 출발
+  //   그다음부터(롤링 스타트): 녹색등이 켜져 있고 차들이 나란히 천천히 돎. [출발]을 누르면 그 자리에서 가속
   let startPopupDone = null;
   function closeStartPopup() {
     const m = document.getElementById('raceGoModal');
@@ -9172,21 +9182,31 @@
       const green = mcStarted;
       lamps.forEach(l => { l.classList.remove('on'); l.classList.toggle('green', green); });
       startPopupDone = resolve;
+      modal.classList.toggle('rolling', green);
+      if (green) { mcRoll = { pos: 0, v: 0, go: false, done: null }; engineStart(); }
       announce(L.goMsg, true, false);
       btn.onclick = async () => {
         btn.disabled = true;
         btn.onclick = null;
         clearTTSQueue();
         sfxClick();
+        if (green) {
+          playTone(880, 'square', 0.35, 0);
+          startPopupDone = null;
+          modal.classList.remove('show');
+          mcRoll.done = () => resolve(true);
+          mcRoll.go = true;
+          return;
+        }
         engineStart();
-        for (let k = 0; k < 5 && !green; k++) {
+        for (let k = 0; k < 5; k++) {
           await sleep(k ? 520 : 200);
           if (session !== gameSessionId || startPopupDone !== resolve) { engineStop(); return; }
           lamps[k].classList.add('on');
           playTone(440, 'square', 0.12, 0);
           engineSetSpeed(0.08 + k * 0.06);
         }
-        if (!green) await sleep(650);
+        await sleep(650);
         if (session !== gameSessionId || startPopupDone !== resolve) { engineStop(); return; }
         lamps.forEach(l => l.classList.remove('on'));
         playTone(880, 'square', 0.35, 0);
@@ -9203,6 +9223,27 @@
   // 출발 때 가속, 도착 때 감속. 모든 차가 같은 비율로 움직여 동시에 도착
   const MC_A = 0.14, MC_B = 0.12, MC_VM = 1 / (1 - MC_A / 2 - MC_B / 2);
   const mcEase = s => s < MC_A ? MC_VM * s * s / (2 * MC_A) : s > 1 - MC_B ? 1 - MC_VM * (1 - s) ** 2 / (2 * MC_B) : MC_VM * (s - MC_A / 2);
+  // 롤링 스타트: 이미 달리는 중이라 가속 구간이 없음
+  const MC_VR = 1 / (1 - MC_B / 2);
+  const mcEaseRoll = s => s > 1 - MC_B ? 1 - MC_VR * (1 - s) ** 2 / (2 * MC_B) : MC_VR * s;
+  const MC_ROLL_SLOW = 0.1, MC_ROLL_FAST = 0.6; // 초당 랩: 천천히 돌 때 / 출발선까지 함께 가속할 때
+  const mcRolls = i => !!mcRoll && mcLive(players[i]) && players[i].steps > 0;
+  // 나란히 도는 동안의 한 프레임. 버튼을 누른 뒤 출발선을 지나는 순간 경주(랩 세기)를 시작
+  function stepRoll(dt) {
+    const R = mcRoll, before = R.pos;
+    R.v = R.go ? Math.min(MC_ROLL_FAST, R.v + 0.8 * dt) : Math.min(MC_ROLL_SLOW, R.v + 0.08 * dt);
+    if (R.go && !R.end) R.end = before < 0.02 ? 0 : Math.floor(before) + 1;  // 아직 출발선이면 바로, 아니면 다음에 출발선을 지날 때
+    if (!(R.go && R.end === 0)) R.pos += R.v * dt;
+    engineSetSpeed(R.go ? 0.25 + R.v * 0.7 : 0.05 + R.v);
+    if (R.go && R.pos >= R.end) { R.pos -= R.end; const f = R.done; R.done = null; if (f) f(); }
+  }
+  // 화면에 그릴 위치: 출발선을 지날 때의 속도에서 각자 속도로 부드럽게 이어지게 (랩 수·순위 계산에는 쓰지 않음)
+  function mcDrawLaps(i) {
+    const r = mcRace, l = mcLaps(i, r.x), p = players[i];
+    if (!r.roll || !mcLive(p) || !p.steps) return l;
+    const s = r.tau * r.dur, d = Math.exp(-s / 0.35);
+    return l + ((r.roll.v - p.steps * MC_VR / r.dur) * s + r.roll.off) * d;
+  }
   const mcSpeed = s => s < MC_A ? s / MC_A : s > 1 - MC_B ? (1 - s) / MC_B : 1;
 
   function runRace(session) {
@@ -9211,7 +9252,9 @@
       const top = Math.max(...players.filter(mcLive).map(p => p.steps || 0));
       players.forEach(p => { p.rankNow = 0; });
       // 1등이 10랩이면 약 13초, 5랩이면 약 9초
-      mcRace = { session, resolve, e, x: 0, tau: 0, dur: 5 + top * 0.8, top, hold: false, rewind: null, skipLast: false, flash: 0, lastFx: -1, dead: false };
+      mcRace = { session, resolve, e, x: 0, tau: 0, dur: 5 + top * 0.8, top, hold: false, rewind: null, skipLast: false, flash: 0, lastFx: -1, dead: false,
+        roll: mcRoll ? { v: mcRoll.v, off: mcRoll.pos } : null };
+      mcRoll = null;
       renderPlayers();
       engineStart();
     });
@@ -9269,19 +9312,19 @@
       if (w >= 0 && mcLaps(w, r.x) >= players[w].rem - 1) {
         scene = w;
         const n = e && e.i === w ? e.n : players[w].steps;
-        slow = Math.min(1, r.dur / n / MC_VM / 4);
+        slow = Math.min(1, r.dur / n / (r.roll ? MC_VR : MC_VM) / 4);
         if (!r.lastLap) { r.lastLap = true; mcCaption(L.lastLap, L.lastLapSub(mcShortName(players[w].name))); announce(`${L.lastLap} ${L.lastLapSub(players[w].name)}`, true, true); }
       }
     }
     r.tau = Math.min(1, r.tau + dt / r.dur * slow);
-    r.x = mcEase(r.tau);
+    r.x = r.roll ? mcEaseRoll(r.tau) : mcEase(r.tau);
     if (e && e.s < 0 && r.x >= e.x) { beginRaceEvent(r); scene = e.i; }
     else if (e && e.s >= 0 && e.s < e.dur) {
       e.s += dt;
       if (e.type === 'timemachine' && e.s >= e.dur * 0.8) { holdForTimeMachine(r); return e.i; }
       if (e.s >= e.dur) mcCaption('');
     } else if (e && e.s >= e.dur) e.s += dt;   // 피트로 들어가는 움직임은 장면이 끝나도 이어짐
-    engineSetSpeed(mcSpeed(r.tau) * (0.3 + 0.7 * r.top / 10) * (scene !== null && e && e.type === 'turbo' && e.s < e.dur ? 1.3 : slow < 1 ? 0.85 : 1));
+    engineSetSpeed((r.roll && r.tau < 0.5 ? 1 : mcSpeed(r.tau)) * (0.3 + 0.7 * r.top / 10) * (scene !== null && e && e.type === 'turbo' && e.s < e.dur ? 1.3 : slow < 1 ? 0.85 : 1));
     // 결승선 통과: 먼저 지난 순서대로, 똑같은 순간이면 공동 순위
     players.map((_, i) => i).filter(i => !players[i].rankNow && mcFinishAt(i) <= r.x + 1e-9).sort((a, b) => mcFinishAt(a) - mcFinishAt(b)).forEach(i => {
       const f = mcFinishAt(i), p = players[i];
@@ -9324,11 +9367,12 @@
   function mcFrame(now) {
     requestAnimationFrame(mcFrame);
     const dt = Math.min(0.1, Math.max(0, (now - mcPrevT) / 1000));
-    if (mcCovered()) { mcPrevT = now; if (mcRace && !mcPaused) { mcPaused = true; engineStop(); } return; }
-    if (mcPaused) { mcPaused = false; if (mcRace && !mcRace.finished && !mcRace.rewind) engineStart(); }
+    if (mcCovered()) { mcPrevT = now; if ((mcRace || mcRoll) && !mcPaused) { mcPaused = true; engineStop(); } return; }
+    if (mcPaused) { mcPaused = false; if (mcRoll || (mcRace && !mcRace.finished && !mcRace.rewind)) engineStart(); }
     // 서 있을 때는 초당 30번만 그려 배터리를 아낌
-    if (!mcRace && !mcBacking && now - mcPrevT < 30) return;
+    if (!mcRace && !mcBacking && !mcRoll && now - mcPrevT < 30) return;
     mcPrevT = now;
+    if (mcRoll) stepRoll(dt);
     if (mcBacking) {
       mcBacking.s = Math.min(1, mcBacking.s + dt / MC_BACK_SEC);
       const beep = Math.floor(mcBacking.s * MC_BACK_SEC / 0.52);
@@ -9339,7 +9383,7 @@
     if (now - mcBoardT > 90) { mcBoardT = now; mcUpdateBoard(); }
     MC3D.draw(now, dt, scene);
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) engineStop(); else if (mcRace && !mcRace.finished && !mcRace.rewind && !mcPaused) engineStart(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) engineStop(); else if ((mcRoll || (mcRace && !mcRace.finished && !mcRace.rewind)) && !mcPaused) engineStart(); });
 
   // 잔디 위 순위판: 앞선 차부터, 남은 랩 수
   function mcUpdateBoard() {
