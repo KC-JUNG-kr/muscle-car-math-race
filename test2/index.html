@@ -2558,7 +2558,7 @@
 
         <div class="event-selectors-grid" id="eventSelectorsGrid">
           <label class="event-picker-item" data-ev="draft">
-            <div class="event-picker-left"><span>💨</span><span id="pickLbl-draft">드래프팅</span></div>
+            <div class="event-picker-left"><span>💨</span><span id="pickLbl-draft">드리프팅</span></div>
             <span class="ev-lock">🔒</span><input type="checkbox" id="ev-draft" onchange="onEventToggle('draft')" />
           </label>
           <label class="event-picker-item" data-ev="heat">
@@ -4217,7 +4217,7 @@
       hudRound: (r, n, d) => `${r}/${n}회 · ${d}랩`, hudLeft: d => `${d}랩 남음`, chipDist: d => `${d}랩`, recDist: (r, d) => `${r}회 · ${d}랩`,
       crashOne: n => `${n} 이번 회 절반, 다음 회 쉼`, crashOneSay: n => `${n} 님의 차가 부딪쳤습니다! 피트에 들어가 다음 회까지 쉽니다.`,
       evCap2: { draft: (n, v) => `${n} 이번 회 +20 → ${v}`, heat: (n, v) => `${n} 이번 회 −30 → ${v}`, pit: n => `${n} 이번 회 거리 절반`, tire: (n, v) => `${n} −20 → ${v}`, out: n => `${n} 이번 경기 포기`, turbo: (n, v) => `${n} 이번 회 +50 → ${v}` },
-      evPhrase2: { draft: n => `${n} 님이 앞차 뒤에 붙어 바람을 피합니다. 이번 회 20 가속!`, heat: n => `${n} 님의 엔진이 과열됐습니다. 이번 회 30 감속.`, pit: n => `${n} 님이 피트에 들어갑니다. 이번 회는 절반만 갑니다.`, tire: n => `${n} 님의 타이어가 손상됐습니다. 20 감속합니다.`, out: n => `${n} 님이 이번 경기를 포기합니다.`, turbo: n => `${n} 님 터보 부스트! 이번 회 50 가속!` },
+      evPhrase2: { draft: n => `${n} 님이 뒷바퀴를 미끄러뜨리며 곡선을 돕니다. 이번 회 20 가속!`, heat: n => `${n} 님의 엔진이 과열됐습니다. 이번 회 30 감속.`, pit: n => `${n} 님이 피트에 들어갑니다. 이번 회는 절반만 갑니다.`, tire: n => `${n} 님의 타이어가 손상됐습니다. 20 감속합니다.`, out: n => `${n} 님이 이번 경기를 포기합니다.`, turbo: n => `${n} 님 터보 부스트! 이번 회 50 가속!` },
       tmAsk: () => '타임머신을 작동할까요? 문제를 풀기 전으로 돌아가 새 문제에 다시 도전합니다.'
     },
     en: {
@@ -4231,7 +4231,7 @@
       hudRound: (r, n, d) => `${r}/${n} · ${d} laps`, hudLeft: d => `${d} to go`, chipDist: d => `${d}L`, recDist: (r, d) => `${r} rounds · ${d} laps`,
       crashOne: n => `${n}: half distance, rests next round`, crashOneSay: n => `${n} crashed! Into the pits, resting through the next round.`,
       evCap2: { draft: (n, v) => `${n} +20 this round → ${v}`, heat: (n, v) => `${n} −30 this round → ${v}`, pit: n => `${n}: half distance this round`, tire: (n, v) => `${n} −20 → ${v}`, out: n => `${n} is out of this race`, turbo: (n, v) => `${n} +50 this round → ${v}` },
-      evPhrase2: { draft: n => `${n} tucks in behind the car ahead. Plus 20 this round!`, heat: n => `${n}'s engine is overheating. Minus 30 this round.`, pit: n => `${n} pits. Half distance this round.`, tire: n => `${n} has a damaged tire. Minus 20.`, out: n => `${n} retires from this race.`, turbo: n => `Turbo boost for ${n}! Plus 50 this round!` },
+      evPhrase2: { draft: n => `${n} drifts through the corner. Plus 20 this round!`, heat: n => `${n}'s engine is overheating. Minus 30 this round.`, pit: n => `${n} pits. Half distance this round.`, tire: n => `${n} has a damaged tire. Minus 20.`, out: n => `${n} retires from this race.`, turbo: n => `Turbo boost for ${n}! Plus 50 this round!` },
       tmAsk: () => 'Use the time machine? You go back to before this question and try a new one.'
     },
     es: {
@@ -4245,7 +4245,7 @@
       hudRound: (r, n, d) => `${r}/${n} · ${d} v.`, hudLeft: d => `Faltan ${d}`, chipDist: d => `${d}v`, recDist: (r, d) => `${r} rondas · ${d} v.`,
       crashOne: n => `${n}: media distancia, descansa la próxima`, crashOneSay: n => `¡${n} ha chocado! Entra en boxes y descansa hasta la próxima ronda.`,
       evCap2: { draft: (n, v) => `${n} +20 esta ronda → ${v}`, heat: (n, v) => `${n} −30 esta ronda → ${v}`, pit: n => `${n}: media distancia esta ronda`, tire: (n, v) => `${n} −20 → ${v}`, out: n => `${n} abandona esta carrera`, turbo: (n, v) => `${n} +50 esta ronda → ${v}` },
-      evPhrase2: { draft: n => `${n} se pega al coche de delante. ¡Más 20 esta ronda!`, heat: n => `El motor de ${n} se recalienta. Menos 30 esta ronda.`, pit: n => `${n} entra en boxes. Media distancia esta ronda.`, tire: n => `${n} tiene un neumático dañado. Menos 20.`, out: n => `${n} abandona esta carrera.`, turbo: n => `¡Turbo para ${n}! ¡Más 50 esta ronda!` },
+      evPhrase2: { draft: n => `${n} derrapa en la curva. ¡Más 20 esta ronda!`, heat: n => `El motor de ${n} se recalienta. Menos 30 esta ronda.`, pit: n => `${n} entra en boxes. Media distancia esta ronda.`, tire: n => `${n} tiene un neumático dañado. Menos 20.`, out: n => `${n} abandona esta carrera.`, turbo: n => `¡Turbo para ${n}! ¡Más 50 esta ronda!` },
       tmAsk: () => '¿Usar la máquina del tiempo? Vuelves a antes de esta pregunta y pruebas con una nueva.'
     },
     pt: {
@@ -4259,7 +4259,7 @@
       hudRound: (r, n, d) => `${r}/${n} · ${d} v.`, hudLeft: d => `Faltam ${d}`, chipDist: d => `${d}v`, recDist: (r, d) => `${r} rodadas · ${d} v.`,
       crashOne: n => `${n}: meia distância, descansa a próxima`, crashOneSay: n => `${n} bateu! Entra nos boxes e descansa até a próxima rodada.`,
       evCap2: { draft: (n, v) => `${n} +20 nesta rodada → ${v}`, heat: (n, v) => `${n} −30 nesta rodada → ${v}`, pit: n => `${n}: meia distância nesta rodada`, tire: (n, v) => `${n} −20 → ${v}`, out: n => `${n} abandona esta corrida`, turbo: (n, v) => `${n} +50 nesta rodada → ${v}` },
-      evPhrase2: { draft: n => `${n} cola no carro da frente. Mais 20 nesta rodada!`, heat: n => `O motor de ${n} superaqueceu. Menos 30 nesta rodada.`, pit: n => `${n} entra nos boxes. Meia distância nesta rodada.`, tire: n => `${n} está com o pneu danificado. Menos 20.`, out: n => `${n} abandona esta corrida.`, turbo: n => `Turbo para ${n}! Mais 50 nesta rodada!` },
+      evPhrase2: { draft: n => `${n} faz a curva de lado, derrapando. Mais 20 nesta rodada!`, heat: n => `O motor de ${n} superaqueceu. Menos 30 nesta rodada.`, pit: n => `${n} entra nos boxes. Meia distância nesta rodada.`, tire: n => `${n} está com o pneu danificado. Menos 20.`, out: n => `${n} abandona esta corrida.`, turbo: n => `Turbo para ${n}! Mais 50 nesta rodada!` },
       tmAsk: () => 'Usar a máquina do tempo? Você volta para antes desta pergunta e tenta uma nova.'
     },
     ja: {
@@ -4273,11 +4273,17 @@
       hudRound: (r, n, d) => `${r}/${n}回 · ${d}周`, hudLeft: d => `残り${d}周`, chipDist: d => `${d}周`, recDist: (r, d) => `${r}回 · ${d}周`,
       crashOne: n => `${n} 今回は半分、次は休み`, crashOneSay: n => `${n}さんの車がぶつかりました！ピットに入り、次の回まで休みます。`,
       evCap2: { draft: (n, v) => `${n} 今回+20 → ${v}`, heat: (n, v) => `${n} 今回−30 → ${v}`, pit: n => `${n} 今回の距離は半分`, tire: (n, v) => `${n} −20 → ${v}`, out: n => `${n} このレースはリタイア`, turbo: (n, v) => `${n} 今回+50 → ${v}` },
-      evPhrase2: { draft: n => `${n}さんが前の車のすぐ後ろで風をよけます。今回20加速！`, heat: n => `${n}さんのエンジンがオーバーヒート。今回30減速。`, pit: n => `${n}さんがピットに入ります。今回は半分だけ進みます。`, tire: n => `${n}さんのタイヤが破損しました。20減速します。`, out: n => `${n}さんがこのレースをリタイアします。`, turbo: n => `${n}さん、ターボブースト！今回50加速！` },
+      evPhrase2: { draft: n => `${n}さんが後輪をすべらせてコーナーを回ります。今回20加速！`, heat: n => `${n}さんのエンジンがオーバーヒート。今回30減速。`, pit: n => `${n}さんがピットに入ります。今回は半分だけ進みます。`, tire: n => `${n}さんのタイヤが破損しました。20減速します。`, out: n => `${n}さんがこのレースをリタイアします。`, turbo: n => `${n}さん、ターボブースト！今回50加速！` },
       tmAsk: () => 'タイムマシンを使いますか？問題を解く前に戻り、新しい問題に挑戦します。'
     }
   };
   Object.keys(MC_I18N2).forEach(code => { if (I18N[code]) Object.assign(I18N[code], MC_I18N2[code]); });
+  // 이벤트 이름: 드래프팅 → 드리프팅
+  Object.assign(I18N.ko.evName, { draft: '드리프팅' }); Object.assign(I18N.ko.evTitle, { draft: '드리프팅!' });
+  Object.assign(I18N.en.evName, { draft: 'Drifting' }); Object.assign(I18N.en.evTitle, { draft: 'Drifting!' });
+  Object.assign(I18N.es.evName, { draft: 'Derrape' }); Object.assign(I18N.es.evTitle, { draft: '¡Derrape!' });
+  Object.assign(I18N.pt.evName, { draft: 'Drift' }); Object.assign(I18N.pt.evTitle, { draft: 'Drift!' });
+  Object.assign(I18N.ja.evName, { draft: 'ドリフト' }); Object.assign(I18N.ja.evTitle, { draft: 'ドリフト！' });
 
   var tempLang = 'en';
 
@@ -5745,7 +5751,7 @@
     syncPodiumButtonsLayoutAndText();
   }
 
-  // 이벤트 종류: 드래프팅, 엔진과열, 피트스톱, 타이어 손상, 충돌, 포기 / 유료: 터보 부스트, 타임머신
+  // 이벤트 종류: 드리프팅(draft), 엔진과열, 피트스톱, 타이어 손상, 충돌, 포기 / 유료: 터보 부스트, 타임머신
   const EVENT_KEYS = ['draft', 'heat', 'pit', 'tire', 'crash', 'out', 'turbo', 'timemachine'];
   const PRO_EVENT_KEYS = ['turbo', 'timemachine'];
   function isEventLocked(key) { return PRO_EVENT_KEYS.includes(key) && !isProUser(); }
@@ -9223,7 +9229,9 @@
       const G = mcGame, e = attract ? null : G.ev, vi = attract ? 0 : G.view, over = !attract && G.over, still = !attract && G.phase === 'grid';
       stepPack(now, dt, false);
       const abs = !!e && (e.type === 'pit' || e.type === 'crash' || e.type === 'out');
-      const dr = e && e.type === 'draft' && e.j >= 0 ? e : null;
+      const dr = e && e.type === 'draft' ? e : null;   // 드리프팅
+      // 미끄러지는 정도 0~1: 재빨리 미끄러졌다가 끝에 바로 섬
+      const dq = dr ? dr.s / dr.dur : 1, da = dq < 0.2 ? dq / 0.2 : dq > 0.72 ? Math.max(0, 1 - (dq - 0.72) / 0.28) : 1, slip = dr ? da * da * (3 - 2 * da) : 0;
       const big = over ? 1 + 2.4 * blend : 1;
       streaks.visible = false; crew.visible = false;
       cars.forEach((car, i) => {
@@ -9241,16 +9249,12 @@
         else if (parked) toPit(i, 1);
         else {
           let x = pack + off[i], lat = laneOf(i), roll = 0;
-          if (dr && (i === dr.i || i === dr.j)) {
-            // 드래프팅: 앞차 바로 뒤에 붙었다가 빠져나옴
-            const s = dr.s / dr.dur, q = s < 0.25 ? s / 0.25 : s > 0.72 ? 1 - (s - 0.72) / 0.28 : 1, k = q * q * (3 - 2 * q);
-            if (i === dr.i) lat += (laneOf(dr.j) - lat) * k;
-            else { const near = pack + off[dr.i] + 7.5; x += (near - x) * k; }
-          }
+          if (dr && i === dr.i) lat += 1.1 * slip;   // 드리프팅: 바깥으로 조금 밀려남
           if (me && e.type === 'tire' && e.s < e.dur) { roll = Math.sin(now / 45) * 0.08; lat += Math.sin(now / 160) * 0.35; }
           place(i, x / LT, lat, roll);
+          if (dr && i === dr.i) car.rotateY(0.5 * slip + Math.sin(now / 130) * 0.03 * slip);   // 앞은 안쪽, 뒤는 바깥쪽으로
           turn = x * 0.25 * 9;
-          if (dr && i === dr.i || me && e.type === 'turbo') {
+          if (me && e.type === 'turbo') {
             streaks.visible = true; streaks.position.copy(car.position); streaks.quaternion.copy(car.quaternion);
             streaks.children.forEach(o => { o.position.x = 5.5 - ((o.userData.p + e.s * 1.8) % 1) * 14; });
           }
@@ -9261,6 +9265,7 @@
           const ty = me ? e.type : 'out', at3 = (a, b, c) => tmp.set(a, b, c).applyQuaternion(car.quaternion).add(car.position), few = level ? 1 : 0.5;
           if ((ty === 'heat' && e.s < e.dur || ty === 'out') && Math.random() < (me ? dt * 26 : dt * 3) * few) puff(at3(1.6 + Math.random() * 0.5, 1.35, (Math.random() - 0.5) * 1.1), ty === 'heat' ? 0xe8e8e8 : 0x6a6a6a, 1.3, 2.2, 1.1);
           if (ty === 'tire' && e.s < e.dur && Math.random() < dt * 30 * few) puff(at3(-1.5, 0.3, 0.95), 0xb9b9b9, 1, 0.8, 0.8);
+          if (ty === 'draft' && slip > 0.15 && Math.random() < dt * 60 * few) puff(at3(-1.5, 0.3, Math.random() < 0.5 ? 0.95 : -0.95), 0xe6e6e6, 1.3, 0.9, 1);
           if (ty === 'turbo' && e.s < e.dur && Math.random() < dt * 20 * few) puff(at3(-4, 0.5, 0), 0xffa040, 0.9, 0.4, 0.45);
           if (ty === 'crash' && e.hit) {
             const q = e.s - MC_CRASH_HIT;
@@ -9309,7 +9314,9 @@
         c.visible = false;
         ck.userData.hoodM.color.copy(c.userData.body.color); ck.userData.lineM.color.copy(c.userData.stripe.color);
         ck.position.copy(c.position); ck.quaternion.copy(c.quaternion);
-        ckWheel.rotation.x = (bend > 0.001 ? 0.42 : 0) * Math.min(1, bend * 6) + Math.sin(now / 420) * 0.03 + (e && e.type === 'tire' ? Math.sin(now / 60) * 0.16 : 0);
+        // 핸들: 왼쪽으로 도는 곡선에서만 시계 반대 방향, 드리프팅 때는 반대로(시계 방향) 꺾음. 직선에서는 가운데
+        const left = bend > 0.001 ? 0.45 * Math.min(1, bend * 6) + Math.sin(now / 420) * 0.02 * Math.min(1, bend * 6) + (e && e.type === 'tire' ? Math.abs(Math.sin(now / 60)) * 0.16 : 0) : 0;
+        ckWheel.rotation.x = -left * (1 - slip) + 1.05 * slip;   // 음수 = 시계 반대 방향
         const g = (v, max) => Math.PI * 0.75 - Math.PI * 1.5 * Math.max(0, Math.min(1, v / max));
         ckNeedle[0].rotation.x = -g(G.v, 400); ckNeedle[1].rotation.x = -g(1.5 + (G.v % 90) / 90 * 4 + (G.v > 100 ? 1 : 0), 8);
       }
@@ -9363,6 +9370,13 @@
       toGrid() { pack = 0; off.fill(0); stepPack(0, 0, true); curKey = ''; },
       // 피트·충돌·포기 장면은 결승선 앞에서 시작하도록 무리 전체를 옮김
       toLine(i) { pack = Math.floor(pack / LT) * LT - off[i]; },
+      // 드리프팅은 곡선에서만: 곡선이 막 시작되는 곳이 아니면 가장 가까운 곡선 입구로 옮김
+      toCurve(i) {
+        const x = (((pack + off[i]) % LT) + LT) % LT, C = [H, LT - H - LA];
+        if (C.some(c => x > c - 6 && x < c + 14)) return;
+        const c = x < C[0] ? C[0] : x < C[1] ? C[1] : C[0] + LT;
+        pack += c + 2 - x; curKey = '';
+      },
       attach(el, isAttract) { host = el; attract = !!isAttract; curKey = ''; if (mcStage.parentElement !== el) { el.innerHTML = ''; el.appendChild(mcStage); } mcStage.classList.toggle('attract', attract); mcCaption(''); mcSkipEl.style.display = 'none'; mcBoardEl.style.opacity = 0; setCars(); resize(); },
       setLook(n) { night = !!n; if (ok) mood(); }
     };
@@ -9565,6 +9579,7 @@
       e.noRest = !!other && rest === 0;
     }
     if (['pit', 'crash', 'out'].includes(e.type)) MC3D.toLine(e.i);
+    if (e.type === 'draft') MC3D.toCurve(e.i);
     mcGame.ev = e;
     // 효과
     if (e.type === 'draft') p.bonus = 20;
@@ -9579,7 +9594,7 @@
       mcCaption(L.evTitle[e.type], L.evCap2[e.type](nm, mcEff(p)));
       announce(L.evPhrase2[e.type](p.name, mcEff(p)), true, true);
       if (e.type === 'turbo') { sfxRocket(1.3); mcFlash('+50', true); }
-      else if (e.type === 'draft') { mcNoise(2.2, 500, 1500, 0.14); mcFlash('+20', true); }
+      else if (e.type === 'draft') { sfxBrake(2.4, 0.07); mcNoise(2.4, 2600, 1700, 0.07); mcFlash('+20', true); }
       else if (e.type === 'tire') { mcNoise(0.18, 1200, 120, 0.7, 'lowpass'); mcNoise(1.2, 2600, 1500, 0.09); mcFlash('−20', false); }
       else if (e.type === 'pit') { mcNoise(0.8, 2400, 1600, 0.09); setTimeout(() => sfxWrench(), 1700); }
       else { mcNoise(2, 5000, 2500, 0.09); if (e.type === 'heat') mcFlash('−30', false); }
