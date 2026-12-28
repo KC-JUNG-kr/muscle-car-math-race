@@ -6172,6 +6172,8 @@
   let resumePromise = null;
   let verifyTimer = null;
   let lastRebuildAt = 0;
+  // 백그라운드에 다녀왔거나 소리 장치가 멈춘 것이 확인되면 true. 다음 터치 때 소리 장치를 새로 만듦
+  let audioStale = false;
 
   function createFreshAudioContext() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -6182,6 +6184,7 @@
         if (ctx.state === 'interrupted') {
           try { resumeCtxOnce(ctx); } catch (e) {}
         }
+        if (ctx === audioCtx && ctx.state === 'running') engineRecover();
       };
       return ctx;
     } catch (e) {
@@ -6238,10 +6241,13 @@
   }
 
   // 죽은 컨텍스트를 버리고 새로 만든다 (iOS는 죽어도 closed가 되지 않아서 필요)
+  // 반드시 터치 안에서 불러야 함 (터치 밖에서 만들면 폰이 소리를 막음)
   function rebuildAudioContext() {
     const now = Date.now();
-    if (now - lastRebuildAt < 1500) return audioCtx;
+    if (now - lastRebuildAt < 700) return audioCtx;
     lastRebuildAt = now;
+    audioStale = false;
+    if (verifyTimer) { clearTimeout(verifyTimer); verifyTimer = null; }
 
     const old = audioCtx;
     audioCtx = null;
@@ -6254,10 +6260,11 @@
       } catch (e) {}
     }
     audioCtx = createFreshAudioContext();
+    engineRecover();
     return audioCtx;
   }
 
-  // 터치 약 0.5초 뒤 "running 상태 + 시계(currentTime)가 실제로 흐르는지" 확인, 아니면 재생성
+  // 터치 약 0.5초 뒤 "running 상태 + 시계(currentTime)가 실제로 흐르는지" 확인, 아니면 다음 터치 때 재생성
   function scheduleAudioVerify() {
     if (verifyTimer) return;
     const ctx = audioCtx;
@@ -6268,7 +6275,7 @@
       const cur = audioCtx;
       if (!cur || cur !== ctx) return;
       const alive = cur.state === 'running' && (cur.currentTime - ct0) > 0.15;
-      if (!alive) rebuildAudioContext();
+      if (!alive) audioStale = true;
     }, 500);
   }
 
@@ -6297,21 +6304,32 @@
   }
 
   // 사용자 터치 안에서 동기적으로 실행되어야 iOS가 허용함 (여기서 await 금지)
-  function unlockAudioContext() {
+  function unlockAudioContext(ev) {
     try {
+      // 폰은 손가락을 뗄 때(touchend·click)만 소리를 허락하므로, 새로 만드는 것은 그때만
+      const allowed = !!ev && (ev.type === 'click' || ev.type === 'touchend' || ev.type === 'keydown');
+      if (allowed && audioStale) rebuildAudioContext();
       const ctx = getAudioCtx();
       if (!ctx) return;
       if (ctx.state !== 'running') {
-        resumeCtxOnce(ctx);
+        // 앞선 요청이 아직 대기 중이어도 이 터치 안에서 다시 요청해야 허락됨
+        if (allowed) { try { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+        else resumeCtxOnce(ctx);
       }
       playSilentBlip(ctx);
-      scheduleAudioVerify();
+      if (allowed) scheduleAudioVerify();
     } catch (e) {}
   }
 
-  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evtName => {
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach(evtName => {
     window.addEventListener(evtName, unlockAudioContext, { passive: true, capture: true });
   });
+
+  // 백그라운드에 다녀왔는지 기록. 숨김 신호를 안 주는 앱 화면도 있어, 1초 시계가 오래 멈췄는지도 봄
+  document.addEventListener('visibilitychange', () => { if (document.hidden) audioStale = true; });
+  window.addEventListener('pagehide', () => { audioStale = true; });
+  let audioTickAt = Date.now();
+  setInterval(() => { const now = Date.now(); if (now - audioTickAt > 4000) audioStale = true; audioTickAt = now; }, 1000);
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
@@ -9691,6 +9709,11 @@
       trem.connect(sh); sh.connect(lp); lp.connect(out); out.connect(ctx.destination);
       engineNodes = { ctx, osc, lfo, lp, out };
     } catch (e) { engineNodes = null; }
+  }
+  // 소리 장치가 새로 만들어졌거나 되살아났을 때: 달리는 중이면 엔진음을 다시 켬
+  function engineRecover() {
+    if (engineNodes && engineNodes.ctx !== audioCtx) engineNodes = null;
+    if (engineWant && !engineNodes) engineStart();
   }
   function engineSetSpeed(v) {
     if (!engineNodes) return;
