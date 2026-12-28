@@ -2291,6 +2291,8 @@
     #quizModal .modal-card { pointer-events: auto; }
     body.quiz-on .header, body.quiz-on .control-panel, body.quiz-on #startShareBtn { pointer-events: none; }
     @media (max-height: 700px) { .legend-bar { display: none !important; } #quizModal .key-btn { min-height: 38px; height: 38px; } #quizModal .quiz-submit-full { min-height: 42px; } }
+    /* 연속 기록 팝업: 시상식 위에 떠도 비치지 않게 원래 배경 */
+    #streakModal .streak-card { background: radial-gradient(ellipse at 50% 40%, #1d2b52 0%, #0b1226 75%); }
     #boardMoveRuleNote { white-space: pre-line; }
     .race-setting-row select { min-width: 0; }
     #quizModeRow, .mc2-hide { display: none !important; }
@@ -2471,7 +2473,7 @@
     <div class="modal-card">
       <h2 class="modal-title settings-title-row"><span class="streak-slot"><span class="streak-badge" id="streakBadge" style="visibility:hidden"></span></span><span id="settingsModalTitle">⚙️ 게임 설정</span><span class="streak-slot"></span></h2>
       <div class="app-mode-switch" id="appModeSwitch">
-        <button type="button" data-mode="game" id="btnModeGame" onclick="setAppMode('game')">🏁 보드게임</button>
+        <button type="button" data-mode="game" id="btnModeGame" onclick="setAppMode('game')">🏁 레이스 게임</button>
         <button type="button" data-mode="challenge" id="btnModeChallenge" onclick="setAppMode('challenge')">⏱️ 스피드 챌린지</button>
       </div>
 
@@ -4579,7 +4581,7 @@
     setTxt('lblEndOnFirstFinish', L.lblEndOnFirstFinish);
     setTxt('btnSettingsCancel', L.btnCancel);
     setTxt('btnSettingsStart', L.btnStart);
-    // 시작 버튼 이름은 선택한 모드에 맞게 다시 (보드게임 시작 / 스피드 챌린지 시작)
+    // 시작 버튼 이름은 선택한 모드에 맞게 다시 (레이스 시작 / 스피드 챌린지 시작)
     try { if (typeof applyChallengeTexts === 'function') applyChallengeTexts(langOverride); } catch (e) {}
     setTxt('btnSettingsStats', L.btnStats);
     setTxt('lblUserReg', L.lblUserReg);
@@ -10228,7 +10230,7 @@
     });
   }
 
-  // ===== 연속 기록: 하루 한 판 이상(보드게임 완주 또는 챌린지 채점) 하면 그날 기록, 기기 기준 =====
+  // ===== 연속 기록: 하루 한 판 이상(레이스 게임 완주 또는 챌린지 채점) 하면 그날 기록, 기기 기준 =====
   const STREAK_KEY = 'mcr_streak_v1';
   const STREAK_TXT = {
     // num: 연속 2일 이상 / first: 처음 1일째 / again: 끊겼다가 다시 1일째
@@ -10547,23 +10549,23 @@
   const SHARE_APP = 'Muscle Car Math Race', SHARE_ICON = '🏁';
   const SHARE_TXT = {
     ko: { start: '📤 친구에게 알려주기', btn: '📤 결과 공유하기', gateTitle: '👨‍👩‍👧 어른이 확인해 주세요', gateSub: '공유는 다른 앱으로 내용을 보내는 기능이에요.\n아래 글자를 숫자로 입력해 주세요.', wrong: '숫자가 맞지 않아요. 다시 확인해 주세요.', ok: '공유하기', cancel: '취소', copied: '복사했어요! 원하는 곳에 붙여넣기 하세요.',
-      app: () => `${SHARE_ICON} ${SHARE_APP} — 머슬카 레이스로 사칙연산을 연습하는 수학 보드게임이에요! 곧 Google Play에서 만나요.`,
+      app: () => `${SHARE_ICON} ${SHARE_APP} — 머슬카 레이스로 사칙연산을 연습하는 수학 레이스 게임이에요! 곧 Google Play에서 만나요.`,
       rank: (x, lv) => `${SHARE_ICON} ${SHARE_APP} ${shareCN()} 세계 순위 상위 ${x}% 이내! (최고 ${lv})`,
       result: (lv, sc, pass) => pass ? `${SHARE_ICON} ${SHARE_APP} ${shareCN()} ${lv} 통과! ${sc}점 🎉` : `${SHARE_ICON} ${SHARE_APP} ${shareCN()} ${lv} 도전 중! ${sc}점 💪` },
     en: { start: '📤 Tell a friend', btn: '📤 Share result', gateTitle: '👨‍👩‍👧 Grown-ups only', gateSub: 'Sharing sends this to another app.\nType the number written below in digits.', wrong: "That number isn't right. Please try again.", ok: 'Share', cancel: 'Cancel', copied: 'Copied! Paste it wherever you like.',
-      app: () => `${SHARE_ICON} ${SHARE_APP} — a math board game where you practice arithmetic in a muscle car race! Coming soon to Google Play.`,
+      app: () => `${SHARE_ICON} ${SHARE_APP} — a math race game where you practice arithmetic in a muscle car race! Coming soon to Google Play.`,
       rank: (x, lv) => `${SHARE_ICON} ${SHARE_APP} ${shareCN()}: Top ${x}% in the world! (Best ${lv})`,
       result: (lv, sc, pass) => pass ? `${SHARE_ICON} ${SHARE_APP} ${shareCN()}: cleared ${lv} with ${sc} points! 🎉` : `${SHARE_ICON} ${SHARE_APP} ${shareCN()}: taking on ${lv} — ${sc} points! 💪` },
     es: { start: '📤 Contar a un amigo', btn: '📤 Compartir resultado', gateTitle: '👨‍👩‍👧 Solo para adultos', gateSub: 'Compartir envía esto a otra app.\nEscribe en cifras el número de abajo.', wrong: 'El número no es correcto. Inténtalo de nuevo.', ok: 'Compartir', cancel: 'Cancelar', copied: '¡Copiado! Pégalo donde quieras.',
-      app: () => `${SHARE_ICON} ${SHARE_APP}: ¡un juego de mesa de matemáticas para practicar cálculo en una carrera de muscle cars! Muy pronto en Google Play.`,
+      app: () => `${SHARE_ICON} ${SHARE_APP}: ¡un juego de carreras de matemáticas para practicar cálculo en una carrera de muscle cars! Muy pronto en Google Play.`,
       rank: (x, lv) => `${SHARE_ICON} ${SHARE_APP} ${shareCN()}: ¡Top ${x} % del mundo! (Mejor: ${lv})`,
       result: (lv, sc, pass) => pass ? `${SHARE_ICON} ${SHARE_APP} ${shareCN()}: ¡superé ${lv} con ${sc} puntos! 🎉` : `${SHARE_ICON} ${SHARE_APP} ${shareCN()}: ¡intentando ${lv}! ${sc} puntos 💪` },
     pt: { start: '📤 Contar a um amigo', btn: '📤 Compartilhar resultado', gateTitle: '👨‍👩‍👧 Só para adultos', gateSub: 'Compartilhar envia isto para outro app.\nDigite em algarismos o número escrito abaixo.', wrong: 'O número não está certo. Tente de novo.', ok: 'Compartilhar', cancel: 'Cancelar', copied: 'Copiado! Cole onde quiser.',
-      app: () => `${SHARE_ICON} ${SHARE_APP}: um jogo de tabuleiro de matemática para praticar contas numa corrida de muscle cars! Em breve no Google Play.`,
+      app: () => `${SHARE_ICON} ${SHARE_APP}: um jogo de corrida de matemática para praticar contas numa corrida de muscle cars! Em breve no Google Play.`,
       rank: (x, lv) => `${SHARE_ICON} ${SHARE_APP} ${shareCN()}: Top ${x}% do mundo! (Melhor: ${lv})`,
       result: (lv, sc, pass) => pass ? `${SHARE_ICON} ${SHARE_APP} ${shareCN()}: passei ${lv} com ${sc} pontos! 🎉` : `${SHARE_ICON} ${SHARE_APP} ${shareCN()}: tentando ${lv}! ${sc} pontos 💪` },
     ja: { start: '📤 友だちに教える', btn: '📤 結果をシェア', gateTitle: '👨‍👩‍👧 大人の方が確認してください', gateSub: 'シェアは内容を別のアプリに送る機能です。\n下の漢数字を数字で入力してください。', wrong: '数字が違います。もう一度確認してください。', ok: 'シェア', cancel: 'キャンセル', copied: 'コピーしました！好きな所に貼り付けてください。',
-      app: () => `${SHARE_ICON} ${SHARE_APP} — マッスルカーレースで計算を練習する算数ボードゲーム！まもなくGoogle Playで公開。`,
+      app: () => `${SHARE_ICON} ${SHARE_APP} — マッスルカーレースで計算を練習する算数レースゲーム！まもなくGoogle Playで公開。`,
       rank: (x, lv) => `${SHARE_ICON} ${SHARE_APP} ${shareCN()} 世界ランキング上位${x}%以内！（最高 ${lv}）`,
       result: (lv, sc, pass) => pass ? `${SHARE_ICON} ${SHARE_APP} ${shareCN()} ${lv} クリア！${sc}点 🎉` : `${SHARE_ICON} ${SHARE_APP} ${shareCN()} ${lv} に挑戦中！${sc}点 💪` }
   };
@@ -11013,9 +11015,9 @@
   // ---- 챌린지 모드 문구 (5개 언어) ----
   const CH_I18N = {
     ko: {
-      modeGame: '🏁 보드게임', modeChallenge: '⏱️ 스피드 챌린지', nickLabel: '2. 챌린지 별명 선택',
+      modeGame: '🏁 레이스 게임', modeChallenge: '⏱️ 스피드 챌린지', nickLabel: '2. 챌린지 별명 선택',
       nickNone: '등록된 별명이 없습니다. 위 1번에서 별명을 먼저 등록하세요.', nickNote: '* 기록은 별명별로 이 기기에 저장됩니다.',
-      startBtn: '스피드 챌린지 시작', gameStartBtn: '보드게임 시작', needNickTitle: '별명을 먼저 등록하세요', title: '챌린지', exit: '✕ 나가기', myLevel: '내 단계', go: '도전!',
+      startBtn: '스피드 챌린지 시작', gameStartBtn: '레이스 시작', needNickTitle: '별명을 먼저 등록하세요', title: '챌린지', exit: '✕ 나가기', myLevel: '내 단계', go: '도전!',
       perQ: s => `문제당 ${s}초`, qCount: '20문제 · 18문제 이상 맞히면 통과', example: '예시',
       stTest: lv => `★ 레벨 테스트 · 통과하면 ${lv}단계까지 한 번에 통과`, stCleared: b => `⭐ 통과 · 최고 ${b}점`, stOpen: '도전할 수 있어요',
       stLocked: n => `🔒 ${n}단계를 통과해야 도전할 수 있어요`, stPaid: '🔒 유료 (50단계부터)',
@@ -11029,9 +11031,9 @@
       ops: ['한 자리 덧셈', '한 자리 뺄셈·덧뺄 섞기', '두 자리 ± 한 자리', '두 자리 ± 두 자리', '덧셈·뺄셈 종합', '곱셈 (구구단)', '나눗셈', '사칙 섞기', '두 자리 × ÷ 한 자리', '두 자리 × 두 자리']
     },
     en: {
-      modeGame: '🏁 Board Game', modeChallenge: '⏱️ Speed Challenge', nickLabel: '2. Choose your nickname',
+      modeGame: '🏁 Race Game', modeChallenge: '⏱️ Speed Challenge', nickLabel: '2. Choose your nickname',
       nickNone: 'No nickname yet. Register one in step 1 above.', nickNote: '* Progress is saved on this device for each nickname.',
-      startBtn: 'Start Speed Challenge', gameStartBtn: 'Start Board Game', needNickTitle: 'Register a nickname first', title: 'Challenge', exit: '✕ Exit', myLevel: 'My level', go: 'Go!',
+      startBtn: 'Start Speed Challenge', gameStartBtn: 'Start Race', needNickTitle: 'Register a nickname first', title: 'Challenge', exit: '✕ Exit', myLevel: 'My level', go: 'Go!',
       perQ: s => `${s}s per question`, qCount: '20 questions · pass with 18+', example: 'Example',
       stTest: lv => `★ Level test · pass to clear up to level ${lv}`, stCleared: b => `⭐ Cleared · best ${b}`, stOpen: 'Ready to play',
       stLocked: n => `🔒 Clear level ${n} first`, stPaid: '🔒 Premium (level 50+)',
@@ -11045,9 +11047,9 @@
       ops: ['1-digit addition', '1-digit subtraction & mix', '2-digit ± 1-digit', '2-digit ± 2-digit', 'Add & subtract mix', 'Times tables', 'Division', 'Mixed operations', '2-digit × ÷ 1-digit', '2-digit × 2-digit']
     },
     es: {
-      modeGame: '🏁 Juego de tablero', modeChallenge: '⏱️ Desafío de velocidad', nickLabel: '2. Elige tu apodo',
+      modeGame: '🏁 Juego de carreras', modeChallenge: '⏱️ Desafío de velocidad', nickLabel: '2. Elige tu apodo',
       nickNone: 'Aún no hay apodos. Registra uno en el paso 1.', nickNote: '* El progreso se guarda en este dispositivo para cada apodo.',
-      startBtn: 'Empezar desafío', gameStartBtn: 'Empezar juego', needNickTitle: 'Primero registra un apodo', title: 'Desafío', exit: '✕ Salir', myLevel: 'Mi nivel', go: '¡Adelante!',
+      startBtn: 'Empezar desafío', gameStartBtn: 'Iniciar carrera', needNickTitle: 'Primero registra un apodo', title: 'Desafío', exit: '✕ Salir', myLevel: 'Mi nivel', go: '¡Adelante!',
       perQ: s => `${s} s por pregunta`, qCount: '20 preguntas · aprueba con 18+', example: 'Ejemplo',
       stTest: lv => `★ Prueba de nivel · aprueba para superar hasta el nivel ${lv}`, stCleared: b => `⭐ Superado · mejor ${b}`, stOpen: 'Listo para jugar',
       stLocked: n => `🔒 Supera primero el nivel ${n}`, stPaid: '🔒 Premium (nivel 50+)',
@@ -11061,9 +11063,9 @@
       ops: ['Suma de 1 cifra', 'Resta de 1 cifra y mezcla', '2 cifras ± 1 cifra', '2 cifras ± 2 cifras', 'Sumas y restas mezcladas', 'Tablas de multiplicar', 'División', 'Operaciones mezcladas', '2 cifras × ÷ 1 cifra', '2 cifras × 2 cifras']
     },
     pt: {
-      modeGame: '🏁 Jogo de tabuleiro', modeChallenge: '⏱️ Desafio de velocidade', nickLabel: '2. Escolha seu apelido',
+      modeGame: '🏁 Jogo de corrida', modeChallenge: '⏱️ Desafio de velocidade', nickLabel: '2. Escolha seu apelido',
       nickNone: 'Ainda não há apelidos. Cadastre um no passo 1.', nickNote: '* O progresso é salvo neste aparelho para cada apelido.',
-      startBtn: 'Começar desafio', gameStartBtn: 'Começar jogo', needNickTitle: 'Cadastre um apelido primeiro', title: 'Desafio', exit: '✕ Sair', myLevel: 'Meu nível', go: 'Vai!',
+      startBtn: 'Começar desafio', gameStartBtn: 'Iniciar corrida', needNickTitle: 'Cadastre um apelido primeiro', title: 'Desafio', exit: '✕ Sair', myLevel: 'Meu nível', go: 'Vai!',
       perQ: s => `${s} s por questão`, qCount: '20 questões · passa com 18+', example: 'Exemplo',
       stTest: lv => `★ Teste de nível · passe para concluir até o nível ${lv}`, stCleared: b => `⭐ Concluído · melhor ${b}`, stOpen: 'Pronto para jogar',
       stLocked: n => `🔒 Conclua o nível ${n} primeiro`, stPaid: '🔒 Premium (nível 50+)',
@@ -11077,9 +11079,9 @@
       ops: ['Adição de 1 algarismo', 'Subtração de 1 algarismo e mistura', '2 algarismos ± 1', '2 algarismos ± 2', 'Adição e subtração mistas', 'Tabuada', 'Divisão', 'Operações mistas', '2 algarismos × ÷ 1', '2 algarismos × 2']
     },
     ja: {
-      modeGame: '🏁 ボードゲーム', modeChallenge: '⏱️ スピードチャレンジ', nickLabel: '2. ニックネームを選ぶ',
+      modeGame: '🏁 レースゲーム', modeChallenge: '⏱️ スピードチャレンジ', nickLabel: '2. ニックネームを選ぶ',
       nickNone: 'ニックネームがありません。上の1で登録してください。', nickNote: '* 記録はニックネームごとにこの端末に保存されます。',
-      startBtn: 'スピードチャレンジ開始', gameStartBtn: 'ボードゲーム開始', needNickTitle: '先にニックネームを登録してください', title: 'チャレンジ', exit: '✕ 終了', myLevel: '自分の段階', go: 'チャレンジ！',
+      startBtn: 'スピードチャレンジ開始', gameStartBtn: 'レース開始', needNickTitle: '先にニックネームを登録してください', title: 'チャレンジ', exit: '✕ 終了', myLevel: '自分の段階', go: 'チャレンジ！',
       perQ: s => `1問${s}秒`, qCount: '20問・18問以上で合格', example: '例',
       stTest: lv => `★ レベルテスト・合格で${lv}段階まで一気にクリア`, stCleared: b => `⭐ クリア・最高${b}点`, stOpen: 'チャレンジできます',
       stLocked: n => `🔒 先に${n}段階をクリアしてください`, stPaid: '🔒 プレミアム（50段階から）',
@@ -11144,7 +11146,7 @@
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     set('btnModeGame', C.modeGame); set('btnModeChallenge', C.modeChallenge);
     set('lblChNick', C.nickLabel); set('chNickNone', C.nickNone); set('chNickNote', C.nickNote);
-    // 설정의 [시작] 버튼: 선택한 모드에 맞는 이름 (보드게임 시작 / 스피드 챌린지 시작)
+    // 설정의 [시작] 버튼: 선택한 모드에 맞는 이름 (레이스 시작 / 스피드 챌린지 시작)
     set('btnSettingsStart', appMode === 'challenge' ? C.startBtn : C.gameStartBtn);
     requestAnimationFrame(fitSettingsStartBtn);
     set('chKeyOk', ({ ko: '입력', en: 'ENTER', es: 'ENTRAR', pt: 'ENTRAR', ja: '入力' })[lang || config.lang] || '입력');
@@ -11365,7 +11367,7 @@
   const CH_AD_EVERY = 2;
   const CH_AD_COUNT_KEY = 'mcr_ch_ad_starts';
   const AD_LAST_SHOWN_KEY = 'mcr_ad_last_shown_at';
-  const AD_MIN_GAP_MS = 2 * 60 * 1000;      // 직전 광고(보드게임 포함) 후 2분 안에는 건너뜀
+  const AD_MIN_GAP_MS = 2 * 60 * 1000;      // 직전 광고(레이스 게임 포함) 후 2분 안에는 건너뜀
   const CH_AD_NOTICE_MS = 1000;             // 안내 후 1초 뒤 광고
   let chAdShowing = false;
   (function wrapNativeAdResult() {
@@ -11478,7 +11480,7 @@
     CH.timer = setInterval(tick, 50);
   }
   // 답 확인 없이 기록만 하고 [중지] [다음 문제] 팝업
-  // 챌린지에서 푼 문제도 학습 통계(보드게임과 같은 통계)에 기록 — 답할 때마다 1문제씩 (시간 초과 = 틀림, 중지해도 푼 문제까지 기록)
+  // 챌린지에서 푼 문제도 학습 통계(레이스 게임과 같은 통계)에 기록 — 답할 때마다 1문제씩 (시간 초과 = 틀림, 중지해도 푼 문제까지 기록)
   function chRecordStat(q, val) {
     try {
       const uid = CH.user && CH.user.id;
