@@ -2172,9 +2172,14 @@
     #mcBoard .sm { flex-direction: column; gap: 2px; }
     #mcBoard .sm em { width: 18px; height: 18px; font-size: 12px; }
     #mcCap { position: absolute; inset: 0 0 auto; z-index: 2; padding: 8px 10px 10px; text-align: center; color: #fff; background: rgba(13,16,20,0.8); pointer-events: none; }
-    #mcCap:empty { display: none; }
-    #mcCap strong { display: block; font-size: 18px; font-weight: 900; line-height: 1.2; }
-    #mcCap span { font-size: 16px; font-weight: 800; }
+    #mcCap2 { position: absolute; inset: 50% 0 auto; z-index: 2; padding: 5px 10px 6px; text-align: center; color: #fff; background: rgba(13,16,20,0.8); pointer-events: none; border-top: 4px solid #ffffff; margin-top: -2px; }
+    #mcCap:empty, #mcCap2:empty { display: none; }
+    #mcStage.split #mcCap { padding: 5px 10px 6px; }
+    #mcStage.split #mcCap, #mcCap2 { word-break: keep-all; text-wrap: balance; }
+    #mcStage.split #mcCap strong, #mcCap2 strong { display: inline; margin-right: 6px; }
+    #mcCap strong { display: block; }
+    #mcCap strong, #mcCap2 strong { font-size: 18px; font-weight: 900; line-height: 1.2; }
+    #mcCap span, #mcCap2 span { font-size: 16px; font-weight: 800; }
     #mcSkip { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; background: rgba(13,16,20,0.8); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; }
     #mcNo3d { display: none; position: absolute; inset: auto 12px 14px; text-align: center; color: #fff; font-size: 13.5px; font-weight: 800; text-shadow: 0 1px 2px #000; }
     #mcStage.no3d { background: #2f6b2c !important; }
@@ -2818,8 +2823,8 @@
         6: '6 × 6 (36칸)',
         5: '5 × 5 (25칸)'
       },
-      soloPos: (pos, goal, turns) => `${pos}/${goal} · ${turns}턴`,
-      soloDonePos: (turns) => `도착! ${turns}턴`,
+      soloPos: (pos, goal, turns) => `${pos}/${goal} · ${turns}회`,
+      soloDonePos: (turns) => `도착! ${turns}회`,
       soloDoneBadge: '완주',
       arrivedRow: '도착 완료!',
       arrivedCol: '도착',
@@ -2864,7 +2869,7 @@
       keyClear: '지움',
       quizSubmit: '✅ 정답 확인',
       bounceMsg: (remain) => `골인 지점을 지나쳐 남은 ${remain}칸만큼 뒤로 튕깁니다!`,
-      soloGoalMsg: (name, turns) => `축하합니다! ${name} 님이 ${turns}턴 만에 피라미드에 도착했습니다!`,
+      soloGoalMsg: (name, turns) => `축하합니다! ${name} 님이 ${turns}회 만에 피라미드에 도착했습니다!`,
       multiGoalMsg: (name, rank) => `축하합니다! ${name} 님이 ${rank}등으로 피라미드에 도착했습니다!`,
       catchUpLine: (p, o) => `${p}${josaIGa(p)} ${o}${josaEulReul(o)} 따라잡았습니다.`,
       overtakeLines: [
@@ -2891,11 +2896,11 @@
       nextTurnAI: (name) => `🤖 ${name} (AI) 차례입니다.`,
       nextTurnHuman: (name) => `${name} 님 차례입니다! 주사위를 굴려 보세요.`,
       nextTurnShort: (name) => `${name} 님 차례입니다.`,
-      soloContinue: (name, turns) => `${name} 님 도전 계속! (현재 ${turns}턴) 주사위를 굴려 보세요.`,
+      soloContinue: (name, turns) => `${name} 님 도전 계속! (현재 ${turns}회) 주사위를 굴려 보세요.`,
       podiumTitle: '🏆 낙타 레이스 최종 시상식 🏆',
       soloFinishBadge: '🏁 완주 기록',
-      soloFinishRecord: (turns) => `총 ${turns}턴 완주`,
-      soloFinishAnnounce: (name, turns) => `${name} 님이 총 ${turns}턴 만에 완주에 성공했습니다!`,
+      soloFinishRecord: (turns) => `총 ${turns}회 완주`,
+      soloFinishAnnounce: (name, turns) => `${name} 님이 총 ${turns}회 만에 완주에 성공했습니다!`,
       podiumWin: '완주 성공!',
       podiumLast: '사막 탐험 완료',
       podiumAnnounce: (winner) => `경기가 종료되었습니다! 우승자는 ${winner} 님입니다! 축하합니다!`,
@@ -3716,8 +3721,8 @@
       defaultAIName: '레이스봇',
       camelColors: ['네온그린', '오렌지', '옐로', '레드', '화이트', '핑크'],
       colorTitle: '자동차 색상 변경',
-      soloPos: (prog, turns) => `${prog} · ${turns}턴`,
-      soloGoalMsg: (name, turns) => `축하합니다! ${name} 님이 ${turns}턴 만에 결승선을 통과했습니다!`,
+      soloPos: (prog, turns) => `${prog} · ${turns}회`,
+      soloGoalMsg: (name, turns) => `축하합니다! ${name} 님이 ${turns}회 만에 결승선을 통과했습니다!`,
       multiGoalMsg: (name, rank) => `축하합니다! ${name} 님이 ${rank}등으로 결승선을 통과했습니다!`,
       evPitTitle: '피트스톱!', evPitBadge: '1회 쉼', evPitSoloBadge: '+1턴',
       podiumTitle: '🏆 Muscle Car Math Race 최종 시상식 🏆',
@@ -3832,7 +3837,7 @@
       startSoloAi: (name) => `인공지능과 대결 시작! ${name} 님부터 스타트 버튼을 누르세요.`,
       startMulti: (name) => `새 게임 시작! ${name} 님부터 스타트 버튼을 누르세요.`,
       nextTurnHuman: (name) => `${name} 님 차례입니다! 스타트 버튼을 누르세요.`,
-      soloContinue: (name, turns) => `${name} 님 도전 계속! (현재 ${turns}턴) 스타트 버튼을 누르세요.`,
+      soloContinue: (name, turns) => `${name} 님 도전 계속! (현재 ${turns}회) 스타트 버튼을 누르세요.`,
       lblMath: '4. 연산 모드 & 전광판 숫자 범위',
       lblDie1: '전광판1', lblDie2: '전광판2',
       diceRolledPopupTitle: '전광판 결과'
@@ -3935,28 +3940,29 @@
       camelColors: ['레드', '블루', '옐로', '오렌지', '그린', '블랙'],
       podiumTitle: '🏆 Muscle Car Math Race 최종 시상식 🏆',
       remLap: (n) => `${n}랩 남음`, stepLap: (n) => `이번 ${n}랩`, outBadge: '포기',
-      soloProg: (n, turns) => `${n}랩 남음 · ${turns}턴`,
+      soloProg: (n, turns) => `${n}랩 남음 · ${turns}회`,
       evName: { draft: '드래프팅', heat: '엔진과열', pit: '피트스톱', tire: '타이어 손상', crash: '충돌', out: '포기', turbo: '터보 부스트', timemachine: '타임머신' },
       evTitle: { draft: '드래프팅!', heat: '엔진과열!', pit: '피트스톱!', tire: '타이어 손상!', crash: '충돌!', out: '포기…', turbo: '터보 부스트!', timemachine: '타임머신!' },
       evCap: {
         crash: (a, b, x) => `${a} · ${b} 충돌, ${x ? '이번 회 끝' : '둘 다 다음 회 쉼'}`,
         draft: (n, e, f) => `${n} ${f}랩`, turbo: (n, e, f) => `${n} ${f}랩`, heat: (n, e, f) => `${n} ${f}랩`,
-        pit: (n, e, f, solo) => solo ? `${n} ${e.k}랩에서 멈춤, +1턴` : `${n} ${e.k}랩에서 멈춤, 다음 회 쉼`,
-        tire: (n, e) => `${n} ${e.k}랩에서 멈춤`, out: (n) => `${n} 이번 판 포기`
+        pit: (n, e, f, solo) => solo ? `${n} ${e.k}랩에서 멈춤, +1회` : `${n} ${e.k}랩에서 멈춤, 다음 회 쉼`,
+        tire: (n, e) => `${n} ${e.k}랩에서 멈춤`, out: (n) => `${n} 이번 경기 포기`
       },
+      evBoth: (a, ea, b, eb) => `${a} 님 ${ea}, ${b} 님 ${eb}!`,
       evPhrase: {
         crash: (a, b, x) => `${a} 님과 ${b} 님의 차가 부딪쳤습니다! ${x ? '두 차 모두 피트로 들어갑니다. 이번 회는 여기까지입니다.' : '두 차 모두 피트에 들어가 다음 회까지 쉽니다.'}`,
         draft: (n) => `${n} 님이 앞차 뒤에 바짝 붙어 바람을 피합니다. 한 랩 더 돕니다!`,
         heat: (n, e) => `${n} 님의 엔진이 과열됐습니다. ${e.a}랩을 덜 돕니다.`,
-        pit: (n, e, solo) => solo ? `${n} 님이 피트에 들어갑니다. 한 턴이 더해집니다.` : `${n} 님이 피트에 들어갑니다. 다음 회까지 쉽니다.`,
+        pit: (n, e, solo) => solo ? `${n} 님이 피트에 들어갑니다. 1회가 더해집니다.` : `${n} 님이 피트에 들어갑니다. 다음 회까지 쉽니다.`,
         tire: (n) => `${n} 님의 타이어가 손상됐습니다. 이번 회는 여기까지입니다.`,
-        out: (n) => `${n} 님이 이번 판을 포기합니다.`,
+        out: (n) => `${n} 님이 이번 경기를 포기합니다.`,
         turbo: (n, e) => `${n} 님 터보 부스트! ${e.a}랩을 더 돕니다.`,
         timemachine: (n) => `${n} 님이 타임머신을 발견했습니다!`
       },
       goTitle: '출발 준비!', goBtn: '출발', goMsg: '모두 문제를 풀었습니다. 출발 버튼을 누르세요!',
       allStayTitle: '모두 제자리!', allStay: '이번 회는 달리는 차가 없습니다. 다음 회로 넘어갑니다.',
-      lastLap: '마지막 바퀴!', lastLapSub: (n) => `${n}, 1랩 남음`, firstCap: (n) => `${n} 1위!`, sceneSkip: '건너뛰기',
+      lastLap: '마지막 랩!', lastLapSub: (n) => `${n}, 1랩 남음`, firstCap: (n) => `${n} 1위!`, sceneSkip: '건너뛰기',
       thisRound: (n) => `${n}랩 돕니다`, wrongStay: (a) => `정답: ${a}. 이번 회는 제자리에 머뭅니다.`,
       tmAsk: () => '타임머신을 작동할까요? 모든 차가 이번 회 출발선으로 돌아가고, 새 문제를 풀어 다시 달립니다.',
       tmRewindDone: '모든 차가 출발선으로 돌아왔습니다. 새 문제를 풀어 보세요!',
@@ -3987,6 +3993,7 @@
         pit: (n, e, f, solo) => solo ? `${n} stops at lap ${e.k}, +1 turn` : `${n} stops at lap ${e.k}, rests next round`,
         tire: (n, e) => `${n} stops at lap ${e.k}`, out: (n) => `${n} is out of this race`
       },
+      evBoth: (a, ea, b, eb) => `${a}: ${ea}, ${b}: ${eb}!`,
       evPhrase: {
         crash: (a, b, x) => `${a} and ${b} collide! ${x ? "Both cars head to the pits. That's all for this round." : 'Both cars pit and rest through the next round.'}`,
         draft: (n) => `${n} tucks in behind the car ahead and escapes the wind. One extra lap!`,
@@ -4030,6 +4037,7 @@
         pit: (n, e, f, solo) => solo ? `${n} para en la vuelta ${e.k}, +1 turno` : `${n} para en la vuelta ${e.k}, descansa la próxima ronda`,
         tire: (n, e) => `${n} para en la vuelta ${e.k}`, out: (n) => `${n} abandona esta carrera`
       },
+      evBoth: (a, ea, b, eb) => `${a}: ${ea}, ${b}: ${eb}.`,
       evPhrase: {
         crash: (a, b, x) => `¡Chocan ${a} y ${b}! ${x ? 'Los dos entran en boxes. Esta ronda termina aquí.' : 'Los dos entran en boxes y descansan hasta la próxima ronda.'}`,
         draft: (n) => `${n} se pega al coche de delante y evita el viento. ¡Una vuelta más!`,
@@ -4073,6 +4081,7 @@
         pit: (n, e, f, solo) => solo ? `${n} para na volta ${e.k}, +1 turno` : `${n} para na volta ${e.k} e descansa na próxima rodada`,
         tire: (n, e) => `${n} para na volta ${e.k}`, out: (n) => `${n} abandona esta corrida`
       },
+      evBoth: (a, ea, b, eb) => `${a}: ${ea}, ${b}: ${eb}.`,
       evPhrase: {
         crash: (a, b, x) => `${a} e ${b} bateram! ${x ? 'Os dois entram nos boxes. Esta rodada termina aqui.' : 'Os dois entram nos boxes e descansam até a próxima rodada.'}`,
         draft: (n) => `${n} cola no carro da frente e foge do vento. Uma volta a mais!`,
@@ -4116,6 +4125,7 @@
         pit: (n, e, f, solo) => solo ? `${n} ${e.k}周でストップ、+1手` : `${n} ${e.k}周でストップ、次は休み`,
         tire: (n, e) => `${n} ${e.k}周でストップ`, out: (n) => `${n} このレースはリタイア`
       },
+      evBoth: (a, ea, b, eb) => `${a}さん${ea}、${b}さん${eb}！`,
       evPhrase: {
         crash: (a, b, x) => `${a}さんと${b}さんの車がぶつかりました！${x ? '2台ともピットに入ります。今回はここまでです。' : '2台ともピットに入り、次の回まで休みます。'}`,
         draft: (n) => `${n}さんが前の車のすぐ後ろで風をよけます。1周多く回ります！`,
@@ -8525,16 +8535,20 @@
   const mcCalm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const mcStage = document.createElement('div');
   mcStage.id = 'mcStage';
-  mcStage.innerHTML = `<div id="mcTags">${'<span></span>'.repeat(MC_CARS)}</div><div id="mcBoard">${'<div><em></em><b></b></div>'.repeat(MC_CARS)}</div><div id="mcCap"></div><button type="button" id="mcSkip"></button><div id="mcNo3d"></div>`;
+  mcStage.innerHTML = `<div id="mcTags">${'<span></span>'.repeat(MC_CARS)}</div><div id="mcBoard">${'<div><em></em><b></b></div>'.repeat(MC_CARS)}</div><div id="mcCap"></div><div id="mcCap2"></div><button type="button" id="mcSkip"></button><div id="mcNo3d"></div>`;
   const mcTagEls = [...mcStage.querySelectorAll('#mcTags span')];
   const mcRowEls = [...mcStage.querySelectorAll('#mcBoard > div')];
   const mcCapEl = mcStage.querySelector('#mcCap');
+  const mcCap2El = mcStage.querySelector('#mcCap2');
   const mcSkipEl = mcStage.querySelector('#mcSkip');
   const mcBoardEl = mcStage.querySelector('#mcBoard');
 
   function mcCaption(title, sub) {
     mcCapEl.innerHTML = title ? `<strong>${escHtml(title)}</strong><span>${escHtml(sub || '')}</span>` : '';
+    mcCap2El.innerHTML = '';
   }
+  // 화면을 나눴을 때 아래쪽 장면의 문구
+  function mcCaption2(title, sub) { mcCap2El.innerHTML = `<strong>${escHtml(title)}</strong><span>${escHtml(sub || '')}</span>`; }
   // 차 위 별명: 6글자까지만, 나머지는 …
   function mcShortName(name) {
     const a = Array.from(String(name || ''));
@@ -8546,7 +8560,7 @@
     // 트랙 치수: H 직선 절반, R 안쪽 반지름, W 폭
     const H = 15, R = 9, W = 14.5, RM = R + W / 2, LS = 2 * H, LA = Math.PI * RM, LT = 2 * (LS + LA);
     const SLOTS = { 1: [2], 2: [1, 3], 3: [0, 2, 4], 4: [1, 2, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5] };
-    let host = null, view = 'tall', night = false, attract = false, ok = false, slow = 0, slowN = 0;
+    let host = null, view = 'tall', night = false, attract = false, ok = false, slow = 0, slowN = 0, weak = false, curB = null;
     let R3, S, cam, hemi, sun, lampM, groundM, arch, farSign, cars = [], pits = [], bobs = [], flags = [], puffs = [], bits = [], streaks, pi = 0;
     let ptsW = [], ptsT = [], area = { col: 0, w: 64, h: 24 }, cur = null, V, X, Y, Z, M, tmp, col;
 
@@ -8927,12 +8941,12 @@
     }
 
     // ----- 카메라: 차 뒤에서 따라가기 -----
-    const cf = { x: 1, z: 0 };
-    function chase(i, snap, dt) {
-      const d = cars[i], u = d.userData, k = snap ? 1 : Math.min(1, dt * 8);
+    const cfs = [{ x: 1, z: 0 }, { x: 1, z: 0 }];   // 위·아래 화면의 카메라 방향
+    function chase(i, snap, dt, half = 0, far = 10.5, up = 5.2) {
+      const cf = cfs[half], d = cars[i], u = d.userData, k = snap ? 1 : Math.min(1, dt * 8);
       cf.x += (u.fx - cf.x) * k; cf.z += (u.fz - cf.z) * k;
       const n = Math.hypot(cf.x, cf.z) || 1, fx = cf.x / n, fz = cf.z / n, p = d.position;
-      cam.position.set(p.x - fx * 10.5, p.y + 5.2, p.z - fz * 10.5); cam.lookAt(p.x + fx * 3, p.y + 1, p.z + fz * 3);
+      cam.position.set(p.x - fx * far, p.y + up, p.z - fz * far); cam.lookAt(p.x + fx * 3, p.y + 1, p.z + fz * 3);
     }
 
     // ----- 별명표: 차 위에 붙어 다니고, 겹치면 위로 비켜 섬 -----
@@ -8968,11 +8982,36 @@
       });
     }
 
+    // 동시 이벤트: 화면을 위아래로 나눠 두 차를 따로 따라감. 별명은 그 장면의 차만 표시
+    function drawSplit(list, dt, snap) {
+      const w = mcStage.clientWidth, h = mcStage.clientHeight, hh = h / 2;
+      cam.fov = 44; cam.aspect = w / hh; cam.updateProjectionMatrix();
+      R3.setScissorTest(true);
+      mcTagEls.forEach(e => { e.style.visibility = 'hidden'; });
+      list.forEach((e, n) => {
+        chase(e.i, snap, dt, n, 8.8, 3.9);
+        const y = n ? 0 : h - hh;            // three.js는 아래쪽이 0
+        R3.setViewport(0, y, w, hh); R3.setScissor(0, y, w, hh);
+        R3.shadowMap.autoUpdate = !n;        // 그림자는 한 번만 계산
+        R3.render(S, cam);
+        const tag = mcTagEls[e.i];
+        tag.classList.add('big');
+        tmp.copy(cars[e.i].position); tmp.y += 2.3; tmp.project(cam);
+        const tw = tag.offsetWidth, x = Math.max(2, Math.min(w - tw - 2, (tmp.x + 1) / 2 * w - tw / 2)), ty = (1 - tmp.y) / 2 * hh + n * hh - tag.offsetHeight - 2;
+        tag.style.visibility = tmp.z < 1 && ty > n * hh + (n ? mcCap2El : mcCapEl).offsetHeight ? 'visible' : 'hidden';
+        tag.style.transform = `translate(${x.toFixed(1)}px,${ty.toFixed(1)}px)`; tag.style.zIndex = 9;
+      });
+      R3.shadowMap.autoUpdate = true;
+      R3.setScissorTest(false); R3.setViewport(0, 0, w, h);
+      cam.aspect = w / h; measCur = undefined;
+    }
+
     // 한 장면 그리기. scene = 뒤에서 따라갈 차 번호 (전체 화면이면 null)
     function draw(now, dt, scene) {
       if (scene !== cur) { mcBoardEl.style.opacity = scene === null ? 1 : 0; mcSkipEl.style.display = scene === null ? 'none' : 'block'; }
       if (!ok) { cur = scene; return; }
-      const r = mcRace, ev = r ? r.e : null;
+      const r = mcRace, ev = r ? r.e : null, evB = ev ? r.e2 : null, dr = ev && ev.type === 'draft' ? ev : evB && evB.type === 'draft' ? evB : null;
+      mcStage.classList.toggle('split', !!evB);
       streaks.visible = false;
       cars.forEach((car, i) => {
         const p = players[i], U = car.userData, on = attract || !!p;
@@ -8999,14 +9038,14 @@
         else {
           const l = r ? mcDrawLaps(i) : mcRolls(i) ? mcRoll.pos : 0; turn = l * 40;
           // 드래프팅 장면: 앞차 바로 뒤에 붙었다가 빠져나옴
-          if (ev && ev.type === 'draft' && ev.s < ev.dur && ev.j >= 0 && (i === ev.i || i === ev.j)) {
-            const a = laneOf(ev.i), b = laneOf(ev.j), base = mcLaps(ev.i, r.x), s = ev.s / ev.dur;
+          if (dr && dr.s < dr.dur && dr.j >= 0 && (i === dr.i || i === dr.j)) {
+            const a = laneOf(dr.i), b = laneOf(dr.j), base = mcLaps(dr.i, r.x), s = dr.s / dr.dur;
             const tuck = s < 0.25 ? s / 0.25 : s > 0.7 ? 1 - (s - 0.7) / 0.3 : 1, k = tuck * tuck * (3 - 2 * tuck);
-            if (i === ev.i) place(i, base, a + (b - a) * k);
+            if (i === dr.i) place(i, base, a + (b - a) * k);
             else {
               place(i, base + (7.5 - Math.max(0, s - 0.7) * 22) / LT, b);
               streaks.visible = true; streaks.position.copy(car.position); streaks.quaternion.copy(car.quaternion);
-              streaks.children.forEach(o => { o.position.x = 3.5 - ((o.userData.p + ev.s * 1.8) % 1) * 12; });
+              streaks.children.forEach(o => { o.position.x = 3.5 - ((o.userData.p + dr.s * 1.8) % 1) * 12; });
             }
           } else place(i, l);
         }
@@ -9030,7 +9069,9 @@
         const k = 1 - o.life / o.max;
         o.position.y += o.up * dt; o.position.x += o.dx * dt; o.scale.setScalar(o.sz * (0.5 + k * 1.6)); o.material.opacity = 0.8 * (1 - k);
       });
-      if (scene !== null) { if (cam.fov !== 48) { cam.fov = 48; cam.updateProjectionMatrix(); } if (ev && ev.type === 'crash') crashCam(ev); else chase(scene, cur !== scene, dt); }
+      const snapB = cur !== scene || curB !== evB;
+      curB = evB;
+      if (scene !== null && !evB) { cam.fov = 48; cam.updateProjectionMatrix(); if (ev && ev.type === 'crash') crashCam(ev); else chase(scene, snapB, dt); }
       crashBits(ev && ev.type === 'crash' ? ev : null);
       const back = scene === null && cur !== null;
       cur = scene;
@@ -9039,10 +9080,10 @@
         bobs.forEach((b, i) => { b.position.y = Math.max(0, Math.sin(now / (r ? 130 : 420) + i * 1.7)) * (r ? 0.32 : 0.1); });
         if (farSign.visible) flags.forEach((f, i) => { f.rotation.y = Math.sin(now / 260 + i) * 0.35; });
       }
-      R3.render(S, cam);
-      tags(now, dt);
+      if (evB) drawSplit([ev, evB], dt, snapB);
+      else { R3.render(S, cam); tags(now, dt); }
       // 느린 기기: 그림자와 해상도를 낮춰 부드럽게
-      if (r && dt > 0) { slow += dt; if (++slowN >= 45) { if (slow / slowN > 0.045 && sun.castShadow) { sun.castShadow = false; R3.setPixelRatio(1); resize(); } slow = slowN = 0; } }
+      if (r && dt > 0) { slow += dt; if (++slowN >= 45) { if (slow / slowN > 0.045 && sun.castShadow) { sun.castShadow = false; weak = true; R3.setPixelRatio(1); resize(); } slow = slowN = 0; } }
     }
 
     // 참가자 색·번호·별명 맞추기
@@ -9066,6 +9107,7 @@
 
     return {
       get ok() { return ok; }, get host() { return host; }, get attract() { return attract; }, get area() { return area; },
+      get canSplit() { return ok && !weak; },   // 화면을 나눠 두 번 그려도 되는 기기인지
       draw, resize, setCars,
       attach(el, isAttract) { host = el; attract = !!isAttract; cur = null; if (mcStage.parentElement !== el) { el.innerHTML = ''; el.appendChild(mcStage); } mcStage.classList.toggle('attract', attract); mcCaption(''); mcSkipEl.style.display = 'none'; mcBoardEl.style.opacity = 1; setCars(); resize(); },
       setLook(v, n) { view = v === 'wide' ? 'wide' : 'tall'; night = !!n; if (ok) mood(); if (cur === null) setCam(); }
@@ -9076,12 +9118,12 @@
   // 머슬카 진행: 한 명씩 문제 풀기 → 출발 팝업(빨간 등 5개) → 다 함께 출발, 다 함께 도착
   //   p.rem   = 남은 랩            p.steps = 이번 회에 돌 랩 (null = 아직 안 풂)
   //   p.rest  = 다음 회 쉼 예약     p.resting = 이번 회 쉬는 중
-  //   p.out   = 이번 판 포기        p.park = 'pit' | 'grass' (트랙 밖에 서 있음)
+  //   p.out   = 이번 경기 포기        p.park = 'pit' | 'grass' (트랙 밖에 서 있음)
   // =====================================================================
   let mcRace = null;       // 지금 달리는 경주
   let mcRound = 1;         // 몇 회째인지
   let mcWins = 0;          // 지금까지 완주한 차 수
-  let mcTmUsed = false;    // 타임머신은 한 판에 1회
+  let mcTmUsed = false;    // 타임머신은 한 경기에 1번
   let mcStarted = false;   // 이번 경기에서 첫 출발을 했는지 (첫 출발만 빨간 등 5개)
   let mcRoll = null;       // 롤링 스타트 { pos: 나란히 돈 랩(출발선=0), v: 초당 랩, go: 출발 버튼을 눌렀는지, done }
   let mcBacking = null;    // 피트에서 후진으로 나오는 중인 차들 { list: 차 번호, s: 진행도 0~1, resolve }
@@ -9125,13 +9167,21 @@
 
   // ---------- 이벤트 고르기: 한 회에 1개 ~ 달리는 차 수의 60%(반올림)개, 켜 둔 것 중에서 랜덤 ----------
   const MC_EVENT_RATE = 0.6;
+  const MC_CHAIN_GAP = 0.16;                               // 연속 이벤트 사이의 최대 간격(진행도)
   const MC_EVENT_SEC = { draft: 3, heat: 3, pit: 3.2, tire: 3.2, crash: 4.8, out: 3.4, turbo: 3, timemachine: 1.2 };
   const MC_EVENT_SLOW = { draft: 0.3, heat: 0.6, pit: 0.4, tire: 0.4, crash: 0.25, out: 0.4, turbo: 0.45, timemachine: 0.25 };
   const MC_STOPS = ['pit', 'tire', 'crash', 'out'];     // 이번 회를 거기서 끝내는 이벤트
   const mcStopSec = e => e.type === 'crash' ? 4.6 : 2.7;  // 피트(잔디)에 다 들어가 서는 때
   const MC_CRASH_LEAD = 0.136;                            // 충돌 장면은 결승선보다 이만큼(랩) 앞에서 시작
   const MC_CRASH_HIT = 1.2;                               // 장면 시작 뒤 부딪치는 순간(초)
+  const MC_PAIRABLE = ['draft', 'heat', 'pit', 'tire', 'out', 'turbo'];  // 화면을 나눠 동시에 보여 줄 수 있는 이벤트
   function isEventOn(key) { return !!(config.events && config.events[key]) && !isEventLocked(key); }
+  //   2개 이상이면 나오는 방식도 랜덤: 'same' 동시(화면을 위아래로 나눔, 한 번에 2개까지) / 'chain' 연속(다음 차로 바로 이어짐) / 'apart' 따로
+  function pickEventMode(want) {
+    if (want < 2) return 'apart';
+    const m = ['same', 'chain', 'apart'][randInt(0, 2)];
+    return m === 'same' && !MC3D.canSplit ? 'chain' : m;   // 느린 기기에서는 동시 대신 연속
+  }
   function pickRaceEvents() {
     const evs = [], live = players.filter(p => mcLive(p) && p.steps > 0);
     // 첫 우승이 정해지는 회에는 이벤트 없이 추격 장면만
@@ -9140,6 +9190,7 @@
     const late = Math.min(...inRace.map(p => p.rem)) <= getTotalLaps() / 2; // 후반
     const goal = inRace.filter(p => mcLive(p) && p.steps >= p.rem).length;    // 이번 회에 완주하는 차
     const want = randInt(1, Math.round(live.length * MC_EVENT_RATE)), used = new Set();
+    const mode = pickEventMode(want);
     let resting = 0, outNow = 0;
     // 다음 회에 달릴 차가 한 대는 남아야 함
     const canStop = n => solo || inRace.length - goal - resting - outNow - n >= 1;
@@ -9156,8 +9207,12 @@
         turbo: boost,
         timemachine: !solo && !mcTmUsed && !evs.some(e => e.type === 'timemachine') ? mid : []
       };
-      const kinds = EVENT_KEYS.filter(k => isEventOn(k) && cand[k].length);
+      // 동시: 아직 짝이 없는 이벤트가 있으면 그 짝(다른 종류)을 먼저 찾음
+      const mate = mode === 'same' && tries < 50 ? evs.find(e => !e.group && MC_PAIRABLE.includes(e.type)) : null;
+      let kinds = EVENT_KEYS.filter(k => isEventOn(k) && cand[k].length);
       if (!kinds.length) break;
+      if (mate) kinds = kinds.filter(k => MC_PAIRABLE.includes(k) && k !== mate.type);
+      if (!kinds.length) continue;
       // 되도록 이번 회에 아직 안 나온 종류로
       const fresh = kinds.filter(k => !evs.some(e => e.type === k)), pool = fresh.length && Math.random() < 0.85 ? fresh : kinds;
       const type = pool[randInt(0, pool.length - 1)], p = cand[type][randInt(0, cand[type].length - 1)], n = p.steps;
@@ -9165,10 +9220,18 @@
       let xs = [];
       if (MC_STOPS.includes(type)) { for (let k = 1; k < n; k++) xs.push((k - (type === 'crash' ? MC_CRASH_LEAD : 0)) / n); xs = xs.filter(x => x >= 0.25 && x <= 0.85); }
       else { const lo = Math.max(0.2, 1 / n), hi = Math.min(0.8, (n - 1) / n); for (let c = 0; c < 6; c++) xs.push(lo + (hi - lo) * Math.random()); }
-      xs = xs.filter(x => evs.every(e => Math.abs(e.x - x) >= 0.09));
+      if (mate) {
+        // 짝과 같은 순간에 시작. 멈추는 이벤트는 그때 결승선 가까이(0.3랩 안)에 있는 차만
+        xs = MC_STOPS.includes(type) ? xs.filter(x => Math.abs(x - mate.x) * n <= 0.3) : mate.x >= 1 / n && mate.x <= (n - 1) / n ? [mate.x] : [];
+      } else if (mode === 'chain' && evs.length && tries < 50) {
+        // 앞이나 뒤에 바짝 이어 붙임
+        const a = Math.min(...evs.map(e => e.x)), b = Math.max(...evs.map(e => e.x));
+        xs = xs.filter(x => (x >= b + 0.03 && x <= b + MC_CHAIN_GAP) || (x <= a - 0.03 && x >= a - MC_CHAIN_GAP));
+      } else xs = xs.filter(x => evs.every(e => Math.abs(e.x - x) >= 0.09));
       if (!xs.length) continue;
       const x = xs[randInt(0, xs.length - 1)], i = players.indexOf(p), e = { type, i, j: -1, k: n * x, a: 0, n, x, s: -1, dur: MC_EVENT_SEC[type] };
-      if (MC_STOPS.includes(type)) e.k = e.n = Math.round(n * x);
+      if (MC_STOPS.includes(type)) e.k = e.n = Math.round(n * x + (type === 'crash' ? MC_CRASH_LEAD : 0));
+      if (mate) { e.x = mate.x; if (!MC_STOPS.includes(type)) e.k = n * e.x; e.group = mate.group = evs.indexOf(mate) + 1; e.dur = mate.dur = Math.max(e.dur, mate.dur); }
       if (type === 'draft') { e.a = 1; e.n = n + 1; }
       if (type === 'turbo') { e.a = randInt(1, Math.min(3, p.rem - n - 1)); e.n = n + e.a; }
       if (type === 'heat') { e.a = randInt(1, Math.min(3, Math.max(1, Math.floor(n - e.k + 1e-9) - 1))); e.n = n - e.a; }
@@ -9185,7 +9248,9 @@
       used.add(p);
       evs.push(e);
     }
-    return evs.sort((a, b) => a.x - b.x);
+    evs.sort((a, b) => a.x - b.x);
+    if (mode === 'chain') evs.forEach((e, q) => { e.chain = q > 0 && e.x - evs[q - 1].x <= MC_CHAIN_GAP + 1e-9; });
+    return evs;
   }
 
   // ---------- 회 진행 ----------
@@ -9365,7 +9430,7 @@
   // 롤링 스타트: 이미 달리는 중이라 가속 구간이 없음
   const MC_VR = 1 / (1 - MC_B / 2);
   const mcEaseRoll = s => s > 1 - MC_B ? 1 - MC_VR * (1 - s) ** 2 / (2 * MC_B) : MC_VR * s;
-  const MC_ROLL_SLOW = 1 / 7, MC_ROLL_FAST = 0.6; // 초당 랩: 천천히 돌 때(한 바퀴 7초) / 출발선까지 함께 가속할 때
+  const MC_ROLL_SLOW = 1 / 7, MC_ROLL_FAST = 0.6; // 초당 랩: 천천히 돌 때(한 랩 7초) / 출발선까지 함께 가속할 때
   const mcRolls = i => !!mcRoll && mcLive(players[i]) && players[i].steps > 0;
   // 나란히 도는 동안의 한 프레임. 버튼을 누른 뒤 출발선을 지나는 순간 경주(랩 세기)를 시작
   function stepRoll(dt) {
@@ -9391,8 +9456,8 @@
       const top = Math.max(...players.filter(mcLive).map(p => p.steps || 0));
       players.forEach(p => { p.rankNow = 0; });
       // 1등이 10랩이면 약 13초, 5랩이면 약 9초
-      // evs = 이번 회의 이벤트(시간 순), e = 지금 확대 장면이 나오는 이벤트
-      mcRace = { session, resolve, evs, e: null, wins0: mcWins, x: 0, tau: 0, dur: 5 + top * 0.8, top, hold: false, rewind: null, skipLast: false, flash: 0, lastFx: -1, dead: false,
+      // evs = 이번 회의 이벤트(시간 순), e = 지금 확대 장면이 나오는 이벤트, e2 = 동시에 나오는 두 번째 이벤트
+      mcRace = { session, resolve, evs, e: null, e2: null, wins0: mcWins, x: 0, tau: 0, dur: 5 + top * 0.8, top, hold: false, rewind: null, skipLast: false, flash: 0, lastFx: -1, dead: false,
         roll: mcRoll ? { v: mcRoll.v, off: mcRoll.pos } : null };
       mcRoll = null;
       renderPlayers();
@@ -9400,27 +9465,40 @@
     });
   }
 
-  // 이벤트 시작: 안내 문구와 효과음
-  function beginRaceEvent(r, e) {
-    const p = players[e.i], L = t(), nm = mcShortName(p.name), solo = players.length === 1;
-    if (e.type === 'draft') {
+  // 이벤트 시작: 안내 문구와 효과음. list = 1개, 또는 동시에 나오는 2개
+  function beginRaceEvent(r, list) {
+    const L = t(), solo = players.length === 1;
+    const on = list.filter(e => {
+      e.s = 0;
+      if (e.type !== 'draft') return true;
       // 앞차: 지금 달리고 있는 다른 차 중 하나. 모두 멈춰 있으면 드래프팅은 없던 일로
-      const o = players.map((q, i) => i).filter(i => { const m = mcEventOf(i); return i !== e.i && mcLive(players[i]) && players[i].steps > 0 && !(m && m.s >= 0 && MC_STOPS.includes(m.type)); });
-      if (!o.length) { e.n = p.steps; e.type = 'none'; e.s = e.dur; return; }
+      const o = players.map((q, i) => i).filter(i => { const m = mcEventOf(i); return i !== e.i && !list.some(q => q.i === i) && mcLive(players[i]) && players[i].steps > 0 && !(m && m.s >= 0 && MC_STOPS.includes(m.type)); });
+      if (!o.length) { e.n = players[e.i].steps; e.type = 'none'; e.s = e.dur; return false; }
       e.j = o[randInt(0, o.length - 1)];
-    }
-    r.e = e;
-    e.s = 0;
-    if (e.type === 'crash') { sfxBrake(1.1, 0.06); return; }   // 문구와 소리는 부딪치는 순간에 (hitRaceCrash)
-    const formula = e.type === 'heat' ? `${p.steps}−${e.a}=${e.n}` : `${p.steps}+${e.a}=${e.n}`;
-    mcCaption(L.evTitle[e.type], e.type === 'timemachine' ? nm : L.evCap[e.type](nm, e, formula, solo));
-    announce(L.evPhrase[e.type](p.name, e, solo), true, true);
-    if (e.type === 'turbo') sfxRocket(1.3);
-    else if (e.type === 'draft') mcNoise(2.2, 500, 1500, 0.14);
-    else if (e.type === 'tire') { mcNoise(0.18, 1200, 120, 0.7, 'lowpass'); mcNoise(1.2, 2600, 1500, 0.09); }
-    else if (e.type === 'pit') mcNoise(0.8, 2400, 1600, 0.09);
-    else if (e.type === 'timemachine') sfxGood();
-    else mcNoise(2, 5000, 2500, 0.09);
+      return true;
+    });
+    if (!on.length) return;
+    r.e = on[0];
+    r.e2 = on[1] || null;
+    if (r.e.type === 'crash') { sfxBrake(1.1, 0.06); return; }   // 문구와 소리는 부딪치는 순간에 (hitRaceCrash)
+    const text = e => {
+      const p = players[e.i], nm = mcShortName(p.name), formula = e.type === 'heat' ? `${p.steps}−${e.a}=${e.n}` : `${p.steps}+${e.a}=${e.n}`;
+      return [L.evTitle[e.type], e.type === 'timemachine' ? nm : L.evCap[e.type](nm, e, formula, solo)];
+    };
+    mcCaption(...text(r.e));
+    if (r.e2) {
+      mcCaption2(...text(r.e2));
+      const a = players[r.e.i].name, b = players[r.e2.i].name;
+      announce(L.evBoth(a, L.evName[r.e.type], b, L.evName[r.e2.type]), true, true);
+    } else announce(L.evPhrase[r.e.type](players[r.e.i].name, r.e, solo), true, true);
+    on.forEach(e => {
+      if (e.type === 'turbo') sfxRocket(1.3);
+      else if (e.type === 'draft') mcNoise(2.2, 500, 1500, 0.14);
+      else if (e.type === 'tire') { mcNoise(0.18, 1200, 120, 0.7, 'lowpass'); mcNoise(1.2, 2600, 1500, 0.09); }
+      else if (e.type === 'pit') mcNoise(0.8, 2400, 1600, 0.09);
+      else if (e.type === 'timemachine') sfxGood();
+      else mcNoise(2, 5000, 2500, 0.09);
+    });
   }
 
   // 충돌 이벤트에서 부딪치는 순간: 문구, 중계, "쾅" 소리
@@ -9471,8 +9549,8 @@
     if (r.hold) return r.e.i;
     let e = r.e, slow = 1, scene = null;
     const next = r.evs.find(q => q.s < 0) || null;   // 아직 안 나온 다음 이벤트
-    if (e) { slow = MC_EVENT_SLOW[e.type]; scene = e.i; }
-    // 첫 우승자가 총 랩을 채우는 마지막 한 바퀴: 약 4초로 늘려 추격 장면
+    if (e) { slow = Math.min(MC_EVENT_SLOW[e.type], r.e2 ? MC_EVENT_SLOW[r.e2.type] : 1); scene = e.i; }
+    // 첫 우승자가 총 랩을 채우는 마지막 한 랩: 약 4초로 늘려 추격 장면
     if (scene === null && mcWins === 0 && !r.skipLast) {
       let w = -1;
       players.forEach((_, i) => { if (mcFinishAt(i) <= 1 && (w < 0 || mcFinishAt(i) < mcFinishAt(w))) w = i; });
@@ -9484,22 +9562,30 @@
     }
     const ease = r.roll ? mcEaseRoll : mcEase;
     let tau = Math.min(1, r.tau + dt / r.dur * slow), x = ease(tau);
-    if (e && next) {
+    if (e && next && next.chain) {
+      // 연속 이벤트: 이 장면이 끝나는 순간 다음 이벤트 자리에 딱 닿게
+      x = r.x + Math.max(0, next.x - r.x) * Math.min(1, dt / Math.max(dt, e.dur - e.s));
+      let a = r.tau, b = 1;
+      for (let q = 0; q < 30; q++) { const m = (a + b) / 2; if (ease(m) < x) a = m; else b = m; }
+      tau = b;
+    } else if (e && next) {
       // 장면이 끝나기 전에 다음 이벤트 자리를 지나치지 않게 더 천천히
       const maxX = r.x + Math.max(0, next.x - r.x) * Math.min(1, dt / Math.max(dt, e.dur - e.s));
       if (x > maxX) { tau = r.tau + (tau - r.tau) * (maxX - r.x) / (x - r.x); x = ease(tau); }
     }
     r.tau = tau;
     r.x = x;
-    if (!e && next && r.x >= next.x) { beginRaceEvent(r, next); e = r.e; if (e) scene = e.i; }
+    const beginNext = () => { beginRaceEvent(r, r.evs.filter(q => q === next || (next.group && q.group === next.group && q.s < 0))); if (r.e) { e = r.e; scene = e.i; } };
+    if (!e && next && r.x >= next.x) beginNext();
     else if (e) {
       e.s += dt;
+      if (r.e2) r.e2.s = e.s;
       if (e.type === 'timemachine' && e.s >= e.dur * 0.8) { holdForTimeMachine(r); return e.i; }
       if (e.type === 'crash' && !e.hit && e.s >= MC_CRASH_HIT) hitRaceCrash(e);
-      if (e.s >= e.dur) { mcCaption(''); r.e = null; }
+      if (e.s >= e.dur) { mcCaption(''); r.e = r.e2 = null; if (next && next.chain && r.x >= next.x - 1e-6) beginNext(); }
     }
-    r.evs.forEach(q => { if (q !== r.e && q !== e && q.s >= q.dur) q.s += dt; });
-    engineSetSpeed((r.roll && r.tau < 0.5 ? 1 : mcSpeed(r.tau)) * (0.3 + 0.7 * r.top / 10) * (r.e && r.e.type === 'turbo' ? 1.3 : slow < 1 ? 0.85 : 1));
+    r.evs.forEach(q => { if (q !== r.e && q !== r.e2 && q !== e && q.s >= q.dur) q.s += dt; });
+    engineSetSpeed((r.roll && r.tau < 0.5 ? 1 : mcSpeed(r.tau)) * (0.3 + 0.7 * r.top / 10) * ([r.e, r.e2].some(q => q && q.type === 'turbo') ? 1.3 : slow < 1 ? 0.85 : 1));
     // 결승선 통과: 먼저 지난 순서대로, 똑같은 순간이면 공동 순위
     players.map((_, i) => i).filter(i => !players[i].rankNow && mcFinishAt(i) <= r.x + 1e-9).sort((a, b) => mcFinishAt(a) - mcFinishAt(b)).forEach(i => {
       const f = mcFinishAt(i), p = players[i];
@@ -9528,7 +9614,7 @@
   mcStage.addEventListener('click', () => {
     const r = mcRace;
     if (!r || r.hold || r.rewind || r.finished) return;
-    if (r.e) { if (r.e.type !== 'timemachine') { if (r.e.type === 'crash' && !r.e.hit) hitRaceCrash(r.e); r.e.s = r.e.dur; r.e = null; mcCaption(''); } }
+    if (r.e) { if (r.e.type !== 'timemachine') { if (r.e.type === 'crash' && !r.e.hit) hitRaceCrash(r.e); r.e.s = r.e.dur; if (r.e2) r.e2.s = r.e2.dur; r.e = r.e2 = null; mcCaption(''); } }
     else if (r.lastLap && mcWins === 0) { r.skipLast = true; mcCaption(''); }
   });
 
