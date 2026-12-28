@@ -7926,20 +7926,20 @@
     });
   }
 
-  // 옆에서 본 머슬카 (긴 보닛 + 패스트백 지붕, 오른쪽을 향함). 화면 위 플레이어 칸과 설정의 색 선택에 사용
+  // 옆에서 본 머슬카 (3D 자동차와 같은 이 게임만의 디자인, 오른쪽을 향함). 화면 위 플레이어 칸과 설정의 색 선택에 사용
   function getCarSideSVG(c, w, h) {
-    const body = 'M4 13 L3 8.6 L13 11.4 L40 4.2 Q44 3.2 49 3.2 L55 3.2 Q59 3.4 62 5.4 L73 13.2 L108 14.6 Q114 15 118 17.6 L114.4 21.5 L115.4 26 L118 31.5 L8 31.5 Q3.6 30 4.4 23 Z';
-    const wheel = x => `<circle cx="${x}" cy="29.5" r="11" fill="#0a0b0d" stroke="#ffffff" stroke-width="1.6"/><circle cx="${x}" cy="29.5" r="6" fill="#d6dbe3"/><path d="M${x} 24.5 V34.5 M${x - 4.8} 28 L${x + 4.8} 31 M${x - 4.8} 31 L${x + 4.8} 28" stroke="#4a5260" stroke-width="1.5"/>`;
+    const body = 'M4 12.2 Q3.4 10.6 5.4 10.7 L16 12.9 L24 12.6 L42 4.4 Q45 3.2 49 3.2 L60 3.2 Q63.4 3.3 65.6 5.2 L75.5 13.2 L98 13.6 Q110 14.6 115.6 17.4 Q118 18.8 117.6 22 L117 30 Q116.6 31.6 114.6 31.6 L8 31.6 Q4.6 31 4.6 27.6 Z';
+    const wheel = (x, r) => `<circle cx="${x}" cy="${40.4 - r}" r="${r}" fill="#0a0b0d" stroke="#ffffff" stroke-width="1.6"/><circle cx="${x}" cy="${40.4 - r}" r="${r * 0.6}" fill="#d6dbe3"/>${[0, 72, 144, 216, 288].map(a => `<path d="M0 0 V${-r * 0.55}" transform="translate(${x} ${40.4 - r}) rotate(${a + 36})" stroke="#23272e" stroke-width="2.2"/>`).join('')}<circle cx="${x}" cy="${40.4 - r}" r="1.8" fill="#eef0f3"/>`;
     return `<svg width="${w}" height="${h}" viewBox="0 0 121 42" preserveAspectRatio="xMidY${w > h * 1.6 ? 'Max' : 'Mid'} meet"${w < h * 1.3 ? ' style="margin:0 -1px 0 -4px"' : ''} fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="${body}" stroke="#ffffff" stroke-width="5.6" stroke-linejoin="round"/>
+      <path d="M83 13.6 L85.5 9.8 L93.6 9.9 L95.4 14 Z" fill="${c.body}" stroke="${c.dark}" stroke-width="1.4" stroke-linejoin="round"/>
       <path d="${body}" fill="${c.body}" stroke="${c.dark}" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M82 13.6 L87 10.4 L95 11.4 L97 14.2 Z" fill="#10151d"/>
-      <path d="M30 13.2 L39 7.6 L41.5 13.2 Z M44.5 13.2 L42.4 6.8 Q45 6 49 6 L54.5 6 Q57.5 6.2 59.6 7.6 L67.4 13.2 Z" fill="#10151d"/>
-      <path d="M5 17 L36 17.4 L112 18 L104 21.4 L40 21.4 L5 20 Z" fill="${c.stripe}"/>
-      <path d="M43 14.6 L42 29.5 L68 29.5 L70 14.8" stroke="${c.dark}" stroke-width="1.1"/>
-      <path d="M38 31 H83" stroke="${c.dark}" stroke-width="2.4"/>
-      <rect x="111.4" y="17" width="4" height="4.2" rx="1.2" fill="#fff6d0"/><rect x="4" y="14.4" width="2.8" height="7" rx=".8" fill="#ff5a4a"/>
-      ${wheel(25)}${wheel(95)}
+      <path d="M41 13 L47.4 6.8 Q48.4 6 50 6 L54.4 6 L54.4 13 Z M56.6 13 L56.6 6 L60 6 Q62.6 6.1 64.2 7.6 L70.8 13 Z" fill="#10151d"/>
+      <path d="M43 23.6 H80 V27.4 H42 Z" fill="${c.stripe}"/>
+      <path d="M5 15.6 Q22 13.6 40 15.8 T112 18" stroke="${c.dark}" stroke-width="1"/>
+      <path d="M55.5 15 V30" stroke="${c.dark}" stroke-width="1"/>
+      <circle cx="113.6" cy="21.6" r="2.5" fill="#fff6d0" stroke="${c.dark}" stroke-width=".7"/><path d="M4.4 16.4 H9.4 M4.4 20 H9.4" stroke="#ff5a4a" stroke-width="2"/>
+      ${wheel(27, 11.4)}${wheel(95, 10.4)}
     </svg>`;
   }
 
@@ -8998,35 +8998,123 @@
         box(5, 2.6, 0.5, lampM, x, 21.5, z).lookAt(0, 0, 0);
       });
 
-      // 머슬카: 긴 보닛, 짧은 트렁크, 쌍줄무늬
-      const glass = mat('#10151d'), tire = mat('#0c0d0f'), rim = mat('#d7dade');
+      // 머슬카: 특정 차종이 아닌 이 게임만의 디자인 (한 번 만든 모양을 6대가 함께 씀)
+      //   긴 보닛, 부푼 뒷바퀴 위, 위로 들린 트렁크 끝, '=' 모양 후미등, '×' 배지
+      const CAR = (() => {
+        const curve = keys => x => {
+          let i = 0; while (i < keys.length - 2 && x > keys[i + 1][0]) i++;
+          const a = keys[i], b = keys[i + 1], p = keys[i - 1] || a, q = keys[i + 2] || b, L = b[0] - a[0], t = Math.max(0, Math.min(1, (x - a[0]) / L));
+          const m0 = p === a ? (b[1] - a[1]) / L : (b[1] - p[1]) / (b[0] - p[0]), m1 = q === b ? (b[1] - a[1]) / L : (q[1] - a[1]) / (q[0] - a[0]), t2 = t * t, t3 = t2 * t;
+          return a[1] * (2 * t3 - 3 * t2 + 1) + m0 * L * (t3 - 2 * t2 + t) + b[1] * (3 * t2 - 2 * t3) + m1 * L * (t3 - t2);
+        };
+        const X0 = -2.38, X1 = 2.42, AR = [[1.42, 0.4, 0.49], [-1.35, 0.47, 0.56]];   // 바퀴 자리: x, 바퀴 반지름, 바퀴집 반지름
+        const wid = curve([[X0, 0.86], [-2.28, 0.93], [-1.9, 0.99], [-1.35, 1.02], [-0.75, 0.95], [0, 0.92], [0.8, 0.945], [1.42, 0.985], [2, 0.95], [2.3, 0.89], [X1, 0.8]]);
+        const sho = curve([[X0, 1.07], [-2.2, 1.09], [-1.35, 1.12], [-0.7, 1.05], [0, 1.01], [0.8, 1.02], [1.42, 1.035], [2, 0.98], [2.32, 0.92], [X1, 0.85]]);
+        const top = curve([[X0, 1.21], [-2.2, 1.17], [-1.8, 1.13], [-1, 1.13], [0, 1.09], [0.8, 1.13], [1.42, 1.13], [2, 1.065], [2.32, 0.98], [X1, 0.89]]);
+        const low = curve([[X0, 0.5], [-2.15, 0.4], [-1.9, 0.36], [0, 0.34], [1.9, 0.34], [2.2, 0.36], [X1, 0.44]]);
+        const half = x => {
+          let bot = low(x), near = 0;
+          AR.forEach(([ax, r, R]) => { const d = Math.abs(x - ax); if (d <= R) bot = Math.max(bot, r + Math.sqrt(R * R - d * d)); near = Math.max(near, 1 - Math.max(0, d - R * 0.7) / 0.35); });
+          near = Math.max(0, Math.min(1, near));
+          const w = wid(x), s = sho(x), t = top(x), d = s - bot;
+          return [[w - 0.05 + near * 0.08, bot], [w - 0.012 + near * 0.045, bot + d * 0.16], [w, bot + d * 0.5], [w - 0.012, s - d * 0.14], [w - 0.055, s], [w - 0.17, s + (t - s) * 0.45], [w * 0.5, t - 0.014], [0, t]];
+        };
+        // 차체 윗면의 높이
+        const skin = (x, z) => { const h = half(x); z = Math.abs(z); for (let i = 4; i < 7; i++) if (z >= h[i + 1][0]) { const k = Math.min(1, (z - h[i + 1][0]) / (h[i][0] - h[i + 1][0])); return h[i + 1][1] + (h[i][1] - h[i + 1][1]) * k; } return h[7][1]; };
+        const part = () => ({ p: [], n: [] });
+        const put = (A, geo, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
+          geo = geo.index ? geo.toNonIndexed() : geo;
+          geo.applyMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(rx, ry, rz)).setPosition(x, y, z));
+          const p = geo.attributes.position.array, n = geo.attributes.normal.array;
+          for (let i = 0; i < p.length; i++) { A.p.push(p[i]); A.n.push(n[i]); }
+        };
+        const bx = (A, w, h, d, x, y, z, rz = 0) => put(A, new T.BoxGeometry(w, h, d), x, y, z, 0, 0, rz);
+        const net = (A, rows, flip, close) => {   // 점을 가로세로로 늘어놓아 매끈한 면을 만듦
+          const p = [], q = [], m = rows[0].length;
+          rows.forEach(r => r.forEach(v => p.push(...v)));
+          for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < (close ? m : m - 1); j++) {
+            const a = i * m + j, b = a + m, c = i * m + (j + 1) % m, d = c + m;
+            flip ? q.push(a, c, b, b, c, d) : q.push(a, b, c, b, d, c);
+          }
+          const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(q); g.computeVertexNormals(); put(A, g);
+        };
+        const tri = (A, a, b, c) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([...a, ...b, ...c], 3)); g.computeVertexNormals(); put(A, g); };
+        const prism = (A, pts, d) => { const g = new T.ExtrudeGeometry(new T.Shape(pts.map(a => new T.Vector2(a[0], a[1]))), { depth: d - 0.08, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 2 }); put(A, g, 0, 0, -(d / 2 - 0.04)); };
+        // 차체 윗면을 따라가는 띠
+        const strip = (A, x0, x1, z0, z1, up) => { const R = []; for (let i = 0; i <= 14; i++) { const x = x0 + (x1 - x0) * i / 14, r = []; for (let j = 0; j <= 4; j++) { const z = z1 + (z0 - z1) * j / 4; r.push([x, skin(x, z) + up, z]); } R.push(r); } net(A, R); };
+        const stripes = (A, x0, x1, up) => { strip(A, x0, x1, -0.2, 0.2, up); strip(A, x0, x1, 0.27, 0.32, up); strip(A, x0, x1, -0.32, -0.27, up); };
+        const G = {}; ['body', 'line', 'dark', 'chrome', 'cBody', 'cLine', 'cGlass', 'hBody', 'hLine', 'hDark', 'head', 'tail'].forEach(k => { G[k] = part(); });
+
+        // 차체
+        const xs = []; for (let i = 0; i <= 64; i++) xs.push(X0 + (X1 - X0) * i / 64);
+        AR.forEach(([x, , R]) => xs.push(x - R, x + R, x - R - 0.004, x + R + 0.004, x - R * 0.97, x + R * 0.97));
+        xs.sort((a, b) => a - b);
+        const rows = xs.map(x => { const h = half(x); return [...h.map(q => [x, q[1], q[0]]), ...h.slice(0, 7).reverse().map(q => [x, q[1], -q[0]])]; });
+        net(G.body, rows);
+        [[rows[0], 0], [rows[rows.length - 1], 1]].forEach(([r, f]) => { const c = [r[0][0], 0.75, 0]; for (let j = 0; j < r.length; j++) { const a = r[j], b = r[(j + 1) % r.length]; f ? tri(G.body, c, b, a) : tri(G.body, c, a, b); } });
+        bx(G.dark, 4.3, 0.6, 1.4, 0, 0.6, 0); bx(G.dark, 1.1, 0.3, 1.5, -1.35, 0.92, 0); bx(G.dark, 1.75, 0.12, 1.8, 0.02, 0.34, 0);
+        bx(G.dark, 0.3, 0.06, 1.6, 2.3, 0.34, 0);                                    // 앞 턱
+        stripes(G.line, -2.36, -1.72, 0.008);
+        [-1, 1].forEach(k => {                                                         // 문 아래 옆줄
+          const R = []; for (let i = 0; i <= 10; i++) { const x = -0.76 + 1.66 * i / 10, z = k * (wid(x) + 0.008); R.push(k > 0 ? [[x, 0.46, z], [x, 0.56, z]] : [[x, 0.56, z], [x, 0.46, z]]); } net(G.line, R);
+        });
+        // 앞: 가운데 짧은 그릴과 '×' 배지, 차체 색으로 떨어져 있는 육각 전조등
+        bx(G.dark, 0.06, 0.19, 0.74, 2.41, 0.72, 0); [0.68, 0.76].forEach(y => bx(G.chrome, 0.07, 0.014, 0.74, 2.412, y, 0));
+        [0.785, -0.785].forEach(a => put(G.chrome, new T.BoxGeometry(0.05, 0.19, 0.045), 2.44, 0.72, 0, a));
+        [-1, 1].forEach(k => { put(G.chrome, new T.CylinderGeometry(0.135, 0.145, 0.09, 6), 2.4, 0.72, k * 0.595, 0, 0, Math.PI / 2); put(G.head, new T.CylinderGeometry(0.105, 0.105, 0.02, 6), 2.45, 0.72, k * 0.595, 0, 0, Math.PI / 2); });
+        // 범퍼 (가운데가 살짝 나온 곡선)
+        const bump = (x, y, w, dir) => { const R = []; for (let i = 0; i <= 12; i++) { const z = -w + 2 * w * i / 12, e = x - dir * 0.17 * Math.pow(Math.abs(z / w), 5), r = []; for (let j = 0; j < 8; j++) { const a = j / 8 * Math.PI * 2; r.push([e + Math.cos(a) * 0.06, y + Math.sin(a) * 0.07, z]); } R.push(r); } net(G.chrome, R, true, true); };
+        bump(2.47, 0.53, 0.88, 1); bump(-2.44, 0.6, 0.9, -1);
+        // 뒤: 어두운 판 위의 '=' 모양 후미등, 번호판, 배기구
+        bx(G.dark, 0.05, 0.27, 1.5, -2.385, 0.86, 0); bx(G.chrome, 0.03, 0.13, 0.32, -2.41, 0.86, 0);
+        [-1, 1].forEach(k => { [0.915, 0.805].forEach(y => bx(G.tail, 0.05, 0.065, 0.46, -2.4, y, k * 0.47)); put(G.chrome, new T.CylinderGeometry(0.065, 0.065, 0.3, 12), -2.36, 0.42, k * 0.55, 0, 0, Math.PI / 2); });
+
+        // 보닛 (열리는 부분): 원점은 앞유리 쪽 경첩
+        const HX = 0.9, HY = 1.13, H = [part(), part(), part()];
+        strip(H[0], HX, 2.24, -0.74, 0.74, 0.012); stripes(H[1], HX, 2.33, 0.02);
+        prism(H[0], [[1.12, 1.1], [1.76, 1.06], [1.72, 1.25], [1.45, 1.27]], 0.6); bx(H[2], 0.04, 0.1, 0.48, 1.785, 1.175, 0);
+        put(H[1], new T.BoxGeometry(0.3, 0.012, 0.4), 1.58, 1.312, 0, 0, 0, -0.074);
+        ['hBody', 'hLine', 'hDark'].forEach((k, i) => { G[k].n = H[i].n; G[k].p = H[i].p.map((v, j) => v - (j % 3 === 0 ? HX : j % 3 === 1 ? HY : 0)); });
+
+        // 지붕과 유리
+        const Y0 = 1.05, Y1 = 1.67, mix = (a, b, y) => a + (b - a) * (y - Y0) / (Y1 - Y0);
+        const xF = y => mix(0.86, 0.2, y), xR = y => mix(-1.86, -0.86, y), cw = y => mix(0.85, 0.67, y);
+        const ring = (y, a, b, w) => { const r = [], c = 0.12; [[b - c, w - c, 0], [a + c, w - c, 1], [a + c, -w + c, 2], [b - c, -w + c, 3]].forEach(([x, z, q]) => { for (let i = 0; i <= 4; i++) { const t = (q + i / 4) * Math.PI / 2; r.push([x + Math.cos(t) * c, y, z + Math.sin(t) * c]); } }); return r; };
+        net(G.cGlass, [Y0, 1.36, Y1].map(y => ring(y, xR(y), xF(y), cw(y))), true, true);
+        const roof = [[1.655, -0.02], [1.69, -0.012], [1.725, 0.04], [1.752, 0.15], [1.765, 0.3]].map(([y, s]) => ring(y, -0.88 + s, 0.2 - s, 0.675 - s));
+        net(G.cBody, roof, true, true); roof[4].forEach((a, j) => tri(G.cBody, [-0.34, 1.772, 0], roof[4][(j + 1) % roof[4].length], a));
+        // 기둥: 넓은 뒤 기둥, 가는 가운데 기둥, 앞유리 기둥
+        [-1, 1].forEach(k => [[0.03, 0.03, 0.39, 0.33], [0.62, 0.62, 0.64, 0.65], [0.94, 0.9, 0.985, 0.985]].forEach(([a0, a1, b0, b1]) => {
+          const R = [Y0, 1.36, Y1 + 0.01].map(y => [mix(a0, a1, y), mix(b0, b1, y)].map(f => [xR(y) + (xF(y) - xR(y)) * f, y, k * (cw(y) + 0.008)])); net(G.cBody, R, k > 0 ? false : true); net(G.cBody, R, k > 0 ? true : false);
+        }));
+        [[0, 0.4], [0.295, 0.05], [-0.295, 0.05]].forEach(([z, d]) => bx(G.cLine, 0.72, 0.012, d, -0.33, 1.768, z));
+        const out = { HX, HY, AR, door: wid(-0.3) + 0.014 };
+        Object.keys(G).forEach(k => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(G[k].p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(G[k].n, 3)); out[k] = g; });
+        // 운전석 화면에서 앞유리 너머로 보이는 앞쪽 차체만 따로
+        const F = part(); for (let i = 0; i < G.body.p.length; i += 9) if (Math.min(G.body.p[i], G.body.p[i + 3], G.body.p[i + 6]) > 0.72) for (let q = i; q < i + 9; q++) { F.p.push(G.body.p[q]); F.n.push(G.body.n[q]); }
+        out.nose = new T.BufferGeometry(); out.nose.setAttribute('position', new T.Float32BufferAttribute(F.p, 3)); out.nose.setAttribute('normal', new T.Float32BufferAttribute(F.n, 3));
+        return out;
+      })();
+      const glass = new T.MeshPhongMaterial({ color: col('#10151d'), shininess: 120, specular: 0x8899aa }), tire = mat('#0c0d0f'), dark = mat('#14171c');
+      const chrome = new T.MeshPhongMaterial({ color: col('#c9ced6'), shininess: 140, specular: 0xffffff });
       const headM = new T.MeshBasicMaterial({ color: 0xfff6d0 }), tailM = new T.MeshBasicMaterial({ color: 0xff2a1c }), amber = new T.MeshBasicMaterial({ color: 0xffb000 });
-      const ext = (pts, d, m, p, bev = 0.1) => {
-        const s = new T.Shape(pts.map(a => new T.Vector2(a[0], a[1])));
-        return add(new T.ExtrudeGeometry(s, { depth: d - 2 * bev, bevelSize: bev, bevelThickness: bev, bevelSegments: 2 }), m, 0, 0, -(d / 2 - bev), p);
-      };
+      // 바퀴살 다섯 개짜리 휠
+      const rimM = mat('#ffffff', { map: tex(128, 128, c => {
+        c.fillStyle = '#0c0d0f'; c.fillRect(0, 0, 128, 128); c.translate(64, 64);
+        c.fillStyle = '#cfd4db'; c.beginPath(); c.arc(0, 0, 63, 0, 7); c.fill(); c.fillStyle = '#23272e'; c.beginPath(); c.arc(0, 0, 54, 0, 7); c.fill();
+        for (let i = 0; i < 5; i++) { c.fillStyle = '#d9dde3'; c.beginPath(); c.moveTo(-9, 0); c.lineTo(-13, -56); c.lineTo(13, -56); c.lineTo(9, 0); c.fill(); c.rotate(Math.PI * 0.4); }
+        c.fillStyle = '#eef0f3'; c.beginPath(); c.arc(0, 0, 17, 0, 7); c.fill(); c.fillStyle = '#7b838f'; c.beginPath(); c.arc(0, 0, 8, 0, 7); c.fill();
+      }) });
+      const wheelG = CAR.AR.map(([, r], k) => { const w = [0.3, 0.42][k]; return [new T.CylinderGeometry(r, r, w, 22).rotateX(Math.PI / 2), new T.CircleGeometry(r * 0.66, 22), w]; });
       for (let i = 0; i < MC_CARS; i++) {
         const g = new T.Group(), m = new T.MeshPhongMaterial({ color: 0xffffff, shininess: 90, specular: 0x555555 }), st = mat('#ffffff');
-        ext([[-2.25, 0.42], [-2.3, 0.95], [-2.15, 1.12], [-1.2, 1.2], [-0.7, 1.12], [0.6, 1.12], [2.1, 1.02], [2.3, 0.85], [2.25, 0.42]], 1.95, m, g);
-        const cab = new T.Group(); g.add(cab);
-        ext([[-1.85, 1.12], [-0.85, 1.68], [0, 1.68], [0.72, 1.1]], 1.6, glass, cab, 0.06);
-        box(1, 0.1, 1.45, m, -0.42, 1.76, 0, cab);
-        [-0.27, 0.27].forEach(z => {
-          box(1.75, 0.03, 0.3, st, 1.42, 1.2, z, g).rotation.z = -0.066;
-          box(1.02, 0.03, 0.3, st, -0.42, 1.825, z, cab);
-          box(0.5, 0.03, 0.3, st, -2, 1.27, z, g).rotation.z = 0.08;
-        });
-        box(0.75, 0.2, 0.62, glass, 1.15, 1.28, 0, g);
-        box(0.32, 0.09, 1.95, m, -2.25, 1.42, 0, g);
-        [-0.8, 0.8].forEach(z => box(0.15, 0.28, 0.08, m, -2.2, 1.28, z, g));
-        box(0.08, 0.26, 1.5, glass, 2.38, 0.8, 0, g);
-        [-0.68, 0.68].forEach(z => { box(0.1, 0.2, 0.32, headM, 2.42, 0.82, z, g); box(0.08, 0.18, 0.55, tailM, -2.4, 0.88, z, g); });
-        box(0.16, 0.12, 1.9, rim, 2.38, 0.5, 0, g); box(0.16, 0.12, 1.9, rim, -2.38, 0.52, 0, g);
+        const cab = new T.Group(), hood = new T.Group(), eng = new T.Group(); g.add(cab, hood, eng);
+        [[CAR.body, m, g], [CAR.line, st, g], [CAR.dark, dark, g], [CAR.chrome, chrome, g], [CAR.head, headM, g], [CAR.tail, tailM, g], [CAR.cBody, m, cab], [CAR.cLine, st, cab], [CAR.cGlass, glass, cab], [CAR.hBody, m, hood], [CAR.hLine, st, hood], [CAR.hDark, dark, hood]].forEach(([a, b, p]) => add(a, b, 0, 0, 0, p));
+        hood.position.set(CAR.HX, CAR.HY, 0);
         const wh = [];
-        [[1.4, 0.4, 0.3], [-1.35, 0.47, 0.42]].forEach(([x, r, w]) => [-1, 1].forEach(s => {
-          const q = new T.Group(); q.position.set(x, r, s * 0.9);
-          add(new T.CylinderGeometry(r, r, w, 14), tire, 0, 0, 0, q).rotation.x = Math.PI / 2;
-          add(new T.CylinderGeometry(r * 0.55, r * 0.55, w + 0.04, 5), rim, 0, 0, 0, q).rotation.x = Math.PI / 2;
+        CAR.AR.forEach(([x, r], k) => [-1, 1].forEach(s => {
+          const q = new T.Group(), [tg, rg, w] = wheelG[k]; q.position.set(x, r, s * (1.015 - w / 2));
+          add(tg, tire, 0, 0, 0, q); const o = add(rg, rimM, 0, 0, s * (w / 2 + 0.004), q); if (s < 0) o.rotation.y = Math.PI;
           g.add(q); wh.push(q);
         }));
         const nm = new T.MeshBasicMaterial({ transparent: true, map: tex(128, 128, k => {
@@ -9034,24 +9122,23 @@
           k.fillStyle = '#111'; k.font = '900 96px Arial,sans-serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(i + 1, 64, 70);
         }) });
         g.traverse(o => { if (o.isMesh) o.castShadow = true; });
-        [-1, 1].forEach(s => { const o = add(new T.PlaneGeometry(0.62, 0.62), nm, -0.35, 0.82, s, g); if (s < 0) o.rotation.y = Math.PI; });
-        add(new T.PlaneGeometry(0.95, 0.95), nm, -0.42, 1.86, 0, cab).rotation.x = -Math.PI / 2;
+        [-1, 1].forEach(s => { const o = add(new T.PlaneGeometry(0.46, 0.46), nm, -0.1, 0.8, s * CAR.door, g); if (s < 0) o.rotation.y = Math.PI; });
+        add(new T.PlaneGeometry(0.8, 0.8), nm, -0.34, 1.782, 0, cab).rotation.x = -Math.PI / 2;
         // 터보 불꽃 · 비상등
         const fl = new T.Group();
         [-0.55, 0.55].forEach(z => [[0.26, 1.7, 0xff7a1a], [0.15, 1.1, 0xfff2a0]].forEach(([r, h, k]) => {
-          add(new T.ConeGeometry(r, h, 10), new T.MeshBasicMaterial({ color: k, transparent: true, opacity: 0.9 }), -2.45 - h / 2, 0.48, z, fl).rotation.z = Math.PI / 2;
+          add(new T.ConeGeometry(r, h, 10), new T.MeshBasicMaterial({ color: k, transparent: true, opacity: 0.9 }), -2.5 - h / 2, 0.44, z, fl).rotation.z = Math.PI / 2;
         }));
         fl.visible = false; g.add(fl);
         const hz = new T.Group();
-        [-0.85, 0.85].forEach(z => { box(0.12, 0.26, 0.3, amber, -2.45, 0.9, z, hz); box(0.2, 0.14, 0.2, amber, -0.42, 1.85, z * 0.7, hz); });
+        [-0.85, 0.85].forEach(z => { box(0.12, 0.26, 0.3, amber, -2.4, 0.9, z, hz); box(0.2, 0.14, 0.2, amber, -0.42, 1.78, z * 0.6, hz); });
         hz.visible = false; g.add(hz);
         S.add(g);
-        // 후드(열릴 때만 보이는 덮개)와 그 아래 엔진
-        const hood = new T.Group(), eng = new T.Group(); hood.position.set(0.74, 1.25, 0); g.add(hood, eng); hood.visible = eng.visible = false;
-        box(1.5, 0.05, 1.7, m, 0.75, -0.02, 0, hood); [-0.27, 0.27].forEach(z => box(1.5, 0.02, 0.3, st, 0.75, 0.015, z, hood)); box(1.44, 0.02, 1.6, mat('#2b3038'), 0.75, -0.06, 0, hood);
-        box(1.42, 0.04, 1.62, mat('#15181d'), 1.46, 1.2, 0, eng); box(0.95, 0.16, 0.62, mat('#8f98a5'), 1.36, 1.28, 0, eng);
-        [-0.34, 0.34].forEach(z => box(0.86, 0.14, 0.2, mat('#d9201c'), 1.36, 1.33, z, eng)); box(0.1, 0.16, 1.3, mat('#5b626d'), 2.05, 1.27, 0, eng);
-        add(new T.CylinderGeometry(0.24, 0.24, 0.12, 14), mat('#e6e9ee'), 1.36, 1.44, 0, eng);
+        // 보닛 아래 엔진 (보닛이 열릴 때만 보임)
+        eng.visible = false;
+        box(1.3, 0.04, 1.42, mat('#15181d'), 1.56, 1.13, 0, eng).rotation.z = -0.06; box(0.85, 0.18, 0.62, mat('#8f98a5'), 1.48, 1.2, 0, eng);
+        [-0.34, 0.34].forEach(z => box(0.78, 0.14, 0.2, mat('#d9201c'), 1.48, 1.26, z, eng)); box(0.1, 0.16, 1.2, mat('#5b626d'), 2.08, 1.13, 0, eng);
+        add(new T.CylinderGeometry(0.24, 0.24, 0.12, 14), mat('#e6e9ee'), 1.48, 1.36, 0, eng);
         g.userData = { wh, fl, hz, cab, hood, eng, body: m, stripe: st, fx: 1, fz: 0 };
         cars.push(g);
       }
@@ -9065,7 +9152,7 @@
       const puffT = tex(64, 64, c => { const q = c.createRadialGradient(32, 32, 2, 32, 32, 31); q.addColorStop(0, 'rgba(255,255,255,.95)'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = q; c.fillRect(0, 0, 64, 64); });
       puffs = [...Array(60)].map(() => { const o = new T.Sprite(new T.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false })); o.visible = false; o.life = 0; S.add(o); return o; });
 
-      buildCockpit(add, box, mat, tex);
+      buildCockpit(add, box, mat, tex, CAR);
 
       const rim0 = [];
       for (let i = 0; i < 48; i++) { const a = at(i / 48, W + 1.5); rim0.push(V(a.x, wallY(i / 48) + 1, a.z)); }
@@ -9096,7 +9183,7 @@
       }
     }
     // 운전석: 계기판, 핸들, 앞유리 기둥, 거울. 차와 같은 좌표를 쓰고, 운전석 화면일 때만 보임
-    function buildCockpit(add, box, mat, tex) {
+    function buildCockpit(add, box, mat, tex, CAR) {
       const dark = mat('#1b1e24'), mid = mat('#2b3038'), trim = mat('#8f98a5');
       ck = new T.Group(); ck.visible = false; S.add(ck);
       box(0.56, 0.3, 1.75, dark, 0.66, 1.0, 0, ck); box(0.1, 0.03, 1.75, mid, 0.4, 1.16, 0, ck); box(0.02, 0.05, 1.7, trim, 0.372, 1.07, 0, ck);
@@ -9119,13 +9206,10 @@
       box(0.03, 0.07, 0.07, mat('#cf1f1c'), 0, 0, 0, ckWheel);
       ckHands = [];
       [-1, 1].forEach(k => { box(0.07, 0.085, 0.06, mat('#e8e2d6'), -0.01, 0.035, k * 0.172, ckWheel); });
-      // 보닛(차 색), 아래쪽 어두운 안쪽
+      // 보닛(진짜 차와 같은 모양·같은 색), 아래쪽 어두운 안쪽
       const hoodM = new T.MeshPhongMaterial({ color: 0xffffff, shininess: 90, specular: 0x555555 }), lineM = mat('#ffffff');
       ck.userData = { hoodM, lineM };
-      const hood = box(1.75, 0.1, 1.86, hoodM, 1.52, 1.1, 0, ck); hood.rotation.z = -0.06;
-      [-1, 1].forEach(k => { const o = box(1.7, 0.1, 0.16, hoodM, 1.5, 1.14, k * 0.86, ck); o.rotation.z = -0.06; });
-      [-0.27, 0.27].forEach(z => { box(1.75, 0.012, 0.3, lineM, 1.52, 1.158, z, ck).rotation.z = -0.06; });
-      box(0.62, 0.15, 0.56, mat('#15181d'), 1.42, 1.2, 0, ck);
+      add(CAR.nose, hoodM, 0, 0, 0, ck); [[CAR.hBody, hoodM], [CAR.hLine, lineM]].forEach(([a, b]) => { add(a, b, CAR.HX, CAR.HY, 0, ck).scale.y = 0.55; });   // 앞이 잘 보이게 낮춤
       box(0.06, 0.8, 1.75, dark, 0.5, 0.65, 0, ck); box(1.9, 0.05, 1.9, mat('#0e1013'), -0.3, 0.5, 0, ck);
       box(1.1, 0.22, 0.26, mid, -0.05, 0.8, 0.12, ck); box(0.05, 0.18, 0.05, trim, 0.02, 1.0, 0.12, ck); box(0.08, 0.07, 0.07, mat('#cf1f1c'), 0.02, 1.1, 0.12, ck);
       // 기둥 · 지붕 앞단 · 문
@@ -9375,7 +9459,7 @@
       cars.forEach((car, i) => {
         const p = attract ? null : players[i], U = car.userData, me = !!e && (e.i === i || (e.type === 'crash' && e.j === i));
         const parked = !!p && (p.pit || p.out || p.rank);
-        car.visible = true; U.cab.visible = true; U.hood.visible = U.eng.visible = false; U.wh[0].scale.setScalar(1);
+        car.visible = true; U.cab.visible = true; U.eng.visible = false; U.hood.rotation.z = 0; U.wh[0].scale.setScalar(1);
         U.fl.visible = me && e.type === 'turbo' && e.s < e.dur;
         if (U.fl.visible) U.fl.scale.set(0.75 + Math.random() * 0.6, 1, 1);
         U.hz.visible = !!p && (p.out || (me && e.type === 'out')) && now % 700 < 380;
@@ -9390,7 +9474,7 @@
           if (tire && t < work * 0.55) { U.wh[0].scale.setScalar(0.74); if (ps.n < 1) car.rotateX(Math.sin(now / 45) * 0.05 + 0.03); }   // 터진 바퀴
           if (heat) {
             const open = smooth((t - 0.75) / 0.35) * (1 - smooth((t - work + 0.75) / 0.3));
-            if (open > 0) { U.hood.visible = U.eng.visible = true; U.hood.rotation.z = open * 1.05; }
+            if (open > 0) { U.eng.visible = true; U.hood.rotation.z = open * 1.05; }
           }
           if (e.type !== 'exit') moveCrew(crews[0], i, t, work, now, heat);
         }
