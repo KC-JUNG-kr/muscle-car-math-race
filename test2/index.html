@@ -4254,7 +4254,7 @@
       leadSay: n => `${n} 님이 현재 1등입니다.`, newLead: n => `${n} 님이 1등으로 올라섰습니다!`, finalSay: n => `가장 멀리 간 사람은 ${n} 님입니다!`, soloSay: d => `지금까지 ${d}랩을 달렸습니다.`,
       hudRound: (r, n, d) => `${r}/${n}회 · ${d}랩`, hudLeft: d => `${d}랩 남음`, chipDist: d => `${d}랩`, recDist: (r, d) => `${r}회 · ${d}랩`,
       kitGot: '자동수리 획득!', kitGotSay: n => `${n} 님, 5회 연속 정답! 자동수리를 얻었습니다.`, kitUse: '자동수리!', kitCap: n => `${n} 감속 없이 그대로!`, kitUseSay: (n, e) => `${e}! ${n} 님의 자동수리가 작동해 그대로 달립니다.`,
-      kitNote: '* 자동수리: 5회 연속 정답마다 1개(최대 1개). 피트스톱·엔진과열·타이어 손상·충돌이 생기면 자동으로 회복합니다.', kitOffCount: '* 자동수리는 문제 수 6회부터 쓸 수 있어요.', kitOffLaps: '* 자동수리는 20랩부터 쓸 수 있어요.', oweCap: v => `충돌 감속 −100 → ${v}`,
+      kitNote: '* 자동수리: 5회 연속 정답마다 1개(최대 1개). 피트스톱·엔진과열·타이어 손상·충돌이 생기면 자동으로 회복합니다.', kitOffCount: '* 자동수리는 문제 수 6회부터 쓸 수 있어요.', kitOffLaps: '* 자동수리는 15랩부터 쓸 수 있어요.', oweCap: v => `충돌 감속 −100 → ${v}`,
       crHit: (a, b) => b ? `${a} 님과 ${b} 님의 차가 부딪쳤습니다!` : `${a} 님의 차가 부딪쳤습니다!`, crBoth: '두 차 모두', crOne: n => `${n} 님은`,
       crCap: { next: n => `${n} 다음 회 쉼`, now: n => `${n} 이번 회 쉼`, slow: n => `${n} 이번 회 −100`, fix: n => `${n} 🛠️ 회복` },
       crSay: { next: w => `${w} 다음 회를 쉽니다.`, now: w => `${w} 이번 회를 쉽니다.`, slow: w => `${w} 이번 회 100 감속합니다.`, fix: w => `${w} 자동수리로 그대로 달립니다.` }, evLockMsg: '터보 부스트, 타임머신, 자동수리는 유료 버전에서 쓸 수 있어요.',
@@ -4273,7 +4273,7 @@
       leadSay: n => `${n} is in the lead.`, newLead: n => `${n} takes the lead!`, finalSay: n => `${n} went the farthest!`, soloSay: d => `${d} laps so far.`,
       hudRound: (r, n, d) => `${r}/${n} · ${d} laps`, hudLeft: d => `${d} to go`, chipDist: d => `${d}L`, recDist: (r, d) => `${r} rounds · ${d} laps`,
       kitGot: 'Auto Repair earned!', kitGotSay: n => `Five in a row, ${n}! You earned an auto repair.`, kitUse: 'Auto Repair!', kitCap: n => `${n} keeps full speed!`, kitUseSay: (n, e) => `${e}! Auto repair kicks in and ${n} keeps racing.`,
-      kitNote: '* Auto Repair: 1 for every 5 correct answers in a row (hold 1). It fixes a pit stop, overheat, flat tire or crash automatically.', kitOffCount: '* Auto Repair needs 6 or more rounds.', kitOffLaps: '* Auto Repair needs 20 or more laps.', oweCap: v => `Crash penalty −100 → ${v}`,
+      kitNote: '* Auto Repair: 1 for every 5 correct answers in a row (hold 1). It fixes a pit stop, overheat, flat tire or crash automatically.', kitOffCount: '* Auto Repair needs 6 or more rounds.', kitOffLaps: '* Auto Repair needs 15 or more laps.', oweCap: v => `Crash penalty −100 → ${v}`,
       crHit: (a, b) => b ? `${a} and ${b} collide!` : `${a} crashed!`, crBoth: 'Both cars', crOne: n => n,
       crCap: { next: n => `${n}: rest next round`, now: n => `${n}: rest this round`, slow: n => `${n}: −100 this round`, fix: n => `${n}: 🛠️ repaired` },
       crSay: { next: w => `${w}: resting next round.`, now: w => `${w}: resting this round.`, slow: w => `${w}: minus 100 this round.`, fix: w => `${w}: auto repair, still racing.` }, evLockMsg: 'Turbo Boost, Time Machine and Auto Repair are available in the premium version.',
@@ -4292,7 +4292,7 @@
       leadSay: n => `${n} va en cabeza.`, newLead: n => `¡${n} se pone en cabeza!`, finalSay: n => `¡${n} llegó más lejos!`, soloSay: d => `${d} vueltas hasta ahora.`,
       hudRound: (r, n, d) => `${r}/${n} · ${d} v.`, hudLeft: d => `Faltan ${d}`, chipDist: d => `${d}v`, recDist: (r, d) => `${r} rondas · ${d} v.`,
       kitGot: '¡Autorreparación!', kitGotSay: n => `¡Cinco aciertos seguidos, ${n}! Ganas una autorreparación.`, kitUse: '¡Autorreparación!', kitCap: n => `¡${n} sigue sin frenar!`, kitUseSay: (n, e) => `¡${e}! La autorreparación funciona y ${n} sigue en carrera.`,
-      kitNote: '* Autorreparación: 1 por cada 5 aciertos seguidos (máx. 1). Arregla sola un pit stop, recalentón, pinchazo o choque.', kitOffCount: '* La autorreparación necesita 6 rondas o más.', kitOffLaps: '* La autorreparación necesita 20 vueltas o más.', oweCap: v => `Choque −100 → ${v}`,
+      kitNote: '* Autorreparación: 1 por cada 5 aciertos seguidos (máx. 1). Arregla sola un pit stop, recalentón, pinchazo o choque.', kitOffCount: '* La autorreparación necesita 6 rondas o más.', kitOffLaps: '* La autorreparación necesita 15 vueltas o más.', oweCap: v => `Choque −100 → ${v}`,
       crHit: (a, b) => b ? `¡Chocan ${a} y ${b}!` : `¡${a} ha chocado!`, crBoth: 'Los dos', crOne: n => n,
       crCap: { next: n => `${n}: descanso próxima ronda`, now: n => `${n}: descanso esta ronda`, slow: n => `${n}: −100 esta ronda`, fix: n => `${n}: 🛠️ reparado` },
       crSay: { next: w => `${w}: descanso la próxima ronda.`, now: w => `${w}: descanso esta ronda.`, slow: w => `${w}: menos 100 esta ronda.`, fix: w => `${w}: autorreparación, sigue en carrera.` }, evLockMsg: 'El turbo, la máquina del tiempo y la autorreparación están disponibles en la versión premium.',
@@ -4311,7 +4311,7 @@
       leadSay: n => `${n} está na frente.`, newLead: n => `${n} assume a ponta!`, finalSay: n => `${n} foi mais longe!`, soloSay: d => `${d} voltas até agora.`,
       hudRound: (r, n, d) => `${r}/${n} · ${d} v.`, hudLeft: d => `Faltam ${d}`, chipDist: d => `${d}v`, recDist: (r, d) => `${r} rodadas · ${d} v.`,
       kitGot: 'Autorreparo ganho!', kitGotSay: n => `Cinco acertos seguidos, ${n}! Você ganhou um autorreparo.`, kitUse: 'Autorreparo!', kitCap: n => `${n} segue sem frear!`, kitUseSay: (n, e) => `${e}! O autorreparo funciona e ${n} segue na corrida.`,
-      kitNote: '* Autorreparo: 1 a cada 5 acertos seguidos (máx. 1). Conserta sozinho pit stop, motor quente, pneu furado ou batida.', kitOffCount: '* O autorreparo precisa de 6 rodadas ou mais.', kitOffLaps: '* O autorreparo precisa de 20 voltas ou mais.', oweCap: v => `Batida −100 → ${v}`,
+      kitNote: '* Autorreparo: 1 a cada 5 acertos seguidos (máx. 1). Conserta sozinho pit stop, motor quente, pneu furado ou batida.', kitOffCount: '* O autorreparo precisa de 6 rodadas ou mais.', kitOffLaps: '* O autorreparo precisa de 15 voltas ou mais.', oweCap: v => `Batida −100 → ${v}`,
       crHit: (a, b) => b ? `${a} e ${b} bateram!` : `${a} bateu!`, crBoth: 'Os dois', crOne: n => n,
       crCap: { next: n => `${n}: descanso na próxima`, now: n => `${n}: descanso nesta rodada`, slow: n => `${n}: −100 nesta rodada`, fix: n => `${n}: 🛠️ consertado` },
       crSay: { next: w => `${w}: descanso na próxima rodada.`, now: w => `${w}: descanso nesta rodada.`, slow: w => `${w}: menos 100 nesta rodada.`, fix: w => `${w}: autorreparo, segue na corrida.` }, evLockMsg: 'O turbo, a máquina do tempo e o autorreparo estão disponíveis na versão premium.',
@@ -4330,7 +4330,7 @@
       leadSay: n => `1位は${n}さんです。`, newLead: n => `${n}さんが1位に上がりました！`, finalSay: n => `一番遠くまで進んだのは${n}さんです！`, soloSay: d => `ここまで${d}周走りました。`,
       hudRound: (r, n, d) => `${r}/${n}回 · ${d}周`, hudLeft: d => `残り${d}周`, chipDist: d => `${d}周`, recDist: (r, d) => `${r}回 · ${d}周`,
       kitGot: '自動修理ゲット！', kitGotSay: n => `${n}さん、5回連続正解！自動修理を手に入れました。`, kitUse: '自動修理！', kitCap: n => `${n} 減速なしでそのまま！`, kitUseSay: (n, e) => `${e}！${n}さんの自動修理が働き、そのまま走ります。`,
-      kitNote: '* 自動修理: 5回連続正解ごとに1個（最大1個）。ピットストップ・オーバーヒート・タイヤ破損・クラッシュを自動で回復します。', kitOffCount: '* 自動修理は問題数6回から使えます。', kitOffLaps: '* 自動修理は20周から使えます。', oweCap: v => `クラッシュ減速 −100 → ${v}`,
+      kitNote: '* 自動修理: 5回連続正解ごとに1個（最大1個）。ピットストップ・オーバーヒート・タイヤ破損・クラッシュを自動で回復します。', kitOffCount: '* 自動修理は問題数6回から使えます。', kitOffLaps: '* 自動修理は15周から使えます。', oweCap: v => `クラッシュ減速 −100 → ${v}`,
       crHit: (a, b) => b ? `${a}さんと${b}さんの車がぶつかりました！` : `${a}さんの車がぶつかりました！`, crBoth: '2台とも', crOne: n => `${n}さんは`,
       crCap: { next: n => `${n} 次の回は休み`, now: n => `${n} 今回は休み`, slow: n => `${n} 今回−100`, fix: n => `${n} 🛠️ 回復` },
       crSay: { next: w => `${w}次の回を休みます。`, now: w => `${w}今回を休みます。`, slow: w => `${w}今回100減速します。`, fix: w => `${w}自動修理でそのまま走ります。` }, evLockMsg: 'ターボブースト、タイムマシン、自動修理はプレミアム版で使えます。',
@@ -7889,7 +7889,7 @@
     const get = (id, d) => { const el = document.getElementById(id); return (el && el.value) || String(d); };
     const rule = get('ruleSelect', config.rule);
     fill('ruleSelect', [['count', L.ruleCount], ['laps', L.ruleLaps]], rule);
-    if (rule === 'laps') fill('lapsSelect', [10, 20, 30].map(n => [String(n), L.lapUnit(n)]), ruleChanged ? String(config.goal) : get('lapsSelect', config.goal));
+    if (rule === 'laps') fill('lapsSelect', [5, 10, 15, 20, 25, 30].map(n => [String(n), L.lapUnit(n)]), ruleChanged ? String(config.goal) : get('lapsSelect', config.goal));
     else fill('lapsSelect', [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(n => [String(n), L.countUnit(n)]), ruleChanged ? String(config.count) : get('lapsSelect', config.count));
     fill('camSelect', [['chase', L.camChase], ['cock', L.camCock]], get('camSelect', config.cam));
     fill('daySelect', [['day', L.dayDay], ['night', L.dayNight]], get('daySelect', config.night ? 'night' : 'day'));
@@ -9996,7 +9996,7 @@
   function isEventOn(key) { return !!(config.events && config.events[key]) && !isEventLocked(key); }
   // 자동수리: 문제 수 6회 이상, 랩 수 20랩 이상일 때만
   const MC_KIT_NEED = 5;
-  const repairFits = (rule, n) => rule === 'laps' ? n >= 20 : n >= 6;
+  const repairFits = (rule, n) => rule === 'laps' ? n >= 15 : n >= 6;
   function repairOn() { return isEventOn('repair') && repairFits(config.rule, mcByCount() ? config.count : config.goal); }
   function pickEvent(p, correct) {
     const i = players.indexOf(p), act = players.filter(mcIn), outs = players.filter(q => q.out).length;
