@@ -4257,7 +4257,7 @@
       crHit: (a, b) => b ? `${a} 님과 ${b} 님의 차가 부딪쳤습니다!` : `${a} 님의 차가 부딪쳤습니다!`, crBoth: '두 차 모두', crOne: n => `${n} 님은`,
       crCap: { next: n => `${n} 다음 회 쉼`, now: n => `${n} 이번 회 쉼`, slow: n => `${n} 이번 회 −100`, fix: n => `${n} 🛠️ 회복` },
       crSay: { next: w => `${w} 다음 회를 쉽니다.`, now: w => `${w} 이번 회를 쉽니다.`, slow: w => `${w} 이번 회 100 감속합니다.`, fix: w => `${w} 자동수리로 그대로 달립니다.` }, evLockMsg: '터보 부스트, 타임머신, 자동수리는 유료 버전에서 쓸 수 있어요.',
-      fixCap: { heat: '엔진 수리 중!', tire: '타이어 교체 중!' }, fixSay: { heat: '크루가 후드를 열고 엔진을 식힙니다.', tire: '크루가 새 타이어로 갈아 끼웁니다.' },
+      fixCap: { heat: '엔진 수리 중!', tire: '타이어 교체 중!' }, fixSay: { heat: '크루가 후드를 열고 엔진을 고칩니다.', tire: '크루가 새 타이어로 갈아 끼웁니다.' },
       evCap2: { draft: (n, v) => `${n} 이번 회 +20 → ${v}`, heat: (n, v) => `${n} 이번 회 −50 → ${v}`, pit: (n, v) => `${n} 이번 회 −40 → ${v}`, tire: (n, v) => `${n} 이번 회 −50 → ${v}`, out: n => `${n} 이번 경기 포기`, turbo: (n, v) => `${n} 이번 회 +50 → ${v}` },
       evPhrase2: { draft: n => `${n} 님이 뒷바퀴를 미끄러뜨리며 곡선을 돕니다. 이번 회 20 가속!`, heat: n => `${n} 님의 엔진이 과열됐습니다! 이번 회 50 감속. 피트로 향합니다.`, pit: n => `${n} 님이 알 수 없는 고장으로 피트인합니다. 이번 회 40 감속.`, tire: n => `${n} 님의 타이어가 손상됐습니다! 이번 회 50 감속. 피트로 향합니다.`, out: n => `${n} 님이 이번 경기를 포기합니다.`, turbo: n => `${n} 님 터보 부스트! 이번 회 50 가속!` },
       tmAsk: () => '타임머신을 작동할까요? 문제를 풀기 전으로 돌아가 새 문제에 다시 도전합니다.'
@@ -4276,7 +4276,7 @@
       crHit: (a, b) => b ? `${a} and ${b} collide!` : `${a} crashed!`, crBoth: 'Both cars', crOne: n => n,
       crCap: { next: n => `${n}: rest next round`, now: n => `${n}: rest this round`, slow: n => `${n}: −100 this round`, fix: n => `${n}: 🛠️ repaired` },
       crSay: { next: w => `${w}: resting next round.`, now: w => `${w}: resting this round.`, slow: w => `${w}: minus 100 this round.`, fix: w => `${w}: auto repair, still racing.` }, evLockMsg: 'Turbo Boost, Time Machine and Auto Repair are available in the premium version.',
-      fixCap: { heat: 'Fixing the engine!', tire: 'Changing the tire!' }, fixSay: { heat: 'The crew lifts the hood and cools the engine.', tire: 'The crew fits a new tire.' },
+      fixCap: { heat: 'Fixing the engine!', tire: 'Changing the tire!' }, fixSay: { heat: 'The crew lifts the hood and fixes the engine.', tire: 'The crew fits a new tire.' },
       evCap2: { draft: (n, v) => `${n} +20 this round → ${v}`, heat: (n, v) => `${n} −50 this round → ${v}`, pit: (n, v) => `${n} −40 this round → ${v}`, tire: (n, v) => `${n} −50 this round → ${v}`, out: n => `${n} is out of this race`, turbo: (n, v) => `${n} +50 this round → ${v}` },
       evPhrase2: { draft: n => `${n} drifts through the corner. Plus 20 this round!`, heat: n => `${n}'s engine is overheating! Minus 50 this round. Heading for the pits.`, pit: n => `${n} pits with a mystery fault. Minus 40 this round.`, tire: n => `${n} has a damaged tire! Minus 50 this round. Heading for the pits.`, out: n => `${n} retires from this race.`, turbo: n => `Turbo boost for ${n}! Plus 50 this round!` },
       tmAsk: () => 'Use the time machine? You go back to before this question and try a new one.'
@@ -4295,7 +4295,7 @@
       crHit: (a, b) => b ? `¡Chocan ${a} y ${b}!` : `¡${a} ha chocado!`, crBoth: 'Los dos', crOne: n => n,
       crCap: { next: n => `${n}: descanso próxima ronda`, now: n => `${n}: descanso esta ronda`, slow: n => `${n}: −100 esta ronda`, fix: n => `${n}: 🛠️ reparado` },
       crSay: { next: w => `${w}: descanso la próxima ronda.`, now: w => `${w}: descanso esta ronda.`, slow: w => `${w}: menos 100 esta ronda.`, fix: w => `${w}: autorreparación, sigue en carrera.` }, evLockMsg: 'El turbo, la máquina del tiempo y la autorreparación están disponibles en la versión premium.',
-      fixCap: { heat: '¡Reparando el motor!', tire: '¡Cambio de neumático!' }, fixSay: { heat: 'El equipo abre el capó y enfría el motor.', tire: 'El equipo pone un neumático nuevo.' },
+      fixCap: { heat: '¡Reparando el motor!', tire: '¡Cambio de neumático!' }, fixSay: { heat: 'El equipo abre el capó y repara el motor.', tire: 'El equipo pone un neumático nuevo.' },
       evCap2: { draft: (n, v) => `${n} +20 esta ronda → ${v}`, heat: (n, v) => `${n} −50 esta ronda → ${v}`, pit: (n, v) => `${n} −40 esta ronda → ${v}`, tire: (n, v) => `${n} −50 esta ronda → ${v}`, out: n => `${n} abandona esta carrera`, turbo: (n, v) => `${n} +50 esta ronda → ${v}` },
       evPhrase2: { draft: n => `${n} derrapa en la curva. ¡Más 20 esta ronda!`, heat: n => `¡El motor de ${n} se recalienta! Menos 50 esta ronda. Va hacia boxes.`, pit: n => `${n} entra en boxes por una avería desconocida. Menos 40 esta ronda.`, tire: n => `¡${n} tiene un neumático dañado! Menos 50 esta ronda. Va hacia boxes.`, out: n => `${n} abandona esta carrera.`, turbo: n => `¡Turbo para ${n}! ¡Más 50 esta ronda!` },
       tmAsk: () => '¿Usar la máquina del tiempo? Vuelves a antes de esta pregunta y pruebas con una nueva.'
@@ -4314,7 +4314,7 @@
       crHit: (a, b) => b ? `${a} e ${b} bateram!` : `${a} bateu!`, crBoth: 'Os dois', crOne: n => n,
       crCap: { next: n => `${n}: descanso na próxima`, now: n => `${n}: descanso nesta rodada`, slow: n => `${n}: −100 nesta rodada`, fix: n => `${n}: 🛠️ consertado` },
       crSay: { next: w => `${w}: descanso na próxima rodada.`, now: w => `${w}: descanso nesta rodada.`, slow: w => `${w}: menos 100 nesta rodada.`, fix: w => `${w}: autorreparo, segue na corrida.` }, evLockMsg: 'O turbo, a máquina do tempo e o autorreparo estão disponíveis na versão premium.',
-      fixCap: { heat: 'Consertando o motor!', tire: 'Trocando o pneu!' }, fixSay: { heat: 'A equipe abre o capô e esfria o motor.', tire: 'A equipe coloca um pneu novo.' },
+      fixCap: { heat: 'Consertando o motor!', tire: 'Trocando o pneu!' }, fixSay: { heat: 'A equipe abre o capô e conserta o motor.', tire: 'A equipe coloca um pneu novo.' },
       evCap2: { draft: (n, v) => `${n} +20 nesta rodada → ${v}`, heat: (n, v) => `${n} −50 nesta rodada → ${v}`, pit: (n, v) => `${n} −40 nesta rodada → ${v}`, tire: (n, v) => `${n} −50 nesta rodada → ${v}`, out: n => `${n} abandona esta corrida`, turbo: (n, v) => `${n} +50 nesta rodada → ${v}` },
       evPhrase2: { draft: n => `${n} faz a curva de lado, derrapando. Mais 20 nesta rodada!`, heat: n => `O motor de ${n} superaqueceu! Menos 50 nesta rodada. Vai para os boxes.`, pit: n => `${n} entra nos boxes por uma falha desconhecida. Menos 40 nesta rodada.`, tire: n => `${n} está com o pneu danificado! Menos 50 nesta rodada. Vai para os boxes.`, out: n => `${n} abandona esta corrida.`, turbo: n => `Turbo para ${n}! Mais 50 nesta rodada!` },
       tmAsk: () => 'Usar a máquina do tempo? Você volta para antes desta pergunta e tenta uma nova.'
@@ -4333,7 +4333,7 @@
       crHit: (a, b) => b ? `${a}さんと${b}さんの車がぶつかりました！` : `${a}さんの車がぶつかりました！`, crBoth: '2台とも', crOne: n => `${n}さんは`,
       crCap: { next: n => `${n} 次の回は休み`, now: n => `${n} 今回は休み`, slow: n => `${n} 今回−100`, fix: n => `${n} 🛠️ 回復` },
       crSay: { next: w => `${w}次の回を休みます。`, now: w => `${w}今回を休みます。`, slow: w => `${w}今回100減速します。`, fix: w => `${w}自動修理でそのまま走ります。` }, evLockMsg: 'ターボブースト、タイムマシン、自動修理はプレミアム版で使えます。',
-      fixCap: { heat: 'エンジン修理中！', tire: 'タイヤ交換中！' }, fixSay: { heat: 'クルーがボンネットを開けてエンジンを冷やします。', tire: 'クルーが新しいタイヤに交換します。' },
+      fixCap: { heat: 'エンジン修理中！', tire: 'タイヤ交換中！' }, fixSay: { heat: 'クルーがボンネットを開けてエンジンを修理します。', tire: 'クルーが新しいタイヤに交換します。' },
       evCap2: { draft: (n, v) => `${n} 今回+20 → ${v}`, heat: (n, v) => `${n} 今回−50 → ${v}`, pit: (n, v) => `${n} 今回−40 → ${v}`, tire: (n, v) => `${n} 今回−50 → ${v}`, out: n => `${n} このレースはリタイア`, turbo: (n, v) => `${n} 今回+50 → ${v}` },
       evPhrase2: { draft: n => `${n}さんが後輪をすべらせてコーナーを回ります。今回20加速！`, heat: n => `${n}さんのエンジンがオーバーヒート！今回50減速。ピットへ向かいます。`, pit: n => `${n}さんが原因不明の故障でピットインします。今回40減速。`, tire: n => `${n}さんのタイヤが破損しました！今回50減速。ピットへ向かいます。`, out: n => `${n}さんがこのレースをリタイアします。`, turbo: n => `${n}さん、ターボブースト！今回50加速！` },
       tmAsk: () => 'タイムマシンを使いますか？問題を解く前に戻り、新しい問題に挑戦します。'
