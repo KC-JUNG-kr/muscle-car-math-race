@@ -4227,7 +4227,7 @@
       goMsg: '출발 버튼을 누르세요!', goRun: '출발! 달리면서 문제를 풉니다.', restRound: '이번 회는 피트에서 쉽니다.', hudRest: '휴식',
       lastQ: '마지막 문제!', lastDash: '결승선이 눈앞입니다!', ansIs: a => `정답 ${a}`, sayRight: v => `정답입니다. 시속 ${v}!`, sayWrong: (a, v) => `아쉬워요. 정답은 ${a}. 시속 ${v}입니다.`,
       roundEnd: r => `${r}회 끝`, finalT: '최종 결과', arriveT: '결승선 통과!', leadCap: (n, d) => `1등 ${n} · ${d}랩`, soloCap: d => `지금까지 ${d}랩`,
-      leadSay: n => `1등은 ${n} 님입니다.`, newLead: n => `${n} 님이 1등으로 올라섰습니다!`, finalSay: n => `가장 멀리 간 사람은 ${n} 님입니다!`, soloSay: d => `지금까지 ${d}랩을 달렸습니다.`,
+      leadSay: n => `${n} 님이 현재 1등입니다.`, newLead: n => `${n} 님이 1등으로 올라섰습니다!`, finalSay: n => `가장 멀리 간 사람은 ${n} 님입니다!`, soloSay: d => `지금까지 ${d}랩을 달렸습니다.`,
       hudRound: (r, n, d) => `${r}/${n}회 · ${d}랩`, hudLeft: d => `${d}랩 남음`, chipDist: d => `${d}랩`, recDist: (r, d) => `${r}회 · ${d}랩`,
       kitGot: '자동수리 획득!', kitGotSay: n => `${n} 님, 5회 연속 정답! 자동수리를 얻었습니다.`, kitUse: '자동수리!', kitCap: n => `${n} 감속 없이 그대로!`, kitUseSay: (n, e) => `${e}! ${n} 님의 자동수리가 작동해 그대로 달립니다.`,
       kitNote: '* 자동수리: 5회 연속 정답마다 1개(최대 1개). 피트스톱·엔진과열·타이어 손상·충돌이 생기면 자동으로 회복합니다.', kitOffCount: '* 자동수리는 문제 수 6회부터 쓸 수 있어요.', kitOffLaps: '* 자동수리는 20랩부터 쓸 수 있어요.', oweCap: v => `충돌 감속 −100 → ${v}`,
@@ -6029,7 +6029,6 @@
       if (mod10 !== 0) return digitHasBatchim(mod10);
       const mod100 = n % 100;
       if (mod100 === 10 || mod100 === 30 || mod100 === 60 || mod100 === 70 || mod100 === 80) return true;
-      if (mod100 === 20 || mod100 === 40 || mod100 === 50 || mod100 === 90) return false;
       return true;
     }
     const cleaned = String(val).trim().replace(/[^\p{L}\p{N}]+$/u, '');
@@ -6069,7 +6068,14 @@
       const n = parseInt(rawNum, 10);
       if (isNaN(n)) return `${rawNum} 칸`;
       return n < 0 ? `마이너스 ${toKoreanStepWords(Math.abs(n))}` : toKoreanStepWords(n);
-    });
+    }).replace(/([-−]?)(\d+)(?:\.(\d+))?(?!\d*\s*(?:명|개|살|시(?!속)|가지|마리|번|대|달|사람))/g, (_, minus, n, dec) => `${minus ? '마이너스 ' : ''}${toKoreanNumber(n)}${dec ? ` 점 ${[...dec].map(toKoreanNumber).join('')}` : ''}`);
+  }
+  // 3 → 삼, 40 → 사십, 123 → 백이십삼 (음성에만 쓰고 화면 글자는 숫자 그대로)
+  function toKoreanNumber(num) {
+    const D = ['영', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'], n = parseInt(num, 10);
+    if (!(n > 0)) return '영';
+    if (n > 9999) return String(num);
+    return [...String(n)].map((c, i, all) => { const d = +c, u = ['', '십', '백', '천'][all.length - 1 - i]; return !d ? '' : (d === 1 && u ? '' : D[d]) + u; }).join('');
   }
 
   let ttsEnabled = false;
@@ -6283,7 +6289,7 @@
     const activeLang = (typeof config !== 'undefined' && config.lang) ? config.lang : 'ko';
     const spokenSource = activeLang === 'ko' ? formatKoreanTTS(text) : String(text);
 
-    const sentences = spokenSource.split(/(?<=[.!?。！？])\s*/).map(s => s.trim()).filter(s => s.length > 0);
+    const sentences = spokenSource.split(/(?<=[.!?。！？])(?!\d)\s*/).map(s => s.trim()).filter(s => s.length > 0);
     sentences.forEach(s => ttsQueue.push(s));
     processTTSQueue();
   }
