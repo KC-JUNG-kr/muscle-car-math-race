@@ -2301,6 +2301,18 @@
     #boardMoveRuleNote { white-space: pre-line; }
     .race-setting-row select { min-width: 0; }
     #quizModeRow, .mc2-hide { display: none !important; }
+
+
+  /* 진행 중 위쪽 버튼 잠금 · [처음부터] 확인 창 */
+  .icon-btn.ui-locked { opacity: 0.45; pointer-events: none; }
+  #restartConfirmModal { z-index: 2500; align-items: center; }
+  #restartConfirmModal .rc-card { padding: 22px 18px 18px; width: min(340px, 90vw); box-sizing: border-box; text-align: center; }
+  #restartConfirmModal .rc-title { font-size: 19px; font-weight: 900; margin: 0 0 8px; }
+  #restartConfirmModal .rc-msg { font-size: 15px; margin: 0 0 18px; line-height: 1.5; }
+  #restartConfirmModal .rc-btns { display: flex; gap: 10px; }
+  #restartConfirmModal .rc-btns button { flex: 1; font-size: 15px; font-weight: 800; padding: 11px 8px; border-radius: 12px; border: none; cursor: pointer; font-family: inherit; }
+  #restartConfirmModal #rcOk { background: #dc2626; color: #fff; }
+  #restartConfirmModal #rcCancel { background: #e2e8f0; color: #0f172a; }
   </style>
 </head>
 <body>
@@ -2346,7 +2358,7 @@
       <div class="header-btns">
         <button type="button" class="icon-btn" id="ttsToggleBtn" onclick="toggleTTS()">🔊 중계 ON</button>
         <button type="button" class="icon-btn" id="restartBtn" onclick="restartCurrentGame()">🔄 처음부터</button>
-        <button type="button" class="icon-btn" id="settingsOpenBtn" onclick="openSettings()">⚙️ 설정</button>
+        <button type="button" class="icon-btn" id="settingsOpenBtn" onclick="if (!isBoardActionLocked()) openSettings()">⚙️ 설정</button>
       </div>
     </header>
 
@@ -2752,6 +2764,17 @@
       <div class="sk-line" id="streakLine"></div>
       <div class="sk-sub" id="streakSub"></div>
       <button type="button" class="sk-ok" id="streakOk" onclick="closeStreakModal()">확인</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="restartConfirmModal">
+    <div class="modal-card rc-card">
+      <p class="rc-title" id="rcTitle">🔄 처음부터 다시 할까요?</p>
+      <p class="rc-msg" id="rcMsg">진행 중인 게임 기록이 사라져요.</p>
+      <div class="rc-btns">
+        <button type="button" id="rcCancel" onclick="closeRestartConfirm()">취소</button>
+        <button type="button" id="rcOk" onclick="confirmRestartGame()">다시 시작</button>
+      </div>
     </div>
   </div>
 
@@ -4999,6 +5022,14 @@
     getSideActionButtons().forEach(btn => btn.classList.remove('ai-btn-pressed'));
   }
 
+  // 설정 창이나 확인 창 때문에 멈췄던 컴퓨터(AI) 차례를 다시 시작
+  function resumeAITurnAfterPause() {
+    const cur = players[currentTurnIdx];
+    if (!cur || !cur.isAI || cur.rank || turnPhase !== 'ROLL') return;
+    aiExecutedTurnKeys.delete(`${gameSessionId}:${cur.id}:${(cur.turns || 0) + 1}`);
+    scheduleAITurn(gameSessionId);
+  }
+
   function clearRocketFlightOverlays() {
     if (typeof stopTimeMachineFilmEffect === 'function') stopTimeMachineFilmEffect();
     const tmModal = document.getElementById('tmChoiceModal');
@@ -6883,8 +6914,7 @@
     scaleTopHeaderButtonsFont(0.7);
     document.getElementById('settingsModal').classList.remove('show');
     // 설정을 여는 동안 멈춘 AI 차례 이어 가기
-    const cur = players[currentTurnIdx];
-    if (cur && cur.isAI && turnPhase === 'ROLL') { aiExecutedTurnKeys.clear(); scheduleAITurn(gameSessionId); }
+    resumeAITurnAfterPause();
   }
 
   function syncDiceCountAndMathUI() {
@@ -7722,7 +7752,63 @@
     mcHold = false;
   }
 
+  // ── 문제를 풀기 시작한 뒤 이동·이벤트가 끝나 다음 차례(ROLL)가 될 때까지 위쪽 버튼 잠금 ──
+  //   출발 전과 시상식에서는 잠그지 않음. 혹시 60초 넘게 끝나지 않으면 잠금을 풀어 빠져나올 수 있게 함
+  let boardBusySince = 0;
+  const isPodiumOpen = () => document.getElementById('podiumModal').classList.contains('show');
+  function isBoardActionLocked() {
+    if (turnPhase === 'ROLL' || mcGame.phase !== 'run' || isPodiumOpen()) { boardBusySince = 0; return false; }
+    if (!boardBusySince) boardBusySince = Date.now();
+    return (Date.now() - boardBusySince) < 60000;
+  }
+  setInterval(() => {
+    const lock = isBoardActionLocked();
+    ['ttsToggleBtn', 'restartBtn', 'settingsOpenBtn'].forEach(id => {
+      const b = document.getElementById(id);
+      if (!b) return;
+      if (b.disabled !== lock) b.disabled = lock;
+      b.classList.toggle('ui-locked', lock);
+    });
+  }, 120);
+
+  // ── [처음부터] 확인 창 (한 번이라도 문제를 푼 뒤, 게임이 진행 중일 때만) ──
+  const RESTART_CONFIRM_TXT = {
+    ko: { title: '🔄 처음부터 다시 할까요?', msg: '진행 중인 게임 기록이 사라져요.', ok: '다시 시작', cancel: '취소' },
+    en: { title: '🔄 Restart the game?', msg: 'The current game progress will be lost.', ok: 'Restart', cancel: 'Cancel' },
+    es: { title: '🔄 ¿Reiniciar la partida?', msg: 'Se perderá el progreso de la partida actual.', ok: 'Reiniciar', cancel: 'Cancelar' },
+    pt: { title: '🔄 Reiniciar o jogo?', msg: 'O progresso do jogo atual será perdido.', ok: 'Reiniciar', cancel: 'Cancelar' },
+    ja: { title: '🔄 最初からやり直しますか？', msg: '今のゲームの記録は消えます。', ok: 'やり直す', cancel: 'キャンセル' }
+  };
+  let restartConfirmBypass = false;
+  function isGameInProgress() {
+    if (isPodiumOpen() || mcGame.phase !== 'run') return false;
+    return mcRound > 1 || players.some(p => p.done || p.resting || p.rank) || turnPhase === 'SPIN' || turnPhase === 'CALC';
+  }
+  function openRestartConfirm() {
+    sfxClick();
+    cancelScheduledAITurn();   // 확인 창이 떠 있는 동안 컴퓨터 차례가 진행되지 않게
+    const T = RESTART_CONFIRM_TXT[config && config.lang] || RESTART_CONFIRM_TXT.en;
+    document.getElementById('rcTitle').textContent = T.title;
+    document.getElementById('rcMsg').textContent = T.msg;
+    document.getElementById('rcOk').textContent = T.ok;
+    document.getElementById('rcCancel').textContent = T.cancel;
+    document.getElementById('restartConfirmModal').classList.add('show');
+  }
+  function closeRestartConfirm() {
+    sfxClick();
+    document.getElementById('restartConfirmModal').classList.remove('show');
+    resumeAITurnAfterPause();
+  }
+  function confirmRestartGame() {
+    document.getElementById('restartConfirmModal').classList.remove('show');
+    restartConfirmBypass = true;
+    restartCurrentGame();
+  }
+
   function restartCurrentGame() {
+    if (!restartConfirmBypass && isBoardActionLocked()) return;
+    if (!restartConfirmBypass && isGameInProgress()) { openRestartConfirm(); return; }
+    restartConfirmBypass = false;
     if (firePendingPodiumAd('newGame', restartCurrentGame)) return;
     sfxClick();
     settingsOpenedFromPodium = false;
@@ -8172,17 +8258,21 @@
       await waitForTTSFinish();
       await sleep(550);
       if (!isStillValidAI() || turnPhase !== 'ROLL') {
-        aiExecutedTurnKeys.delete(turnKey);
-        if (aiActiveTurnKey === turnKey) aiActiveTurnKey = null;
-        aiTurnActive = false;
+        if (myAiToken === aiTurnToken) {   // 취소된 차례가 늦게 깨어난 경우에는 새 차례 상태를 건드리지 않음
+          aiExecutedTurnKeys.delete(turnKey);
+          if (aiActiveTurnKey === turnKey) aiActiveTurnKey = null;
+          aiTurnActive = false;
+        }
         return;
       }
 
       await pressButtonVisualEffectForAI(sessionId, myAiToken);
       if (!isStillValidAI() || turnPhase !== 'ROLL') {
-        aiExecutedTurnKeys.delete(turnKey);
-        if (aiActiveTurnKey === turnKey) aiActiveTurnKey = null;
-        aiTurnActive = false;
+        if (myAiToken === aiTurnToken) {   // 취소된 차례가 늦게 깨어난 경우에는 새 차례 상태를 건드리지 않음
+          aiExecutedTurnKeys.delete(turnKey);
+          if (aiActiveTurnKey === turnKey) aiActiveTurnKey = null;
+          aiTurnActive = false;
+        }
         return;
       }
 
