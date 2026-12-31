@@ -9860,7 +9860,7 @@
     closeStartPopup();
     mcRound = 1; mcTmUsed = false; mcSlots = new Set();
     Object.assign(mcGame, { phase: 'grid', v: 0, view: 0, over: false, ev: null, lift: 0 });
-    players.forEach(p => Object.assign(p, { speed: MC_BASE, bonus: 0, dist: 0, show: 0, surge: 0, done: false, leave: false, streak: 0, kit: false, owe: false, rest: false, resting: false, pit: false, out: false, pits: 0, rank: null, turns: 0 }));
+    players.forEach(p => Object.assign(p, { speed: MC_BASE, bonus: 0, dist: 0, show: 0, surge: 0, done: false, leave: false, streak: 0, kit: false, owe: false, rest: false, resting: false, pit: false, out: false, pits: 0, last: '', lastR: 0, rank: null, turns: 0 }));
     turnPhase = 'BUSY';
     MC3D.toGrid();
   }
@@ -10002,7 +10002,9 @@
     const i = players.indexOf(p), act = players.filter(mcIn), outs = players.filter(q => q.out).length;
     const lead = Math.max(...act.map(q => q.dist));
     // 충돌 상대: 가까이 달리는 플레이어, 없으면 가짜 차, 그것도 없으면(6명) 가장 가까운 플레이어
-    const near = act.filter(q => q !== p && !q.pit && !q.rest).sort((a, b) => Math.abs(a.dist - p.dist) - Math.abs(b.dist - p.dist));
+    //   직전 이벤트가 충돌이었던 플레이어는 상대로 고르지 않음 (충돌만 켜 두었으면 쉬고 온 다음 회만 피함)
+    const crashOnly = !EVENT_KEYS.some(k => k !== 'crash' && k !== 'repair' && isEventOn(k));
+    const near = act.filter(q => q !== p && !q.pit && !q.rest && (q.last !== 'crash' || (crashOnly && mcRound - q.lastR > 2))).sort((a, b) => Math.abs(a.dist - p.dist) - Math.abs(b.dist - p.dist));
     const mate = near.length && Math.abs(near[0].dist - p.dist) <= 0.8 ? players.indexOf(near[0]) : players.length < MC_CARS ? players.length : near.length ? players.indexOf(near[0]) : -1;
     const can = {
       draft: true,
@@ -10014,9 +10016,13 @@
       turbo: true,
       timemachine: !correct && !mcTmUsed
     };
-    const kinds = EVENT_KEYS.filter(k => isEventOn(k) && can[k]);
+    const all = EVENT_KEYS.filter(k => isEventOn(k) && can[k]);
+    // 한 플레이어에게 같은 이벤트가 연달아 나오지 않게. 켜 둔 이벤트가 그것뿐이면 바로 다음 차례만 건너뜀
+    let kinds = all.filter(k => k !== p.last);
+    if (!kinds.length && mcRound - p.lastR > (p.last === 'crash' ? 2 : 1)) kinds = all;
     if (!kinds.length) return null;
     const type = kinds.includes('timemachine') && Math.random() < 0.5 ? 'timemachine' : kinds[randInt(0, kinds.length - 1)];
+    [p, type === 'crash' ? players[mate] : null].forEach(q => { if (q) { q.last = type; q.lastR = mcRound; } });
     return { type, i, j: type === 'crash' ? mate : -1, s: 0, dur: MC_EVENT_SEC[type] || 0 };
   }
 
