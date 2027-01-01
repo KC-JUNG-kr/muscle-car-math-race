@@ -2322,6 +2322,11 @@
   @keyframes mcBand { 0% { opacity: 0; transform: translateX(-45%); } 13% { opacity: 1; transform: none; } 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(30%); } }
   @media (prefers-reduced-motion: reduce) { @keyframes mcBand { 0%, 100% { opacity: 0; } 13%, 82% { opacity: 1; } } }
   #mcStage.popup-on #mcBand, #mcStage.attract #mcBand, #mcStage.over #mcBand { visibility: hidden; }
+  /* START를 누르지 않고 기다리는 남은 시간 */
+  #mcIdle { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); min-width: 74px; text-align: center; font-weight: 900; font-size: 22px; line-height: 36px; padding: 0 14px; border-radius: 18px; color: #fff; background: rgba(13,16,20,0.6); pointer-events: none; z-index: 2; visibility: hidden; }
+  #mcIdle.show { visibility: visible; }
+  #mcIdle.hurry { background: rgba(220,38,38,0.88); }
+  #mcStage.popup-on #mcIdle, #mcStage.attract #mcIdle { visibility: hidden; }
   </style>
 </head>
 <body>
@@ -4262,6 +4267,7 @@
       leadSay: n => `${n} 님이 현재 1등입니다.`, newLead: n => `${n} 님이 1등으로 올라섰습니다!`, finalSay: n => `가장 멀리 간 사람은 ${n} 님입니다!`, soloSay: d => `지금까지 ${d}랩을 달렸습니다.`,
       hudRound: (r, n, d) => `${r}/${n}회 · ${d}랩`, hudLeft: d => `${d}랩 남음`, chipDist: d => `${d}랩`, recDist: (r, d) => `${r}회 · ${d}랩`,
       kitGot: '자동수리 획득!', kitGotSay: n => `${n} 님, 5회 연속 정답! 자동수리를 얻었습니다.`, kitUse: '자동수리!', kitCap: n => `${n} 감속 없이 그대로!`, kitUseSay: (n, e) => `${e}! ${n} 님의 자동수리가 작동해 그대로 달립니다.`,
+      sayIdle: v => `시간이 지났습니다. 시속 ${v}입니다.`,
       turnBand: n => `<b>${n}</b> 님 차례!`, kitNote: '* 자동수리: 5회 연속 정답마다 1개(최대 1개). 피트스톱·엔진과열·타이어 손상·충돌이 생기면 자동으로 회복합니다.', kitOffCount: '* 자동수리는 문제 수 6회부터 쓸 수 있어요.', kitOffLaps: '* 자동수리는 15랩부터 쓸 수 있어요.', oweCap: v => `충돌 감속 −100 → ${v}`,
       crHit: (a, b) => b ? `${a} 님과 ${b} 님의 차가 부딪쳤습니다!` : `${a} 님의 차가 부딪쳤습니다!`, crBoth: '두 차 모두', crOne: n => `${n} 님은`,
       crCap: { next: n => `${n} 다음 회 쉼`, now: n => `${n} 이번 회 쉼`, slow: n => `${n} 이번 회 −100`, fix: n => `${n} 🛠️ 회복` },
@@ -4281,6 +4287,7 @@
       leadSay: n => `${n} is in the lead.`, newLead: n => `${n} takes the lead!`, finalSay: n => `${n} went the farthest!`, soloSay: d => `${d} laps so far.`,
       hudRound: (r, n, d) => `${r}/${n} · ${d} laps`, hudLeft: d => `${d} to go`, chipDist: d => `${d}L`, recDist: (r, d) => `${r} rounds · ${d} laps`,
       kitGot: 'Auto Repair earned!', kitGotSay: n => `Five in a row, ${n}! You earned an auto repair.`, kitUse: 'Auto Repair!', kitCap: n => `${n} keeps full speed!`, kitUseSay: (n, e) => `${e}! Auto repair kicks in and ${n} keeps racing.`,
+      sayIdle: v => `Time's up. Speed ${v}.`,
       turnBand: n => `<b>${n}</b>, your turn!`, kitNote: '* Auto Repair: 1 for every 5 correct answers in a row (hold 1). It fixes a pit stop, overheat, flat tire or crash automatically.', kitOffCount: '* Auto Repair needs 6 or more rounds.', kitOffLaps: '* Auto Repair needs 15 or more laps.', oweCap: v => `Crash penalty −100 → ${v}`,
       crHit: (a, b) => b ? `${a} and ${b} collide!` : `${a} crashed!`, crBoth: 'Both cars', crOne: n => n,
       crCap: { next: n => `${n}: rest next round`, now: n => `${n}: rest this round`, slow: n => `${n}: −100 this round`, fix: n => `${n}: 🛠️ repaired` },
@@ -4300,6 +4307,7 @@
       leadSay: n => `${n} va en cabeza.`, newLead: n => `¡${n} se pone en cabeza!`, finalSay: n => `¡${n} llegó más lejos!`, soloSay: d => `${d} vueltas hasta ahora.`,
       hudRound: (r, n, d) => `${r}/${n} · ${d} v.`, hudLeft: d => `Faltan ${d}`, chipDist: d => `${d}v`, recDist: (r, d) => `${r} rondas · ${d} v.`,
       kitGot: '¡Autorreparación!', kitGotSay: n => `¡Cinco aciertos seguidos, ${n}! Ganas una autorreparación.`, kitUse: '¡Autorreparación!', kitCap: n => `¡${n} sigue sin frenar!`, kitUseSay: (n, e) => `¡${e}! La autorreparación funciona y ${n} sigue en carrera.`,
+      sayIdle: v => `Se acabó el tiempo. Velocidad ${v}.`,
       turnBand: n => `¡Turno de <b>${n}</b>!`, kitNote: '* Autorreparación: 1 por cada 5 aciertos seguidos (máx. 1). Arregla sola un pit stop, recalentón, pinchazo o choque.', kitOffCount: '* La autorreparación necesita 6 rondas o más.', kitOffLaps: '* La autorreparación necesita 15 vueltas o más.', oweCap: v => `Choque −100 → ${v}`,
       crHit: (a, b) => b ? `¡Chocan ${a} y ${b}!` : `¡${a} ha chocado!`, crBoth: 'Los dos', crOne: n => n,
       crCap: { next: n => `${n}: descanso próxima ronda`, now: n => `${n}: descanso esta ronda`, slow: n => `${n}: −100 esta ronda`, fix: n => `${n}: 🛠️ reparado` },
@@ -4319,6 +4327,7 @@
       leadSay: n => `${n} está na frente.`, newLead: n => `${n} assume a ponta!`, finalSay: n => `${n} foi mais longe!`, soloSay: d => `${d} voltas até agora.`,
       hudRound: (r, n, d) => `${r}/${n} · ${d} v.`, hudLeft: d => `Faltam ${d}`, chipDist: d => `${d}v`, recDist: (r, d) => `${r} rodadas · ${d} v.`,
       kitGot: 'Autorreparo ganho!', kitGotSay: n => `Cinco acertos seguidos, ${n}! Você ganhou um autorreparo.`, kitUse: 'Autorreparo!', kitCap: n => `${n} segue sem frear!`, kitUseSay: (n, e) => `${e}! O autorreparo funciona e ${n} segue na corrida.`,
+      sayIdle: v => `O tempo acabou. Velocidade ${v}.`,
       turnBand: n => `Vez de <b>${n}</b>!`, kitNote: '* Autorreparo: 1 a cada 5 acertos seguidos (máx. 1). Conserta sozinho pit stop, motor quente, pneu furado ou batida.', kitOffCount: '* O autorreparo precisa de 6 rodadas ou mais.', kitOffLaps: '* O autorreparo precisa de 15 voltas ou mais.', oweCap: v => `Batida −100 → ${v}`,
       crHit: (a, b) => b ? `${a} e ${b} bateram!` : `${a} bateu!`, crBoth: 'Os dois', crOne: n => n,
       crCap: { next: n => `${n}: descanso na próxima`, now: n => `${n}: descanso nesta rodada`, slow: n => `${n}: −100 nesta rodada`, fix: n => `${n}: 🛠️ consertado` },
@@ -4338,6 +4347,7 @@
       leadSay: n => `1位は${n}さんです。`, newLead: n => `${n}さんが1位に上がりました！`, finalSay: n => `一番遠くまで進んだのは${n}さんです！`, soloSay: d => `ここまで${d}周走りました。`,
       hudRound: (r, n, d) => `${r}/${n}回 · ${d}周`, hudLeft: d => `残り${d}周`, chipDist: d => `${d}周`, recDist: (r, d) => `${r}回 · ${d}周`,
       kitGot: '自動修理ゲット！', kitGotSay: n => `${n}さん、5回連続正解！自動修理を手に入れました。`, kitUse: '自動修理！', kitCap: n => `${n} 減速なしでそのまま！`, kitUseSay: (n, e) => `${e}！${n}さんの自動修理が働き、そのまま走ります。`,
+      sayIdle: v => `時間切れです。時速${v}です。`,
       turnBand: n => `<b>${n}</b>さんの番！`, kitNote: '* 自動修理: 5回連続正解ごとに1個（最大1個）。ピットストップ・オーバーヒート・タイヤ破損・クラッシュを自動で回復します。', kitOffCount: '* 自動修理は問題数6回から使えます。', kitOffLaps: '* 自動修理は15周から使えます。', oweCap: v => `クラッシュ減速 −100 → ${v}`,
       crHit: (a, b) => b ? `${a}さんと${b}さんの車がぶつかりました！` : `${a}さんの車がぶつかりました！`, crBoth: '2台とも', crOne: n => `${n}さんは`,
       crCap: { next: n => `${n} 次の回は休み`, now: n => `${n} 今回は休み`, slow: n => `${n} 今回−100`, fix: n => `${n} 🛠️ 回復` },
@@ -9870,7 +9880,7 @@
     Object.assign(mcGame, { phase: 'grid', v: 0, view: 0, over: false, ev: null, lift: 0 });
     players.forEach(p => Object.assign(p, { speed: MC_BASE, bonus: 0, dist: 0, show: 0, surge: 0, done: false, leave: false, streak: 0, kit: false, owe: false, rest: false, resting: false, pit: false, out: false, pits: 0, last: '', lastR: 0, rank: null, turns: 0 }));
     turnPhase = 'BUSY';
-    mcBand(null);
+    mcBand(null); mcIdle = 0;
     MC3D.toGrid();
   }
 
@@ -9946,6 +9956,19 @@
   }
 
   // 정답·오답 판정 뒤: 속도 바꾸기 → 이벤트 → 다음 사람
+  // ---------- 차례가 됐는데 START를 누르지 않을 때: 6초가 지나면 틀린 것과 같이 처리하고 다음으로 ----------
+  const MC_IDLE = 6, mcIdleEl = document.createElement('div'); mcIdleEl.id = 'mcIdle'; mcStage.appendChild(mcIdleEl);
+  let mcIdle = 0;                                  // 남은 시간(초). 0이면 세지 않음
+  function mcIdleTick(dt) {
+    const p = players[currentTurnIdx], on = mcIdle > 0 && turnPhase === 'ROLL' && !!p && !p.isAI;
+    if (!on) mcIdle = 0;
+    // [처음부터] 확인 창이 떠 있는 동안은 멈춤 (설정을 열면 게임 전체가 멈춤)
+    else if (!document.getElementById('restartConfirmModal').classList.contains('show')) mcIdle -= dt;
+    const n = on ? Math.max(0, Math.ceil(mcIdle)) : 0;
+    mcSet(mcIdleEl, n ? `⏱️ ${n}` : '');
+    mcIdleEl.className = n ? n <= 3 ? 'show hurry' : 'show' : '';
+    if (on && mcIdle <= 0) { mcIdle = 0; commitAnswer(false, null, true); }
+  }
   async function commitAnswer(correct, answer, timedOut) {
     const p = players[currentTurnIdx], L = t(), session = gameSessionId;
     if (!p) return;
@@ -9957,8 +9980,9 @@
     p.surge = correct ? 5 : -5;
     if (correct) { sfxGood(); mcNoise(1.4, 700, 2400, 0.1); } else { sfxBad(); sfxBrake(0.7, 0.05); }
     mcFlash(sign, d >= 0 && correct);
-    mcCaption(correct ? `${L.quizCorrectTitle} ${sign}` : `${timedOut ? L.quizTimeUpTitle : L.quizWrongTitle} ${sign}`, correct ? `${was} → ${mcEff(p)} km/h` : `${L.ansIs(answer)} · ${was} → ${mcEff(p)} km/h`);
-    announce(correct ? L.sayRight(mcEff(p)) : L.sayWrong(answer, mcEff(p)), true, false);
+    mcCaption(correct ? `${L.quizCorrectTitle} ${sign}` : `${timedOut ? L.quizTimeUpTitle : L.quizWrongTitle} ${sign}`, correct || answer === null ? `${was} → ${mcEff(p)} km/h` : `${L.ansIs(answer)} · ${was} → ${mcEff(p)} km/h`);
+    const say = correct ? L.sayRight(mcEff(p)) : answer === null ? L.sayIdle(mcEff(p)) : L.sayWrong(answer, mcEff(p));   // answer 가 null 이면 START를 누르지 않아 지나간 차례
+    announce(say, true, false);
     renderPlayers();
     // 이번 차례의 이벤트를 미리 정하고, 안내가 나오는 동안 그 장소까지 실제로 달려감
     const e = mcSlots.has(p) ? pickEvent(p, correct) : null, willKit = correct && repairOn() && !p.kit && p.streak + 1 >= MC_KIT_NEED;
@@ -9966,7 +9990,7 @@
     let got = null, wake = null;                            // got = 도착한 순간
     const arrived = new Promise(done => { wake = done; });
     const talk = s => ttsEnabled ? Math.min(6, String(s).length * 0.15 + 0.3) : 0;
-    if (e && !(['pit', 'heat', 'tire'].includes(e.type) && (p.kit || willKit)) && MC3D.approach(e, Math.max(correct ? 2 : 2.6, talk(correct ? L.sayRight(mcEff(p)) : L.sayWrong(answer, mcEff(p)))) + (willKit ? Math.max(1.8, talk(L.kitGotSay(p.name))) : 0))) MC3D.onReach((yes, lead, gap) => { got = { yes, lead, gap, n: MC3D.frame }; wake(); });
+    if (e && !(['pit', 'heat', 'tire'].includes(e.type) && (p.kit || willKit)) && MC3D.approach(e, Math.max(correct ? 2 : 2.6, talk(say)) + (willKit ? Math.max(1.8, talk(L.kitGotSay(p.name))) : 0))) MC3D.onReach((yes, lead, gap) => { got = { yes, lead, gap, n: MC3D.frame }; wake(); });
     await mcWait(correct ? 2 : 2.6);
     // 말이 길어져도 장소에 도착하면 바로 이벤트로 이어짐
     await (willKit || got ? waitForTTSFinish() : Promise.race([waitForTTSFinish(), arrived]));
@@ -10321,6 +10345,7 @@
       players.forEach((o, i) => { o.show = mcTw.from[i] + (o.dist - mcTw.from[i]) * q; });
       if (k >= 1) mcTw = null;
     }
+    mcIdleTick(dt);
     G.lift = mcCoverPart();
     engineSetSpeed(Math.abs(G.v) / 400 * 1.05);
     const list = mcWaits;
@@ -10632,7 +10657,7 @@
     }
     await mcWait(again ? 0.3 : 0.8);
     if (session !== gameSessionId) return;
-    turnPhase = 'ROLL';
+    turnPhase = 'ROLL'; mcIdle = cand.isAI ? 0 : MC_IDLE;
     renderPlayers(); updateTurnUI();
     if (cand.isAI) { cancelScheduledAITurn(); aiExecutedTurnKeys.clear(); scheduleAITurn(gameSessionId); }
   }
