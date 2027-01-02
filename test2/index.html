@@ -2327,6 +2327,14 @@
   #mcIdle.show { visibility: visible; }
   #mcIdle.hurry { background: rgba(220,38,38,0.88); }
   #mcStage.popup-on #mcIdle, #mcStage.attract #mcIdle { visibility: hidden; }
+  /* 운전석 시점은 가려 둠 */
+  #lblCam, #camSelect { display: none !important; }
+  /* 정비 장면 작은 화면의 테두리 (그림은 3D 화면에 직접 그림) */
+  #mcSub { position: absolute; visibility: hidden; pointer-events: none; z-index: 0; box-sizing: border-box; }
+  #mcSub.small { box-shadow: 0 0 0 3px #fff, 0 4px 14px rgba(0,0,0,0.5); }
+  #mcSub span { position: absolute; left: 0; top: 0; padding: 0 7px; font-size: 12px; font-weight: 900; line-height: 20px; color: #fff; background: rgba(13,16,20,0.72); border-bottom-right-radius: 7px; white-space: nowrap; max-width: 100%; overflow: hidden; box-sizing: border-box; opacity: 0; }
+  #mcSub.small span { opacity: 1; }
+  #mcStage.attract #mcSub { display: none; }
   </style>
 </head>
 <body>
@@ -4262,7 +4270,7 @@
   // ===== 달리면서 계산하는 방식의 문구 =====
   const MC_I18N2 = {
     ko: {
-      lblBoard: '3. 경기 방식 · 시점 · 이벤트', lblRule: '경기 방식', ruleCount: '문제 수', ruleLaps: '랩 수', countUnit: n => `${n}회`,
+      lblBoard: '3. 경기 방식 · 이벤트', lblRule: '경기 방식', ruleCount: '문제 수', ruleLaps: '랩 수', countUnit: n => `${n}회`,
       lblCam: '시점', camChase: '뒤에서 보기', camCock: '운전석', lblAcc: '정답 가속', lblDec: '오답 감속', lblQual: '화질', qualAuto: '자동', qualName: ['낮음', '보통', '높음'],
       boardMoveRuleNote: '* 모두 시속 200으로 출발합니다. 정답이면 가속, 오답이면 감속하고 그 속도로 계속 달립니다.\n* 속도 100당 한 회에 1랩을 갑니다. (예: 220 → 2.2랩)\n* 문제 수: 정한 회를 마쳤을 때 멀리 간 순서. 랩 수: 정한 랩을 먼저 채운 순서.',
       goMsg: '출발 버튼을 누르세요!', goRun: '출발! 달리면서 문제를 풉니다.', restRound: '이번 회는 피트에서 쉽니다.', hudRest: '휴식',
@@ -4283,7 +4291,7 @@
       tmAsk: () => '타임머신을 작동할까요? 문제를 풀기 전으로 돌아가 새 문제에 다시 도전합니다.'
     },
     en: {
-      lblBoard: '3. Race Type · View · Events', lblRule: 'Race type', ruleCount: 'Questions', ruleLaps: 'Laps', countUnit: n => `${n} rounds`,
+      lblBoard: '3. Race Type · Events', lblRule: 'Race type', ruleCount: 'Questions', ruleLaps: 'Laps', countUnit: n => `${n} rounds`,
       lblCam: 'View', camChase: 'Chase', camCock: 'Cockpit', lblAcc: 'Correct', lblDec: 'Wrong', lblQual: 'Graphics', qualAuto: 'Auto', qualName: ['Low', 'Medium', 'High'],
       boardMoveRuleNote: '* Everyone starts at 200 km/h. Correct answers speed you up, wrong answers slow you down, and you keep that speed.\n* Every 100 km/h is 1 lap per round. (e.g. 220 → 2.2 laps)\n* Questions: farthest car after all rounds wins. Laps: first to finish wins.',
       goMsg: 'Press the GO button!', goRun: 'And they are off! Solve while you drive.', restRound: 'Resting in the pits this round.', hudRest: 'Rest',
@@ -4304,7 +4312,7 @@
       tmAsk: () => 'Use the time machine? You go back to before this question and try a new one.'
     },
     es: {
-      lblBoard: '3. Carrera · Vista · Eventos', lblRule: 'Carrera', ruleCount: 'Preguntas', ruleLaps: 'Vueltas', countUnit: n => `${n} rondas`,
+      lblBoard: '3. Carrera · Eventos', lblRule: 'Carrera', ruleCount: 'Preguntas', ruleLaps: 'Vueltas', countUnit: n => `${n} rondas`,
       lblCam: 'Vista', camChase: 'Detrás', camCock: 'Cabina', lblAcc: 'Acierto', lblDec: 'Fallo', lblQual: 'Gráficos', qualAuto: 'Auto', qualName: ['Bajo', 'Medio', 'Alto'],
       boardMoveRuleNote: '* Todos salen a 200 km/h. Si aciertas aceleras, si fallas frenas, y mantienes esa velocidad.\n* Cada 100 km/h es 1 vuelta por ronda. (ej.: 220 → 2.2 vueltas)\n* Preguntas: gana quien llega más lejos. Vueltas: gana quien termina primero.',
       goMsg: '¡Pulsa el botón de salida!', goRun: '¡Arrancan! Resuelve mientras conduces.', restRound: 'Esta ronda descansa en boxes.', hudRest: 'Descanso',
@@ -4325,7 +4333,7 @@
       tmAsk: () => '¿Usar la máquina del tiempo? Vuelves a antes de esta pregunta y pruebas con una nueva.'
     },
     pt: {
-      lblBoard: '3. Corrida · Visão · Eventos', lblRule: 'Corrida', ruleCount: 'Perguntas', ruleLaps: 'Voltas', countUnit: n => `${n} rodadas`,
+      lblBoard: '3. Corrida · Eventos', lblRule: 'Corrida', ruleCount: 'Perguntas', ruleLaps: 'Voltas', countUnit: n => `${n} rodadas`,
       lblCam: 'Visão', camChase: 'Atrás', camCock: 'Cabine', lblAcc: 'Acerto', lblDec: 'Erro', lblQual: 'Gráficos', qualAuto: 'Auto', qualName: ['Baixo', 'Médio', 'Alto'],
       boardMoveRuleNote: '* Todos largam a 200 km/h. Se acertar, acelera; se errar, freia, e mantém essa velocidade.\n* Cada 100 km/h é 1 volta por rodada. (ex.: 220 → 2.2 voltas)\n* Perguntas: vence quem for mais longe. Voltas: vence quem terminar primeiro.',
       goMsg: 'Aperte o botão de largada!', goRun: 'Largaram! Resolva enquanto dirige.', restRound: 'Nesta rodada descansa nos boxes.', hudRest: 'Descanso',
@@ -4346,7 +4354,7 @@
       tmAsk: () => 'Usar a máquina do tempo? Você volta para antes desta pergunta e tenta uma nova.'
     },
     ja: {
-      lblBoard: '3. レース方式・視点・イベント', lblRule: 'レース方式', ruleCount: '問題数', ruleLaps: '周回数', countUnit: n => `${n}回`,
+      lblBoard: '3. レース方式・イベント', lblRule: 'レース方式', ruleCount: '問題数', ruleLaps: '周回数', countUnit: n => `${n}回`,
       lblCam: '視点', camChase: '後ろから', camCock: '運転席', lblAcc: '正解で加速', lblDec: '不正解で減速', lblQual: '画質', qualAuto: '自動', qualName: ['低', '中', '高'],
       boardMoveRuleNote: '* 全員が時速200でスタート。正解なら加速、不正解なら減速し、その速度で走り続けます。\n* 速度100につき1回で1周進みます。（例: 220 → 2.2周）\n* 問題数: 決めた回数のあと遠くまで進んだ順。周回数: 先に走り終えた順。',
       goMsg: 'スタートを押してください！', goRun: 'スタート！走りながら問題を解きます。', restRound: '今回はピットで休みます。', hudRest: '休み',
@@ -9566,7 +9574,8 @@
     let pack = 0;                                 // 맨 앞 차의 위치 (트랙 길이 단위)
     const off = [0, 0, 0, 0, 0, 0];               // 맨 앞 기준 각 차의 위치
     const gapF = g => g < 1 ? 78 * g : 78 + 56 * Math.log(g);
-    const inPack = i => i >= players.length || (mcGame.ev && mcGame.ev.type === 'exit' && mcGame.ev.i === i) || (!players[i].pit && !players[i].out && !players[i].rank);
+    const late = [];                              // 작은 화면에서 막 나와 제자리로 가는 중인 차
+    const inPack = i => !(mcGame.sub && mcGame.sub.i === i) && (i >= players.length || (mcGame.ev && mcGame.ev.type === 'exit' && mcGame.ev.i === i) || (!players[i].pit && !players[i].out && !players[i].rank));
     // 화면의 차가 이벤트로 느려지거나 멈춰도 나머지 차들은 트랙에서 계속 고속으로 달림
     const SHOW = ['pit', 'heat', 'tire', 'exit', 'crash', 'out'], RUN = 48;
     const viewParked = () => { const p = players[mcGame.view]; return !!p && (p.pit || p.out); };
@@ -9613,8 +9622,13 @@
       const lead = Math.max(0, ...act.map(i => players[i].show || 0)), mate = app && app.j >= 0 ? off[app.j] : 0;
       // 앞으로 달리는 동안에는 어떤 차도 뒤로 가지 않음: 뒤처질 때는 천천히 달려서 뒤처짐
       const slow = snap ? 1e9 : Math.max(0, runV()) * 0.7 * dt, go = (i, to) => { off[i] += Math.max(-slow, (to - off[i]) * k); };
-      act.forEach(i => go(i, -gapF(lead - (players[i].show || 0)) + (players[i].surge || 0) + wob(i)));
-      const last = act.length ? Math.min(...act.map(i => off[i])) : 0;
+      act.forEach(i => {
+        const to = -gapF(lead - (players[i].show || 0)) + (players[i].surge || 0) + wob(i);
+        // 작은 화면이 끝난 차: 피트에서 나온 그 자리에서부터 조금 빠르거나 느리게 달려 제자리로
+        if (late[i] && !snap) { off[i] += Math.max(-26 * dt, Math.min(34 * dt, to - off[i])); if (Math.abs(to - off[i]) < 2) late[i] = false; }
+        else { late[i] = false; go(i, to); }
+      });
+      const near0 = act.filter(i => !late[i]), last = near0.length ? Math.min(...near0.map(i => off[i])) : act.length ? Math.min(...act.map(i => off[i])) : 0;
       // 가짜 차: 언제나 꼴찌 플레이어보다 뒤에서만 자리를 바꿈
       for (let i = n; i < MC_CARS; i++) {
         const q = i - n, tgt = last - 6.4 - q * 5.2 + (moving ? Math.sin(now / 2600 + i * 1.7) * 1.9 : 0);
@@ -9712,6 +9726,7 @@
         const d = tmp.distanceTo(cam.position); tmp.project(cam);
         const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && (over || d < 90);
         e.style.visibility = vis ? 'visible' : 'hidden';
+        if (vis && sub.on && (tmp.x + 1) / 2 * w < sub.x + sub.w + 20 && (tmp.x + 1) / 2 * w > sub.x - 20 && (1 - tmp.y) / 2 * h > sub.top - 4 && (1 - tmp.y) / 2 * h < sub.top + sub.h + 24) { e.style.visibility = 'hidden'; return; }   // 작은 화면 위에는 이름표를 띄우지 않음
         if (vis) L.push({ e, i, x: (tmp.x + 1) / 2 * w, y: (1 - tmp.y) / 2 * h - 3, w: e.offsetWidth, h: e.offsetHeight });
       });
       L.sort((a, b) => b.y - a.y || a.i - b.i).forEach(o => {
@@ -9737,9 +9752,12 @@
       const inEv = i => !!e && (e.i === i || (e.type === 'crash' && e.j === i));
       // 정비하는 모습만 보이는 동안(트랙이 안 보일 때), 나갈 때 자연스럽게 합류하도록 다른 차들의 자리를 맞춤
       if (ps && ps.n === 1 && blend >= 1 && curKey[0] === 'x' && !e.sync) { e.sync = true; aimPack(e.i, PX1 + 0.8, e.dur - e.s); hush = true; }
+      // 작은 화면으로 옮겨 간 정비 장면
+      const s2 = !attract && G.sub || null, ps2 = s2 ? pitStep(s2) : null, e0 = e, abs0 = abs, pit0 = pitting, ps0 = ps, inSub = i => !!s2 && s2.i === i;
       const spots = [];
-      cars.map((_, i) => i).sort((a, b) => inEv(b) - inEv(a) || (b === vi) - (a === vi)).forEach(i => {
-        const car = cars[i], p = attract ? null : players[i], U = car.userData, me = inEv(i);
+      cars.map((_, i) => i).sort((a, b) => inSub(b) - inSub(a) || inEv(b) - inEv(a) || (b === vi) - (a === vi)).forEach(i => {
+        const sb = inSub(i), e = sb ? s2 : e0, abs = sb || abs0, pitting = sb || pit0, ps = sb ? ps2 : ps0;
+        const car = cars[i], p = attract ? null : players[i], U = car.userData, me = sb || inEv(i);
         const parked = !!p && (p.pit || p.out || p.rank);
         car.visible = true; U.cab.visible = true; U.eng.visible = false; U.hood.rotation.z = 0; U.wh[0].scale.setScalar(1);
         U.fl.visible = me && e.type === 'turbo' && e.s < e.dur;
@@ -9767,12 +9785,16 @@
           let x = pack + off[i], lat = laneOf(i), roll = 0, want = lat;
           // 이벤트 중인 차 옆을 지날 때는 부딪치지 않게 비켜서 지나감
           //   충돌할 두 차 사이에 있던 차는 달려가는 동안 미리 뒤로 물러남
-          const pair = abs ? [e.i, e.j] : app && app.j >= 0 ? [app.i, app.j] : null, smash = !!pair && pair[1] >= 0 && (!abs || e.type === 'crash');
+          const pair = abs ? [e.i, e.j] : app && app.j >= 0 ? [app.i, app.j] : s2 && ps2.n !== 1 ? [s2.i] : null, smash = !!pair && pair[1] >= 0 && (!abs || e.type === 'crash');
           let wall = null;
           if (pair && !pair.includes(i)) {
             const a = at(x / LT, 0), js = pair.filter(j => j >= 0), outer = Math.max(...js.map(laneOf)) < 11.3;
             let w = 0, hi = -9, lo = 99, keep = false;
-            js.forEach(j => { const c = cars[j].position, dx = c.x - a.x, dz = c.z - a.z, fwd = dx * a.tx + dz * a.tz, far2 = Math.abs(fwd), m = dx * a.nx + dz * a.nz; if (m < -0.5 || far2 > 40) return; if (far2 < 30) wall = wall ? { lo: Math.min(wall.lo, m), hi: Math.max(wall.hi, m), f: (wall.f + fwd) / 2 } : { lo: m, hi: m, f: fwd }; if (fwd < -5.5) return; if (fwd < 6.5) { keep = true; return; } w = Math.max(w, smooth((40 - far2) / 28)); hi = Math.max(hi, m); lo = Math.min(lo, m); });
+            js.forEach(j => { const c = cars[j].position, dx = c.x - a.x, dz = c.z - a.z; let fwd = dx * a.tx + dz * a.tz, m = dx * a.nx + dz * a.nz;
+              // 피트에 드나드는 차와의 거리는 트랙을 따라 잼 (곡선에서도 정확하게)
+              const pv = s2 && j === s2.i ? ps2 : pit0 && j === e0.i ? ps0 : null;
+              if (pv && pv.n !== 1) { const xj = pv.x + 2.9, o = at(xj / LT, 0), g = xj - x; fwd = g - LT * Math.round(g / LT); m = (c.x - o.x) * o.nx + (c.z - o.z) * o.nz; }
+              const far2 = Math.abs(fwd); if (m < -0.5 || far2 > 40) return; if (far2 < 30) wall = wall ? { lo: Math.min(wall.lo, m), hi: Math.max(wall.hi, m), f: (wall.f + fwd) / 2 } : { lo: m, hi: m, f: fwd }; if (fwd < -5.5) return; if (fwd < 6.5) { keep = true; return; } w = Math.max(w, smooth((40 - far2) / 28)); hi = Math.max(hi, m); lo = Math.min(lo, m); });
             if (keep) want = lat + side[i]; else if (w) want += ((outer ? Math.max(lat, Math.min(13.6, hi + 2.4)) : Math.min(lat, Math.max(0.9, lo - 2.4))) - lat) * w;
           }
           side[i] = hush ? want - lat : side[i] + Math.max(-7 * dt, Math.min(7 * dt, want - lat - side[i])); lat += side[i];
@@ -9795,7 +9817,7 @@
             streaks.children.forEach(o => { o.position.x = 5.5 - ((o.userData.p + e.s * 1.8) % 1) * 14; });
           }
         }
-        car.scale.setScalar(parked ? 1 : big);
+        car.scale.setScalar(parked || sb ? 1 : big);
         if (!still) U.wh.forEach(w => { w.rotation.z = -turn % 6.283; });
         if (!mcCalm && !attract && (me || (p && p.out))) {
           const ty = me ? e.type : 'out', at3 = (a, b, c) => tmp.set(a, b, c).applyQuaternion(car.quaternion).add(car.position), few = level ? 1 : 0.5;
@@ -9828,7 +9850,7 @@
 
       // 카메라
       // 피트에 드나드는 동안은 고른 시점 그대로, 정비하는 동안만 바깥에서
-      const own = pitting && ps.n !== 1, cock = !attract && !over && (!abs || own) && G.cam === 'cock', crashIn = abs && e.type === 'crash' && e.s > MC_CRASH_HIT + CR.spin + 0.3;
+      const own = pitting && ps.n !== 1, cock = MC_COCKPIT && !attract && !over && (!abs || own) && G.cam === 'cock', crashIn = abs && e.type === 'crash' && e.s > MC_CRASH_HIT + CR.spin + 0.3;
       const key = attract ? 'a' : over ? 'o' : own ? (cock ? 'c' : 'b') + 'p' + Math.max(0, ps.n) + e.i : abs ? 'x' + e.type + (crashIn ? 'in' : '') + e.i : (cock ? 'c' : 'b') + vi;
       if (!D.p) { D.p = V(0, 0, 0); D.l = V(0, 0, 0); F.p = V(0, 0, 0); F.l = V(0, 0, 0); Fp = V(0, 0, 0); Fl = V(0, 0, 0); cl = V(0, 0, 0); }
       if (key !== curKey) {
@@ -9842,7 +9864,7 @@
         if (ride) { local(F.p, focus); local(F.l, focus); }
         mcBoardEl.style.opacity = over ? 1 : 0; mcStage.classList.toggle('over', over);
       }
-      const sk = e && e.s < e.dur ? 'block' : 'none'; if (mcSkipEl.style.display !== sk) mcSkipEl.style.display = sk;
+      const sk = e && !e.sub && e.s < e.dur ? 'block' : 'none'; if (mcSkipEl.style.display !== sk) mcSkipEl.style.display = sk;
       if (blend < 1) blend = Math.min(1, blend + dt / 0.8);
       if (attract) { aimChase(0); D.p.y += 1.2; } else if (over) { D.p.copy(ov.p); D.l.copy(ov.l); D.v = 36; D.u = 0; }
       else if (abs) { if (e.type === 'crash') (!crashIn ? aimCrash : e.fixI ? () => aimChase(e.i) : aimCrashPit)(e); else if (pitting && ps.n === 1) aimPit(e); else if (cock) aimCock(e.i); else aimChase(e.i); }
@@ -9878,8 +9900,7 @@
       if (!over && !attract) cars.forEach((c, i) => { if (i !== vi && !inEv(i) && c.position.distanceTo(cam.position) < (abs ? 2.8 : 3.6)) c.visible = false; });
       cam.getWorldDirection(tmp);
       crowd.forEach((g, i) => {
-        const dx = g.userData.x - cam.position.x, dz = g.userData.z - cam.position.z, d = Math.hypot(dx, dz);
-        g.visible = over || d < 45 || (d < [120, 170, 230][level] && dx * tmp.x + dz * tmp.z > -10);
+        g.visible = over || crowdSeen(g, cam);
         if (!mcCalm && g.visible) g.position.y = Math.max(0, Math.sin(now / 150 + i * 1.7)) * 0.3;
       });
       if (sun.castShadow) { const t = over ? ov.l : cars[abs ? e.i : vi].position; sun.target.position.copy(t); sun.position.set(t.x - 30, t.y + 60, t.z + 30); }
@@ -9893,10 +9914,54 @@
         R3.shadowMap.autoUpdate = sh; ck.visible = true;
       }
       R3.render(S, cam);
+      drawSub(s2, ps2, now, dt);
       tags(over);
       measure(dt);
     }
-    let cl = null, mirN = 0;
+    // ----- 작은 화면: 정비 장면을 왼쪽 아래에. 큰 화면 크기에서 시작해 0.75초 동안 줄어듦 -----
+    const sub = { on: false, t: 0, key: '', x: 0, y: -1, w: 0, h: 0, v: 50, n: 0 };
+    const crowdSeen = (g, c) => { const dx = g.userData.x - c.position.x, dz = g.userData.z - c.position.z, d = Math.hypot(dx, dz); c.getWorldDirection(tmp); return d < 45 || (d < [120, 170, 230][level] && dx * tmp.x + dz * tmp.z > -10); };
+    function drawSub(e, ps, now, dt) {
+      const on = !!e; if (sub.on !== on) { sub.on = on; mcSubEl.style.visibility = on ? 'visible' : 'hidden'; }
+      if (!on) return;
+      const W = mcStage.clientWidth, H0 = mcStage.clientHeight, q0 = mcCalm ? 1 : Math.min(1, (sub.t += dt) / 0.75), q = q0 * q0 * (3 - 2 * q0);
+      // 자리: 평소에는 왼쪽 아래, 계산 팝업이 덮으면 속도 표시 아래로
+      const sw = Math.round(Math.min(W * 0.37, 220)), sh = Math.round(sw * 0.72), free = H0 * (1 - mcGame.lift), tight = mcGame.lift > 0 && 94 + sh > free + 6, yTo = tight ? 8 : mcGame.lift > 0 ? 94 : H0 - sh - 26, xTo = tight ? W - sw - 10 : 10;   // 작은 폰: 숫자판에 가리지 않게 오른쪽 위로
+      if (sub.y < 0 || mcCalm) { sub.y = yTo; sub.x0 = xTo; } else { const k = Math.min(1, dt * 9); sub.y += (yTo - sub.y) * k; sub.x0 += (xTo - sub.x0) * k; }
+      const x = Math.round(sub.x0 * q), y = Math.round(sub.y * q), w = Math.round(W + (sw - W) * q), h = Math.round(H0 + (sh - H0) * q);
+      Object.assign(sub, { x, w, h }); sub.top = y;
+      const st = mcSubEl.style; st.left = x + 'px'; st.top = y + 'px'; st.width = w + 'px'; st.height = h + 'px'; mcSubEl.classList.toggle('small', q > 0.25);
+      // 카메라: 정비하는 동안은 바깥에서, 나올 때는 차 뒤에서
+      const keep = [D.p.clone(), D.l.clone(), D.v, D.u], key = ps.n === 1 ? 'in' : 'out';
+      if (key !== sub.key) { sub.k = sub.key && mcCalm ? 1 : 0; sub.key = key; sub.fp.copy(sub.p); sub.fl.copy(sub.l); sub.fv = sub.v; }
+      if (ps.n === 1) aimPit(e); else aimChase(e.i);
+      sub.k = Math.min(1, sub.k + dt / 0.8); const b = sub.k * sub.k * (3 - 2 * sub.k);
+      sub.p.lerpVectors(sub.fp, D.p, b); sub.l.lerpVectors(sub.fl, D.l, b); sub.v = sub.fv + (D.v - sub.fv) * b; sub.p.y += Math.sin(b * Math.PI) * (key === 'out' ? 4.5 : 2.2);
+      D.p.copy(keep[0]); D.l.copy(keep[1]); D.v = keep[2]; D.u = keep[3];
+      const c = subCam, a0 = W / H0, a = w / h;
+      c.position.copy(sub.p); c.up.set(0, 1, 0); c.lookAt(sub.l); c.aspect = a; c.fov = Math.atan(Math.tan(sub.v * Math.PI / 360) * a0 / a) * 360 / Math.PI; c.updateProjectionMatrix(); c.updateMatrixWorld();
+      // 다 줄어든 뒤에는 낮은 화질일수록 덜 자주 그림
+      const box4 = [x, H0 - y - h, w, h], rt = q >= 1 && level < 2, skip = rt && sub.n++ % [3, 2][level] !== 0;
+      if (!rt) sub.n = 0;
+      if (!skip) {
+        const was = [cars[e.i].visible, ck.visible, R3.shadowMap.autoUpdate];
+        cars[e.i].visible = true; ck.visible = false; crowd.forEach(g => { g.visible = crowdSeen(g, c); });
+        if (level === 2 && sun.castShadow) { const t = cars[e.i].position; sun.target.position.copy(t); sun.position.set(t.x - 30, t.y + 60, t.z + 30); } else R3.shadowMap.autoUpdate = false;
+        if (rt) { R3.setRenderTarget(subRT); R3.render(S, c); R3.setRenderTarget(null); }
+        else { R3.setScissorTest(true); R3.setScissor(...box4); R3.setViewport(...box4); R3.render(S, c); }
+        cars[e.i].visible = was[0]; ck.visible = was[1]; R3.shadowMap.autoUpdate = was[2];
+      }
+      if (rt) { R3.setScissorTest(true); R3.setScissor(...box4); R3.setViewport(...box4); R3.render(subS, subO); }
+      R3.setScissorTest(false); R3.setViewport(0, 0, W, H0);
+    }
+    let cl = null, mirN = 0, subCam = null, subRT = null, subS = null, subO = null;
+    function buildSub() {
+      ['p', 'l', 'fp', 'fl'].forEach(k => { sub[k] = V(0, 0, 0); });
+      subCam = new T.PerspectiveCamera(50, 1, 0.5, 900);
+      subRT = new T.WebGLRenderTarget(288, 208); subRT.texture.encoding = T.sRGBEncoding;
+      subS = new T.Scene(); subO = new T.OrthographicCamera(-1, 1, 1, -1, 0, 2);
+      const m = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: subRT.texture, fog: false })); m.position.z = -1; subS.add(m);
+    }
 
     // 참가자 색·번호·별명 맞추기. 가짜 차는 남는 색을 씀
     function setCars() {
@@ -9914,14 +9979,14 @@
         g.userData.body.color.copy(col(c.body)); g.userData.stripe.color.copy(col(c.stripe));
       });
     }
-    try { if (T) build(); } catch (e) { console.error('3D 준비 실패:', e); ok = false; }
+    try { if (T) { build(); buildSub(); } } catch (e) { console.error('3D 준비 실패:', e); ok = false; }
     if (!ok) mcStage.classList.add('no3d'); else setLevel(2);
 
     return {
       get ok() { return ok; }, get host() { return host; }, get attract() { return attract; }, get area() { return area; }, get level() { return level; }, get fps() { return fps; },
       draw, resize, setCars, setQuality,
       // 새 경기: 모두 출발선에
-      toGrid() { app = null; side.fill(0); back.fill(0); pack = 0; off.fill(0); stepPack(0, 0, true); curKey = ''; },
+      toGrid() { app = null; late.length = 0; side.fill(0); back.fill(0); pack = 0; off.fill(0); stepPack(0, 0, true); curKey = ''; },
       // 이벤트 장소까지 sec초쯤 걸려 달려가기 시작. 장소가 상관없으면 false
       approach,
       // 안내가 끝났으니 되도록 빨리 도착. fn(제대로 도착했는지)
@@ -9935,6 +10000,16 @@
         app = null;
         const x = e.type === 'draft' ? H + 2 : startOf(e); if (x === null) return;
         pack = LT * 4 + x - off[e.i]; curKey = ''; hush = true;
+      },
+      // 정비 장면을 작은 화면으로: 지금 보이는 카메라 그대로 시작해 줄어듦
+      toSub(e) { sub.t = 0; sub.key = ''; sub.y = -1; sub.p.copy(cam.position); sub.l.copy(cl); sub.v = cam.fov; },
+      // 작은 화면 끝: 피트에서 나온 그 자리에서 이어 달림. view = 이 차가 곧바로 큰 화면의 주인공일 때
+      endSub(e, view) {
+        const s = Math.max(pitStep(e).x, view ? PX1 : -1e9) + 2.9;
+        if (view) { aimPack(e.i, PX1, 0); hush = true; curKey = ''; return; }
+        const d = s - pack; off[e.i] = d - LT * Math.round(d / LT); late[e.i] = true;
+        // 화면의 차와 멀리 떨어져 있으면, 안 보이는 카메라 뒤쪽에서 바로 따라붙음
+        const g = off[e.i] - off[mcGame.view]; if (!mcGame.over && inPack(mcGame.view) && (g < -45 || g > 110)) off[e.i] = off[mcGame.view] - 45; side[e.i] = back[e.i] = 0;
       },
       toCrashOut(e) { rebase(e.i, crashOut(e)); },   // 충돌을 자동수리한 차가 있던 자리에서 이어 달림
       toPitEnd(e) { rebase(e.i, pitStep(e).x); },                      // 피트에서 트랙으로 합류한 자리에서 이어 달림
@@ -9959,7 +10034,8 @@
   const MC_EVENT_SEC = { draft: 3.2, heat: 11.4, pit: 8.2, tire: 10.7, crash: 8.2, out: 3.4, turbo: 3.2 };
   const MC_CRASH_HIT = 1.2;                               // 충돌 장면에서 부딪치는 순간(초)
   // 지금 경기. phase: grid 출발 전 / run 달리는 중, v: 화면에 보이는 속도, view: 화면의 차, over: 전체 보기
-  const mcGame = { phase: 'grid', v: 0, view: 0, over: false, cam: 'chase', ev: null, lift: 0 };
+  const MC_COCKPIT = false;                                       // 운전석 시점은 일단 가려 둠 (true 로 바꾸면 다시 나옴)
+  const mcGame = { sub: null, phase: 'grid', v: 0, view: 0, over: false, cam: 'chase', ev: null, lift: 0 };
   let mcRound = 1;         // 몇 회째인지
   //   p.streak = 연속 정답 수  p.kit = 자동수리 보유  p.owe = 다음에 달릴 때 충돌 감속(−100)을 적용
   let mcTmUsed = false;    // 타임머신은 한 경기에 1번
@@ -9983,7 +10059,7 @@
     Object.assign(mcGame, { phase: 'grid', v: 0, view: 0, over: false, ev: null, lift: 0 });
     players.forEach(p => Object.assign(p, { speed: MC_BASE, bonus: 0, dist: 0, show: 0, surge: 0, done: false, leave: false, streak: 0, kit: false, owe: false, rest: false, resting: false, pit: false, out: false, pits: 0, last: '', lastR: 0, rank: null, turns: 0 }));
     turnPhase = 'BUSY';
-    mcBand(null); mcIdle = 0;
+    mcBand(null); mcIdle = 0; mcGame.sub = null;
     MC3D.toGrid();
   }
 
@@ -10145,7 +10221,7 @@
     // 충돌 상대: 가까이 달리는 플레이어, 없으면 가짜 차, 그것도 없으면(6명) 가장 가까운 플레이어
     //   직전 이벤트가 충돌이었던 플레이어는 상대로 고르지 않음 (충돌만 켜 두었으면 쉬고 온 다음 회만 피함)
     const crashOnly = !EVENT_KEYS.some(k => k !== 'crash' && k !== 'repair' && isEventOn(k));
-    const near = act.filter(q => q !== p && !q.pit && !q.rest && (q.last !== 'crash' || (crashOnly && mcRound - q.lastR > 2))).sort((a, b) => Math.abs(a.dist - p.dist) - Math.abs(b.dist - p.dist));
+    const near = act.filter(q => q !== p && !(mcGame.sub && players[mcGame.sub.i] === q) && !q.pit && !q.rest && (q.last !== 'crash' || (crashOnly && mcRound - q.lastR > 2))).sort((a, b) => Math.abs(a.dist - p.dist) - Math.abs(b.dist - p.dist));
     const mate = near.length && Math.abs(near[0].dist - p.dist) <= 0.8 ? players.indexOf(near[0]) : players.length < MC_CARS ? players.length : near.length ? players.indexOf(near[0]) : -1;
     const can = {
       draft: true,
@@ -10210,6 +10286,7 @@
       e.outI = e.fixI ? 'fix' : rest; e.outJ = !other ? '' : e.fixJ ? 'fix' : nowJ ? 'now' : rest;
       if (e.fixI) e.dur = 5.1;
     }
+    if (['pit', 'heat', 'tire', 'crash', 'out'].includes(e.type)) endSub();   // 앞 차의 작은 화면이 아직 남아 있으면 끝냄
     if (!e.ready && ['pit', 'heat', 'tire', 'crash', 'out', 'draft'].includes(e.type)) { mcBlink(); MC3D.toStart(e); }   // 달려가지 못했으면 짧은 화면 전환 뒤 바로
     mcGame.ev = e;
     // 효과
@@ -10237,6 +10314,8 @@
     renderPlayers();
     await new Promise(resolve => { e.end = resolve; });
     if (session !== gameSessionId) return false;
+    // 피트에 멈추면 정비 장면은 작은 화면으로 옮기고, 큰 화면은 바로 다음 플레이어에게
+    if (e.sub) { mcGame.ev = null; mcCaption(''); renderPlayers(); return false; }
     if (e.type === 'crash') { if (e.fixI) { MC3D.toCrashOut(e); mcGame.ev = null; } else p.pit = true; if (other && !e.fixJ) other.pit = true; }
     if (['pit', 'heat', 'tire'].includes(e.type)) { MC3D.toPitEnd(e); mcGame.ev = null; }   // 트랙에 합류해 그대로 이어 달림
     if (e.type === 'out') { p.out = true; mcCaption(''); }
@@ -10375,7 +10454,7 @@
   function mcSyncHud() {
     const L = t(), p = players[mcGame.view], show = !MC3D.attract && !mcGame.over && mcGame.phase === 'run' && !!p;
     mcHudEl.style.display = show ? '' : 'none';
-    hudCamEl.style.display = MC3D.attract || mcGame.over ? 'none' : '';
+    hudCamEl.style.display = !MC_COCKPIT || MC3D.attract || mcGame.over ? 'none' : '';
     mcSet(hudCamEl, mcGame.cam === 'cock' ? `🎥 ${L.camChase}` : `🎥 ${L.camCock}`);
     if (!show) return;
     const c = MC_PALETTE[p.colorIdx], rk = players.length > 1 && p.dist > 0 && !p.out ? ` · ${L.rankText(computeLiveRanks()[p.id])}` : '';
@@ -10419,6 +10498,15 @@
     const a = m.querySelector('.modal-card').getBoundingClientRect(), b = mcStage.getBoundingClientRect();
     return b.height ? Math.max(0, Math.min(0.85, (b.bottom - a.top) / b.height)) : 0;
   }
+  // ---------- 작은 화면: 정비하는 동안 다음 플레이어가 바로 진행 ----------
+  const mcSubEl = document.createElement('div'); mcSubEl.id = 'mcSub'; mcSubEl.innerHTML = '<span></span>'; mcStage.insertBefore(mcSubEl, mcStage.querySelector('#mcTags'));
+  // 이번 회에 이어받을 다음 플레이어가 있을 때만. 마지막 차례와 혼자 하기는 큰 화면에서 끝까지
+  const canSub = e => MC3D.ok && !e.skip && players.some((q, i) => i > e.i && mcLive(q) && !q.done);
+  function endSub(view = false) { const e = mcGame.sub; if (!e) return; mcGame.sub = null; MC3D.endSub(e, view); }
+  function pitSound(e, stop) {
+    if (e.type === 'heat' && !e.spray && e.s >= stop + 1.1) { e.spray = true; mcNoise(1.4, 4200, 3000, e.sub ? 0.06 : 0.12); }
+    if (!e.wrench && e.s >= stop + 0.7) { e.wrench = true; sfxWrench(); setTimeout(() => { if (mcGame.ev === e || mcGame.sub === e) sfxWrench(); }, 750); }
+  }
   function mcTick(dt) {
     const G = mcGame, p = players[G.view];
     // 보이는 속도를 목표 속도로 부드럽게
@@ -10449,9 +10537,13 @@
       const fix = e.type === 'heat' || e.type === 'tire', stop = e.type === 'pit' ? MC_PIT.in : fix ? MC_PIT.pre + MC_PIT.in : e.type === 'crash' ? 6.2 : 99;
       if (!e.brake && e.s >= stop - 0.5) { e.brake = true; sfxBrake(0.6, 0.05); if (e.type === 'pit') mcCaption(''); if (fix) { mcCaption(t().fixCap[e.type], ''); announce(t().fixSay[e.type], true, false); } }
       if (fix && !e.capOff && e.s >= stop + MC_PIT[e.type]) { e.capOff = true; mcCaption(''); }
-      if (e.type === 'heat' && !e.spray && e.s >= stop + 1.1) { e.spray = true; mcNoise(1.4, 4200, 3000, 0.12); }
-      if (!e.wrench && e.s >= stop + 0.7) { e.wrench = true; sfxWrench(); setTimeout(() => { if (mcGame.ev === e) sfxWrench(); }, 750); }
+      pitSound(e, stop);
+      if (['pit', 'heat', 'tire'].includes(e.type) && e.s >= stop && e.end && canSub(e)) {
+        e.sub = true; G.sub = e; mcSubEl.firstChild.textContent = `🔧 ${mcShortName(players[e.i].name)}`; MC3D.toSub(e);
+        const f = e.end; e.end = null; f();
+      }
     }
+    if (G.sub && G.sub !== e) { const s = G.sub; s.s += dt; pitSound(s, (s.type === 'pit' ? 0 : MC_PIT.pre) + MC_PIT.in); if (s.s >= s.dur) endSub(); }
     if (e && e.s >= e.dur && e.end) { const f = e.end; e.end = null; f(); }
     if (mcTw) {
       mcTw.t += dt;
@@ -10749,10 +10841,11 @@
     const L = t(), session = gameSessionId, cand = players[idx], casterEl = document.getElementById('casterText');
     currentTurnIdx = idx; turnPhase = 'BUSY';
     // 피트에서 나오는 차로 넘어가거나, 사고 장면이 끝나고 다른 차로 넘어갈 때는 짧은 화면 전환
-    if (cand.leave || (mcGame.ev && ['crash', 'out'].includes(mcGame.ev.type))) mcBlink();
+    if (!(mcGame.sub && mcGame.sub.s < 6) && (cand.leave || mcGame.ev && ['crash', 'out'].includes(mcGame.ev.type))) mcBlink();
     // 화면이 다른 차로 넘어가면 그 차가 달리던 속도에서 바로 이어짐
     if (mcGame.view !== idx) mcGame.v = mcEff(cand);
     mcGame.ev = null; mcGame.view = idx;
+    if (mcGame.sub && mcGame.sub.i === idx) { mcBlink(); endSub(true); }   // 작은 화면의 차가 벌써 다음 차례면 바로 트랙으로
     resetDiceStage(); renderPlayers(); updateTurnUI();
     if (players.length > 1 && !again) { announce(L.nextTurnShort(cand.name), false, false); mcBand(cand); }
     if (casterEl) casterEl.textContent = players.length === 1 ? L.soloContinue(cand.name, mcRound) : cand.isAI ? L.nextTurnAI(cand.name) : L.nextTurnHuman(cand.name);
